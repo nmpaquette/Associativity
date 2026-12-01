@@ -197,8 +197,10 @@ reconstruction, then exact verification against every equation).
 - The sl(3) runs sample colour components rather than using all of them.
 - The transformation law of the axion towers E, F under the fibre SL(2) is assumed linear.
 - Pure Python: f and the scalar coefficients are fast; large associativity solves take minutes.
-- `api.kpq`: the chain (K) scalars are cheap at any practical loop order; the product (P, Q) scalars
-  dominate and cost about 17× more per loop (a few seconds per label set at five loops).
+- `api.kpq`: the chain (K) scalars are cheap at any practical loop order. The product (P, Q) scalars
+  build a table of diagram weights once per loop order and process (0.6 s at five loops, about 14 s
+  and 200 MB at six) and then cost a few tenths of a second per label set at five loops, one to
+  two seconds at six.
 
 ## Citing
 

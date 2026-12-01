@@ -96,7 +96,7 @@ To do:
       sl(3) three-loop T.ope: 0.1 s vs 130 s). `tests/test_kpq.py`. The K scalars reproduce the
       fitted two-loop `api.c` (1688 values) and `data/c_table.json` at two and three loops (906
       entries) exactly, so the chain part of c now has a derived all-order formula.
-      Still open here: speed beyond ~5 loops (cost ~17× per loop: sums over m! assignments), a
+      Still open here: speed beyond ~6 loops (see 5e; the diagram count grows ~10× per loop), a
       simplified closed form of the weights, so/sp options in the CLI `ope` command.
 - [ ] Packaging: name, licence, `pyproject.toml`, git repository (the user said to do git "later
       after more progress"), examples, citation.
@@ -189,6 +189,23 @@ tests/test_kpq.py: 29,367 local weights for L <= 6 checked once, L <= 5 in the s
 five loops 5x faster, minimal level at seven loops 0.3 s and eight loops 2.8 s. The P/Q sectors are
 unchanged and are now the whole cost. Its `reference/bc_paper_editor.tex` is draft paper text for
 b, c; `reference/bc_compatibility_proofs.tex` has partial proofs and the list of open identities.
+
+## 5e. Fast P/Q sectors (2026-12-01)
+
+`kpq._tables(m)` builds, in one pass over the signed colour words of every f^(n) f^(m-n) diagram,
+the integer weights of that diagram in every forest the P and Q scalars use (contact forests and
+all Z-gap forests; label independent, sparse: about a quarter non-zero). `kpq._diagram_vector`
+holds the diagram values at one label set as integers over a common denominator (values cached by
+actual labels, so permuted label sets share them), and `_source`, `_contact` are integer dot
+products. The term-by-term definitions stay as `_source_reference`, `_contact_reference`
+(`_source_weight`, `_contact_weight`). The resonant soft path keeps its formula but iterates only
+over the non-zero weights (`_soft_weights`). Checked: all 30,816 weights at m <= 4 equal the old
+ones, 432 forest sums at m = 2..4 equal, full `coefficients` equal at three five-loop label sets.
+Timing: five loops 0.6 s once then 0.05-0.4 s per label set (was 6 s, then 2 s); six loops 13.5 s
+once (185 MB) then 0.7-2 s per label set (not practical before). What is left at six loops is
+split between the resonant soft path and filling the diagram vectors for the m relocated label
+sets of the simple pole (these are permutations of one vector; not exploited). Tables could be
+cached on disk; not done. A closed form of the weights (as found for the chain) is not known.
 
 ## 6. Suggested next steps, in order
 

@@ -28,10 +28,12 @@ conditions, not a proof of all Jacobi identities.
 Internal labels: A = 0, B = 1 (the external currents), Z = 2 (an inserted current), outputs 3..m+2.
 A forest is a pair of chains (left endpoint, right endpoint, ordered internal labels).
 """
+from array import array
 from fractions import Fraction
 from functools import lru_cache
 from itertools import permutations
-from math import comb, factorial
+from math import comb, factorial, lcm
+from operator import mul
 
 from .coeffs import bj_covariant
 from .fcoeff import f as _f
@@ -358,22 +360,177 @@ def _coordinate(weight, beta_weight):
     return coord
 
 
-_source = _coordinate(_source_weight, False)       # insertion-gap source of a forest containing Z
-_contact = _coordinate(_contact_weight, True)      # complete gauge + matter conformal contact
+# The two functions below are the term-by-term definitions; _source and _contact further down
+# compute the same numbers from precomputed integer weight tables and are what the module uses.
+_source_reference = _coordinate(_source_weight, False)      # insertion-gap source of a forest containing Z
+_contact_reference = _coordinate(_contact_weight, True)     # complete gauge + matter conformal contact
 
 
-def _gaps(m, t, r, ks, forest, comp):
-    left, right, middle = forest[comp]
-    return tuple(_source(m, t, r, ks, forest[:comp] + ((left, right, middle[:g] + (Z,) + middle[g:]),) + forest[comp + 1:])
-                 for g in range(len(middle) + 1))
-
-
+# ------------------------------------------------- products P, Q: weight tables
 def _p_forest(m, p):
     return ((A, 3, tuple(reversed(range(4, p + 3)))), (B, p + 3, tuple(reversed(range(p + 4, m + 3)))))
 
 
 def _q_forest(m, p):
     return ((A, B, tuple(range(3, p + 3))), (p + 3, m + 2, tuple(range(p + 4, m + 2))))
+
+
+def _gap_forest(forest, comp, g):
+    left, right, middle = forest[comp]
+    return forest[:comp] + ((left, right, middle[:g] + (Z,) + middle[g:]),) + forest[comp + 1:]
+
+
+@lru_cache(None)
+def _cyclic_ints(L):
+    """integer numerators and common denominator of the anchored trace-word coefficients of length L"""
+    dens = [(L - 1) * comb(L - 2, n) for n in range(L - 1)]
+    M = lcm(*dens)
+    return tuple((-1) ** n * (M // d) for n, d in enumerate(dens)), M
+
+
+@lru_cache(None)
+def _diagrams(m):
+    """every f^(n) f^(m-n) contraction: (n, p, j, assignment, outer label indices, inner label indices)"""
+    out = []
+    for n in range(1, m + 1):
+        for p, j in permutations(range(n + 1), 2):
+            free = [s for s in range(n + 1) if s not in (p, j)]
+            for assignment in permutations(range(3, m + 3)):
+                outer = [-1] * (n + 1)
+                for slot, lab in zip(free, assignment):
+                    outer[slot] = lab - 3
+                out.append((n, p, j, assignment, tuple(outer), tuple(x - 3 for x in assignment[n - 1:])))
+    return tuple(out)
+
+
+@lru_cache(None)
+def _tables(m):
+    """Weights of all diagrams in every forest that the P and Q scalars of loop order m use.
+
+    Returns ({(forest, is_contact): (denominator, diagram ids, integer weights)}, source ids, contact ids):
+    the weight of diagram d in a forest is weights[i] / denominator where ids[i] == d, and equals
+    _source_weight (forest with Z) or _contact_weight (forest without Z).  One pass over the signed
+    colour words of each diagram serves all forests; nothing here depends on the mode labels."""
+    members = [_p_forest(m, p) for p in range(1, m)] + [_q_forest(m, p) for p in range(m - 1)]
+    keys, plan = [], []
+    for forest in members:
+        chains = [_labels(c) for c in forest]
+        L0, L1 = len(chains[0]), len(chains[1])
+        base = len(keys)
+        keys.append(((forest, True), 3 * _cyclic_ints(L0)[1] * _cyclic_ints(L1)[1]))
+        for g in range(L0 - 1):
+            keys.append(((_gap_forest(forest, 0, g), False), 3 * _cyclic_ints(L0 + 1)[1] * _cyclic_ints(L1)[1]))
+        for g in range(L1 - 1):
+            keys.append(((_gap_forest(forest, 1, g), False), 3 * _cyclic_ints(L0)[1] * _cyclic_ints(L1 + 1)[1]))
+        plan.append((base, chains[0], chains[1], _cyclic_ints(L0)[0], _cyclic_ints(L0 + 1)[0],
+                     _cyclic_ints(L1)[0], _cyclic_ints(L1 + 1)[0]))
+    nf = len(keys)
+    ids = [array('l') for _ in range(nf)]
+    ws = [array('q') for _ in range(nf)]
+    W = m + 3
+    pos = [0] * W
+    glob = (-1) ** m
+    for d, (n, p, j, assignment, _, _) in enumerate(_diagrams(m)):
+        q = m - n
+        low, high = (p, j) if p < j else (j, p)
+        outer = [None] * (n + 1)
+        for slot, lab in zip((s for s in range(n + 1) if s != p and s != j), assignment):
+            outer[slot] = lab
+        left, right = outer[:low], outer[high + 1:]
+        middle = outer[low + 1:high][::-1]
+        inner = list(assignment[n - 1:])
+        core = ([Z] + inner[::-1]) if p < j else (inner + [Z])
+        o = 1 if p > j else -1
+        s0 = glob * (-1) ** (low + 1 + q * (p > j))
+        acc = [0] * nf
+        nl, nr = len(left), len(right)
+        for lm in range(1 << nl):
+            ls = [x for i, x in enumerate(left) if lm >> i & 1]
+            lc = [x for i, x in enumerate(left) if not lm >> i & 1]
+            head = ls[::-1] + [A] + lc + core
+            for rm in range(1 << nr):
+                rs = [x for i, x in enumerate(right) if rm >> i & 1]
+                rc = [x for i, x in enumerate(right) if not rm >> i & 1]
+                word = head + rs + [B] + rc[::-1] + middle
+                for i, x in enumerate(word):
+                    pos[x] = i
+                s = s0 * (-1) ** (len(ls) + len(rs))
+                zp = pos[Z]
+                for base, c0, c1, N0, N0z, N1, N1z in plan:
+                    a = pos[c0[0]]
+                    rp0 = [(pos[x] - a) % W for x in c0[1:]]
+                    z0 = (zp - a) % W
+                    a = pos[c1[0]]
+                    rp1 = [(pos[x] - a) % W for x in c1[1:]]
+                    z1 = (zp - a) % W
+                    d0 = [rp0[i] > rp0[i + 1] for i in range(len(rp0) - 1)]
+                    d1 = [rp1[i] > rp1[i + 1] for i in range(len(rp1) - 1)]
+                    nb0, nb1 = sum(d0), sum(d1)
+                    v0, v1 = s * N0[nb0], s * N1[nb1]
+                    acc[base] += o * v0 * N1[nb1]
+                    k = base + 1
+                    acc[k] += v1 * N0z[nb0 + (z0 > rp0[0])]
+                    for g in range(1, len(rp0)):
+                        acc[k + g] += v1 * N0z[nb0 - d0[g - 1] + (rp0[g - 1] > z0) + (z0 > rp0[g])]
+                    k += len(rp0)
+                    acc[k] += v0 * N1z[nb1 + (z1 > rp1[0])]
+                    for g in range(1, len(rp1)):
+                        acc[k + g] += v0 * N1z[nb1 - d1[g - 1] + (rp1[g - 1] > z1) + (z1 > rp1[g])]
+        for fi, v in enumerate(acc):
+            if v:
+                ids[fi].append(d)
+                ws[fi].append(v)
+    table = {key: (den, ids[fi], ws[fi]) for fi, (key, den) in enumerate(keys)}
+    used = {flag: tuple(sorted(set().union(*(ids[fi] for fi, (key, _) in enumerate(keys) if key[1] is flag))))
+            for flag in (False, True)}
+    return table, used[False], used[True]
+
+
+@lru_cache(None)
+def _diagram_value(n, q, p, j, t, r, outer, inner, beta_weight):
+    """sum over the contracted pair of labels of f^(n)_{(t,r)}(outer) f^(q)(inner); slots p, j of outer are open"""
+    outer = list(outer)
+    ans = ZERO
+    for x, y in _pairs(_add(_msum(inner), (q, q))):
+        outer[p], outer[j] = x, y
+        fo = _f(n, t, r, tuple(outer))
+        if fo:
+            ans += (sum(x) if beta_weight else 1) * fo * _f(q, y, x, inner)
+    return ans
+
+
+@lru_cache(maxsize=64)
+def _diagram_vector(m, t, r, ks, beta_weight):
+    """(denominator, integer values) of every diagram that has a non-zero weight, at these labels"""
+    diagrams = _diagrams(m)
+    vals = {}
+    for d in _tables(m)[2 if beta_weight else 1]:
+        n, p, j, _, outer, inner = diagrams[d]
+        v = _diagram_value(n, m - n, p, j, t, r, tuple(ks[i] if i >= 0 else None for i in outer),
+                           tuple(ks[i] for i in inner), beta_weight)
+        if v:
+            vals[d] = v
+    den = lcm(*(v.denominator for v in vals.values())) if vals else 1
+    vec = [0] * len(diagrams)
+    for d, v in vals.items():
+        vec[d] = v.numerator * (den // v.denominator)
+    return den, vec
+
+
+def _coordinate_fast(forest_has_z):
+    def coord(m, t, r, ks, forest):
+        den_w, ids, ws = _tables(m)[0][(forest, not forest_has_z)]
+        den, vec = _diagram_vector(m, t, r, ks, not forest_has_z)
+        return Fraction(sum(map(mul, ws, map(vec.__getitem__, ids))), den_w * den)
+    return coord
+
+
+_source = _coordinate_fast(True)       # insertion-gap source of a forest containing Z
+_contact = _coordinate_fast(False)     # complete gauge + matter conformal contact
+
+
+def _gaps(m, t, r, ks, forest, comp):
+    return tuple(_source(m, t, r, ks, _gap_forest(forest, comp, g)) for g in range(len(forest[comp][2]) + 1))
 
 
 def _p_direct(m, t, r, ks, forest):
@@ -446,6 +603,18 @@ def _soft_word_weight(m, n, marked, assignment, placement, side, p):
 
 
 @lru_cache(None)
+def _soft_weights(m, q, marked, placement, p):
+    """the output-label assignments with a non-zero soft word weight, with both weights (label independent)"""
+    out = []
+    for assignment in permutations(range(3, m + 3)):
+        wl = _soft_word_weight(m, q, marked, assignment, placement, 0, p)
+        wr = _soft_word_weight(m, q, marked, assignment, placement, 1, p)
+        if wl or wr:
+            out.append((assignment, wl, wr))
+    return tuple(out)
+
+
+@lru_cache(None)
 def _forcing(t, r, eps, imodes, jmodes):
     m, p = len(imodes) + len(jmodes), len(imodes)
     modes = imodes + jmodes
@@ -458,11 +627,7 @@ def _forcing(t, r, eps, imodes, jmodes):
         for q in range(m):
             s = m - 1 - q
             for marked in range(q + 1):
-                for assignment in permutations(range(3, m + 3)):
-                    wl = _soft_word_weight(m, q, marked, assignment, placement, 0, p)
-                    wr = _soft_word_weight(m, q, marked, assignment, placement, 1, p)
-                    if not wl and not wr:
-                        continue
+                for assignment, wl, wr in _soft_weights(m, q, marked, placement, p):
                     g = [None] * (q + 1)
                     for slot, tag in zip((i for i in range(q + 1) if i != marked), assignment[:q]):
                         g[slot] = modes[tag - 3]

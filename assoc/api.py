@@ -74,7 +74,8 @@ STATUS = {
            "SU(4) + 4 flavours and SO(8) at 2 loops (sampled colours).  A unique candidate from necessary "
            "conditions, like api.poles: not a proof of all Jacobi identities.  The chain (K) scalars use closed "
            "factorial weights and are cheap (eight loops at the minimal level in seconds); the P and Q scalars "
-           "dominate the cost, which grows about 17x per loop",
+           "use integer diagram-weight tables built once per loop order (0.6 s at 5 loops, ~14 s at 6) and "
+           "then take tenths of a second per label set at 5 loops, 1-2 s at 6",
 }
 
 

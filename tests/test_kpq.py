@@ -61,6 +61,34 @@ def test_kpq_fast_chain():
     print(f"ok test_kpq_fast_chain ({n} local weights; {pts} label sets against the reference; minimal level at 6, 7 loops)")
 
 
+def test_kpq_fast_products():
+    """The integer weight tables and dot products of the P, Q sectors against the term-by-term
+    definitions (_source_weight, _contact_weight, _source_reference, _contact_reference)."""
+    import random
+    rnd = random.Random(7)
+    nw = 0
+    for m in (2, 3, 4):
+        table = kpq._tables(m)[0]
+        diagrams = kpq._diagrams(m)
+        for (forest, contact), (den, ids, ws) in table.items():
+            ref = kpq._contact_weight if contact else kpq._source_weight
+            got = dict(zip(ids, ws))
+            picks = range(len(diagrams)) if m < 4 else rnd.sample(range(len(diagrams)), 120)
+            for d in picks:
+                n, p, j, assignment = diagrams[d][:4]
+                assert Fr(got.get(d, 0), den) == ref(m, n, p, j, assignment, forest)
+                nw += 1
+    ns = 0
+    for m, t, r in ((2, (2, 2), (3, 1)), (3, (3, 1), (2, 3)), (4, (3, 2), (2, 3))):
+        allks = list(compositions((t[0] + r[0] - m, t[1] + r[1] - m), m))
+        for ks in rnd.sample(allks, 3):
+            for forest, contact in kpq._tables(m)[0]:
+                new, ref = (kpq._contact, kpq._contact_reference) if contact else (kpq._source, kpq._source_reference)
+                assert new(m, t, r, ks, forest) == ref(m, t, r, ks, forest), (m, t, r, ks, forest)
+                ns += 1
+    print(f"ok test_kpq_fast_products ({nw} diagram weights, {ns} forest sums against the reference)")
+
+
 def test_kpq_two_loop_chain_is_fitted_c():
     """The fitted two-loop closed form api.c equals the derived K scalars."""
     n = 0
@@ -105,4 +133,4 @@ def test_kpq_equals_recursion():
 
 
 if __name__ == "__main__":
-    test_kpq_values(); test_kpq_fast_chain(); test_kpq_two_loop_chain_is_fitted_c(); test_kpq_resonant_soft_choice(); test_kpq_equals_recursion()
+    test_kpq_values(); test_kpq_fast_chain(); test_kpq_fast_products(); test_kpq_two_loop_chain_is_fitted_c(); test_kpq_resonant_soft_choice(); test_kpq_equals_recursion()
