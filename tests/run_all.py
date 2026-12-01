@@ -5,7 +5,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 failed = 0
 t00 = time.time()
-for mod in ("test_fcoeff", "test_ope", "test_api", "test_kpq", "test_physics"):
+for mod in ("test_fcoeff", "test_ope", "test_api", "test_kpq", "test_symbolic", "test_physics"):
     m = importlib.import_module(mod)
     for name in sorted(n for n in dir(m) if n.startswith("test_")):
         t0 = time.time()

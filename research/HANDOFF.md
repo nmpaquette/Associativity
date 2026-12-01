@@ -171,6 +171,14 @@ Open: whether the analytic notes go into the repository (README and docstrings p
 author list / copyright holder (currently N. M. Paquette only); a remote; main guards on check
 scripts; Mathematica notebook; so/sp in the CLI `ope` command.
 
+## 5c. Open-index OPE output (2026-11-30, late)
+
+`assoc/symbolic.py` + `python -m assoc terms m "X[t] Y[r]"`: every m-loop term of J J, Jt J, E J, F J
+as coefficient x named tensor (K, P_p, Q_p, J, G) x operator, theory-independent (nu, lam^2 symbolic
+or substituted via --theory / --nu --lam2). `contract(terms, T, a, b)` reproduces `T.ope` term by
+term (tests/test_symbolic.py: 6403 terms incl. matter a_*). Not covered: M J, Mt J, Mt M pairs; tree
+level of J J.
+
 ## 6. Suggested next steps, in order
 
 1. Set `Theory.tested` from the two-loop compatibility results (all four theories passed, all

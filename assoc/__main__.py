@@ -6,6 +6,11 @@
                                                    algebra m t r a e  [--nf N]
     python -m assoc ope 3 0 2 J:E12:1,1 J:E21:1,1  every m-loop term of X(z) Y(0) in a chosen theory:
                                                    N nf m X Y; generators J:a:t, Jt:a:t, E:t, F:t, M:i:t, Mt:i:t
+    python -m assoc terms 3 "J[3,0] J[0,4]"        every 3-loop term of J_a[3,0](z) J_b[0,4](0) with open colour
+                                                   indices: coefficient x named tensor x operator.  Pairs J J,
+                                                   Jt J, E J, F J.  Options: --theory sl:3 (or sl:2:3, so:10,
+                                                   sp:2) or --nu X --lam2 Y to put the theory numbers in;
+                                                   --matter to include the M Mt terms; --json
     python -m assoc kpq 2 1,1 1,1 0,0 0,0          all-order named-tensor scalars of the J J poles: m t r k_1..k_m
                                                    (K x nu, P and Q x lambda^2; see assoc/kpq.py)
     python -m assoc status                         how far each formula has been checked
@@ -35,6 +40,11 @@ def main(argv=None):
     p.add_argument("--float", action="store_true", help="also print the value times (16 pi^2)^(-m)")
     p.add_argument("--printed", action="store_true", help="for i and j: use the printed (B.13)-(B.15), (B.12)")
     p.add_argument("--nf", type=int, default=0, help="for poles: number of matter flavours (F + Fbar)")
+    p.add_argument("--theory", help="for terms: family:N[:nf], e.g. sl:3, sl:2:8, so:10, sp:2")
+    p.add_argument("--nu", help="for terms: value of nu = C_A - T(R)")
+    p.add_argument("--lam2", help="for terms: value of lambda_{g,R}^2")
+    p.add_argument("--matter", action="store_true", help="for terms: include the matter-bilinear terms of J J")
+    p.add_argument("--json", action="store_true", help="for terms: machine-readable output")
     p.add_argument("command", help="a coefficient name (%s), 'list' or 'status'" % ", ".join(names))
     p.add_argument("args", nargs="*")
     ns = p.parse_args(argv)
@@ -65,6 +75,44 @@ def main(argv=None):
                           "term": res["prefactor"] + " * value * (16 pi^2)^-m * monomial / z^pole",
                           "poles": {str(q): {fmt(k): str(v) for k, v in sorted(d.items(), key=repr)}
                                     for q, d in sorted(res["poles"].items())}}, indent=1))
+        return 0
+    if ns.command == "terms":
+        from fractions import Fraction
+        from . import symbolic
+        if len(ns.args) < 2:
+            p.error('need: m "X[t1,t2] Y[r1,r2]"')
+        try:
+            X, Y = symbolic.parse_pair(" ".join(ns.args[1:]))
+        except ValueError as e:
+            p.error(str(e))
+        m = int(ns.args[0])
+        nu = Fraction(ns.nu) if ns.nu is not None else None
+        lam = Fraction(ns.lam2) if ns.lam2 is not None else None
+        matter = ns.matter
+        header = None
+        if ns.theory:
+            from .theory import Theory
+            parts = ns.theory.split(":")
+            T = Theory(int(parts[1]), nf=int(parts[2]) if len(parts) > 2 else None, family=parts[0])
+            nu, lam, header = T.nu, T.lam_sq, repr(T)
+            matter = matter and bool(T.nf)
+        try:
+            if ns.json:
+                terms = symbolic.ope_terms(m, X, Y, matter=matter)
+                rows = []
+                for x in terms:
+                    ten, ops = symbolic.format_term(x, 'ab' if X[0] in ('J', 'Jt') else 'b')
+                    rows.append({"pole": x["pole"], "prefactor": x["prefactor"], "factor": x["factor"],
+                                 "coefficient": str(x["coeff"]), "family": x["family"], "tensor": ten, "operator": ops})
+                print(json.dumps({"X": X, "Y": Y, "loops": m, "units": f"(16 pi^2)^-{m}", "theory": header,
+                                  "nu": None if nu is None else str(nu), "lam^2": None if lam is None else str(lam),
+                                  "terms": rows}, indent=1))
+            else:
+                if header:
+                    print(header)
+                print(symbolic.show(m, X, Y, nu=nu, lam_sq=lam, matter=matter))
+        except ValueError as e:
+            p.error(str(e))
         return 0
     if ns.command == "kpq":
         if len(ns.args) < 4:

@@ -45,6 +45,34 @@ axion where needed:
 
 `T.tested` says whether the theory passed the two-loop compatibility check.
 
+**Open colour indices: "what is the m-loop OPE of J[t] with J[r]?"** Without choosing a gauge
+algebra, every term comes back as an evaluated coefficient times a named colour tensor times an
+operator:
+
+```sh
+python -m assoc terms 3 "J[3,0] J[0,4]"
+```
+
+```text
+J_a[3,0](z) J_b[0,4](0)  at 3 loops
+hbar^3 / z^2
+  [b on the chain K]
+     nu * (-1/6)  K^{d1 d2 d3}_{ab}  :Jt_d1[0,0] Jt_d2[0,0] Jt_d3[0,1]:
+     ...
+  [b on Q_p]
+    lam^2 * (1/12)  Q_1^{d1 d2 d3}_{ab}  :Jt_d1[0,0] Jt_d2[0,0] Jt_d3[0,1]:
+     ...
+lam-hat hbar^(7/2) / z^2
+  [g: axion E]
+    (1/6)  K^{d1 d2 d3}_{ab}  :E[0,1] Jt_d1[0,0] Jt_d2[0,0] Jt_d3[0,0]:
+```
+
+Here ν = C_A − T(R) and lam² = λ²_{g,R} are the only theory-dependent numbers; add `--theory sl:3`
+(or `so:10`, `sp:2`, `sl:2:8`) or `--nu 6 --lam2 9` to have them multiplied in, `--matter` for the
+matter-bilinear terms, `--json` for machine-readable output. Pairs: J J, J̃ J, E J, F J. In Python:
+`assoc.symbolic.ope_terms(3, ('J', (3, 0)), ('J', (0, 4)))` and `assoc.symbolic.show(...)`.
+Contracting these terms with a theory's tensors reproduces `T.ope` term by term (tested).
+
 **Named tensors, all loop orders.** The complete J̃-only poles of J J are also available as scalars
 on three universal tensor families, valid for any algebra and matter (no colour components):
 
@@ -130,6 +158,7 @@ Things established with the general engine, beyond the individual formulas:
 | `assoc/api.py` | the public interface (scalar coefficients, `STATUS`) |
 | `assoc/__main__.py` | command line |
 | `assoc/fcoeff.py`, `assoc/coeffs.py` | closed forms: f, i, j, b |
+| `assoc/symbolic.py` | OPEs with open colour indices: coefficient × named tensor × operator; text output |
 | `assoc/kpq.py` | all-order scalars of the full J J poles on the tensors K, P, Q; operator assembly |
 | `assoc/theory.py`, `assoc/determine.py` | choose a theory and get OPEs; direct recursion for the J J poles |
 | `assoc/ope.py` | general engine: normal-ordered products, OPE poles, Jacobi identities for any chiral algebra given by generator OPEs |
