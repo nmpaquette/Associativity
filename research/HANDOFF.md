@@ -157,6 +157,20 @@ unchanged; extracted copies are not kept in the project.
   So c has no purely rational closed form in the degrees. Next: general T for the harmonic one,
   three loops, and outputs with two non-trivial labels (several invariants; needs a basis choice).
 
+## 5b. Packaging (2026-11-30, late)
+
+Done: layout split (package `assoc/`, `tests/`, `examples/`, `data/` tables at the root; everything
+else under `research/`: `checks/`, `engine/` (logs and caches, was `data/engine/`), `analytic work/`,
+`archive/` (stale review brief, old bundles, audit report), the paper PDF, this file);
+`pyproject.toml` (name `assoc`, version 0.1.0, MIT, console script `assoc`), `LICENSE`,
+`CITATION.cff`, `.gitignore`, two examples, README install/citing sections. `pip install .` into a
+fresh venv works; CLI and examples run from outside the project. Local git repository on branch
+`main`, no remote. Not in git (ignored, kept on disk): `research/archive/`, `research/analytic work/`,
+the paper PDF, `*.pkl` caches. Run research scripts as `PYTHONPATH=. python3 research/checks/<name>.py`.
+Open: whether the analytic notes go into the repository (README and docstrings point to them);
+author list / copyright holder (currently N. M. Paquette only); a remote; main guards on check
+scripts; Mathematica notebook; so/sp in the CLI `ope` command.
+
 ## 6. Suggested next steps, in order
 
 1. Set `Theory.tested` from the two-loop compatibility results (all four theories passed, all
