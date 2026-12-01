@@ -36,6 +36,31 @@ def test_kpq_values():
     print(f"ok test_kpq_values (note examples; minimal level m <= 5; chain skew on {n} marked scalars)")
 
 
+def test_kpq_fast_chain():
+    """The closed factorial chain weights and the one-pass evaluation (_chain_core) against the
+    gap-sum weights and the term-by-term reference implementation."""
+    from itertools import permutations
+    n = 0
+    for L in range(1, 6):
+        for d in range(1, L + 1):
+            for perm in permutations(range(L)):
+                w, vs = kpq._perm_weights(d, perm)
+                assert w == kpq._window_weight(d, perm) == kpq._marked_weight(d, perm, 0)
+                assert list(vs) == [kpq._marked_weight(d, perm, h) for h in range(1, L + 1)]
+                n += L
+    pts = 0
+    for m, t, r in ((2, (3, 1), (2, 3)), (3, (3, 1), (1, 3)), (3, (3, 2), (1, 3)), (4, (4, 1), (0, 4)), (4, (3, 2), (2, 3))):
+        for ks in compositions((t[0] + r[0] - m, t[1] + r[1] - m), m):
+            ref = (kpq._b_K_reference(m, t, r, ks), tuple(kpq._chain_marked_reference(m, t, r, ks, i) for i in range(1, m + 1)))
+            assert kpq._chain_core(m, t, r, ks) == ref, (m, t, r, ks)
+            pts += 1
+    for m in (6, 7):
+        b, c = kpq._chain_core(m, (m, 0), (0, m), (Z,) * m)
+        assert b == -Fr(1, 6 * factorial(m - 1))
+        assert list(c) == [-Fr((m - 2) * (m + 1) // 2 + 2 * i, 6 * factorial(m + 1)) for i in range(1, m + 1)]
+    print(f"ok test_kpq_fast_chain ({n} local weights; {pts} label sets against the reference; minimal level at 6, 7 loops)")
+
+
 def test_kpq_two_loop_chain_is_fitted_c():
     """The fitted two-loop closed form api.c equals the derived K scalars."""
     n = 0
@@ -80,4 +105,4 @@ def test_kpq_equals_recursion():
 
 
 if __name__ == "__main__":
-    test_kpq_values(); test_kpq_two_loop_chain_is_fitted_c(); test_kpq_resonant_soft_choice(); test_kpq_equals_recursion()
+    test_kpq_values(); test_kpq_fast_chain(); test_kpq_two_loop_chain_is_fitted_c(); test_kpq_resonant_soft_choice(); test_kpq_equals_recursion()

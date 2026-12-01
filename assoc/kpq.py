@@ -31,7 +31,7 @@ A forest is a pair of chains (left endpoint, right endpoint, ordered internal la
 from fractions import Fraction
 from functools import lru_cache
 from itertools import permutations
-from math import comb
+from math import comb, factorial
 
 from .coeffs import bj_covariant
 from .fcoeff import f as _f
@@ -97,8 +97,9 @@ def _window_sum(m, n, d, a, perm, t, r, ks):
 
 
 @lru_cache(None)
-def b_K(m, t, r, ks):
-    """b_K^(m)_{(t,r)}(k_1..k_m): the double-pole scalar of nu K^{d_1..d_m}_ab."""
+def _b_K_reference(m, t, r, ks):
+    """b_K by the window formula as first ported (one term per permutation); kept as a cross-check
+    of the faster _chain_core."""
     if not supported(m, t, r, ks):
         return ZERO
     ans = ZERO
@@ -135,8 +136,8 @@ def _marked_weight(d, perm, rel):
 
 
 @lru_cache(None)
-def _chain_marked(m, t, r, ks, mark):
-    """scalar of K^{d_1..d_m} with output number `mark` (1-based, in chain order) differentiated"""
+def _chain_marked_reference(m, t, r, ks, mark):
+    """marked chain scalar with the gap-sum weights of _marked_weight (cross-check of _chain_core)"""
     if not supported(m, t, r, ks):
         return ZERO
     ans = ZERO
@@ -148,6 +149,103 @@ def _chain_marked(m, t, r, ks, mark):
                     if w:
                         ans += w * _window_sum(m, n, d, a, perm, t, r, ks)
     return ans
+
+
+# Fast evaluation of the same chain scalars ('analytic work/C_CLOSED_FORM_AGENT_PACKAGE.zip'): the marked
+# weight in closed form instead of a gap sum, b_K and all m marks in one pass, and permutations
+# that give the same ordered label lists merged after their (distinct) weights have been added.
+@lru_cache(None)
+def _closed_weights(L, middle_mask, descent_mask):
+    """(w, (v^(1), .., v^(L))) for a local permutation, from two bit masks over its labels 0..L-1:
+    bit j of middle_mask: label j lies in the middle list M;  bit j of descent_mask: label j + 1
+    stands before label j.  With N = #descents + [label L-1 not in M] and A = (-1)^N N! (L-N)!/(L+2)!,
+        w = 2 (L + 1 - N) A,
+        v^(h) = A { 2 (L - h + 1)(N + 1) - (L + 2) [1 + [h in M] - 2 [L in M] + 2 #descents at or after h] }."""
+    last_mid = (middle_mask >> (L - 1)) & 1
+    N = bin(descent_mask).count('1') + 1 - last_mid
+    A = Fraction((-1) ** N * factorial(N) * factorial(L - N), factorial(L + 2))
+    tails = [0] * L
+    for j in range(L - 2, -1, -1):
+        tails[j] = tails[j + 1] + ((descent_mask >> j) & 1)
+    vs = tuple(A * (2 * (L - j) * (N + 1) - (L + 2) * (1 + ((middle_mask >> j) & 1) - 2 * last_mid + 2 * tails[j]))
+               for j in range(L))
+    return 2 * (L + 1 - N) * A, vs
+
+
+@lru_cache(None)
+def _perm_weights(d, perm):
+    L = len(perm)
+    pos = [0] * L
+    for i, lab in enumerate(perm):
+        pos[lab] = i
+    return _closed_weights(L, sum(1 << j for j in range(L) if pos[j] < d - 1),
+                           sum(1 << j for j in range(L - 1) if pos[j] > pos[j + 1]))
+
+
+@lru_cache(None)
+def _convolution(n, q, t, r, prefix, middle, inner, suffix):
+    val = ZERO
+    for x, y in _pairs(_add(_msum(inner), (q, q))):
+        fi = _f(q, y, x, inner)
+        if fi:
+            val += _f(n, t, r, prefix + (x,) + middle + (y,) + suffix) * fi
+    return val
+
+
+@lru_cache(None)
+def _chain_core(m, t, r, ks):
+    """(b_K, (gamma_1, .., gamma_m)): the double-pole scalar and every marked scalar of the chain
+    K^{d_1..d_m} at labels ks in chain order."""
+    if not supported(m, t, r, ks):
+        return ZERO, (ZERO,) * m
+    b = ZERO
+    c = [ZERO] * m
+    before = [ZERO] * (m + 1)                 # marks in front of a window receive its b weight
+    for n in range(1, m + 1):
+        q = m - n
+        for d in range(1, n + 1):
+            L = q + d
+            for a in range(n - d + 1):
+                prefix, window, suffix = ks[:a], ks[a:a + L], ks[a + L:]
+                grouped = {}
+                for perm in permutations(range(L)):
+                    key = (tuple(window[j] for j in perm[:d - 1]), tuple(window[j] for j in perm[d - 1:]))
+                    w, vs = _perm_weights(d, perm)
+                    acc = grouped.get(key)
+                    if acc is None:
+                        grouped[key] = [w] + list(vs)
+                    else:
+                        acc[0] += w
+                        for h in range(L):
+                            acc[h + 1] += vs[h]
+                for (middle, inner), acc in grouped.items():
+                    if not any(acc):
+                        continue
+                    val = _convolution(n, q, t, r, prefix, middle, inner, suffix)
+                    if not val:
+                        continue
+                    bt = acc[0] * val
+                    b += bt
+                    if a:
+                        before[0] += bt
+                        before[a] -= bt
+                    for h in range(L):
+                        c[a + h] += acc[h + 1] * val
+    run = ZERO
+    for i in range(m):
+        run += before[i]
+        c[i] += run
+    return b, tuple(c)
+
+
+def b_K(m, t, r, ks):
+    """b_K^(m)_{(t,r)}(k_1..k_m): the double-pole scalar of nu K^{d_1..d_m}_ab."""
+    return _chain_core(m, tuple(t), tuple(r), tuple(ks))[0]
+
+
+def _chain_marked(m, t, r, ks, mark):
+    """scalar of K^{d_1..d_m} with output number `mark` (1-based, in chain order) differentiated"""
+    return _chain_core(m, t, r, ks)[1][mark - 1]
 
 
 def _relocate(ks, i):

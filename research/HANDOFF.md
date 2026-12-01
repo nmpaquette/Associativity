@@ -179,6 +179,17 @@ or substituted via --theory / --nu --lam2). `contract(terms, T, a, b)` reproduce
 term (tests/test_symbolic.py: 6403 terms incl. matter a_*). Not covered: M J, Mt J, Mt M pairs; tree
 level of J J.
 
+## 5d. Fast chain scalars (2026-11-30, late)
+
+`research/analytic work/C_CLOSED_FORM_AGENT_PACKAGE.zip` (same K/P/Q formulas; its P, Q values are -3
+times ours because it strips lam-hat^2 u^(m-1)): ported its closed factorial marked weight and its
+one-pass chain evaluation as `kpq._closed_weights`, `kpq._chain_core`; `b_K`, `c_K` now use them.
+The old term-by-term code stays as `_b_K_reference`, `_chain_marked_reference` (cross-check in
+tests/test_kpq.py: 29,367 local weights for L <= 6 checked once, L <= 5 in the suite). Chain alone:
+five loops 5x faster, minimal level at seven loops 0.3 s and eight loops 2.8 s. The P/Q sectors are
+unchanged and are now the whole cost. Its `reference/bc_paper_editor.tex` is draft paper text for
+b, c; `reference/bc_compatibility_proofs.tex` has partial proofs and the list of open identities.
+
 ## 6. Suggested next steps, in order
 
 1. Set `Theory.tested` from the two-loop compatibility results (all four theories passed, all

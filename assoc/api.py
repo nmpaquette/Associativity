@@ -72,7 +72,9 @@ STATUS = {
            "3, 8 at 2 and 3 loops and N_f = 0, 3 at 4 loops, non-minimal labels and resonant P included; sl(3) "
            "with N_f = 0, 3 at 2 loops, at 3 loops and at the minimal 4-loop level; Sp(2) + 12 fundamentals, "
            "SU(4) + 4 flavours and SO(8) at 2 loops (sampled colours).  A unique candidate from necessary "
-           "conditions, like api.poles: not a proof of all Jacobi identities.  Cost grows about 17x per loop",
+           "conditions, like api.poles: not a proof of all Jacobi identities.  The chain (K) scalars use closed "
+           "factorial weights and are cheap (eight loops at the minimal level in seconds); the P and Q scalars "
+           "dominate the cost, which grows about 17x per loop",
 }
 
 
