@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "assoc"
+version = "0.1.0"
+description = "Exact all-loop OPE coefficients of the chiral algebra for 4d form factors (arXiv:2412.17168), with an associativity engine"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "N. M. Paquette" }]
+keywords = ["chiral algebra", "celestial holography", "twistor", "operator product expansion", "associativity", "form factors"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+dependencies = []
+
+[project.scripts]
+assoc = "assoc.__main__:main"
+
+[tool.setuptools]
+packages = ["assoc"]

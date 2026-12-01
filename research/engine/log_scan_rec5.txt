@@ -1,0 +1,4 @@
+ok   rec:sl:2:0:5:5,0:0,5         70 operator coefficients; 71s
+ok   rec:sl:2:3:5:3,2:2,3         72 operator coefficients; 278s
+ok   rec:sl:2:3:5:5,1:0,5         236 operator coefficients; 577s
+3 of 3 checks pass

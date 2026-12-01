@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.DS_Store
+.claude/
+
+# local research material that is not part of the repository
+research/archive/
+research/analytic work/
+research/*.pdf
+*.pkl

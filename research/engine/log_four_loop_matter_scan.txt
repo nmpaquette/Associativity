@@ -1,0 +1,8 @@
+N_f = 0: nu = 4, lambda^2 = 8: simple pole 225 coefficients, differ from rescaled formula 0; double pole 100, differ 0  [16s]
+N_f = 1: nu = 2, lambda^2 = 7: simple pole 225 coefficients, differ from rescaled formula 0; double pole 100, differ 0  [35s]
+N_f = 2: nu = 0, lambda^2 = 6: simple pole 225 coefficients, differ from rescaled formula 0; double pole 100, differ 0  [50s]
+N_f = 3: nu = -2, lambda^2 = 5: simple pole 225 coefficients, differ from rescaled formula 0; double pole 100, differ 0  [68s]
+N_f = 4: nu = -4, lambda^2 = 4: simple pole 225 coefficients, differ from rescaled formula 0; double pole 100, differ 0  [86s]
+N_f = 5: nu = -6, lambda^2 = 3: simple pole 225 coefficients, differ from rescaled formula 0; double pole 100, differ 0  [104s]
+N_f = 8: nu = -12, lambda^2 = 0: simple pole 225 coefficients, differ from rescaled formula 0; double pole 100, differ 0  [157s]
+325 operator coefficients over 7 values of N_f: highest degree in N_f = 1

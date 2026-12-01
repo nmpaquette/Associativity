@@ -1,0 +1,4 @@
+Theory(Sp(2), nf = 12; axion with lambda^2 = 3; C_A - T(R) = -6): directions disagree in 0 of 6 blocks;  control with wrong matter content: 6 of 6  [181s]
+Theory(SU(4), nf = 4; axion with lambda^2 = 6; C_A - T(R) = 0): directions disagree in 0 of 6 blocks;  control with wrong matter content: 6 of 6  [275s]
+Theory(SO(8), nf = 0; axion with lambda^2 = 3; C_A - T(R) = 6): directions disagree in 0 of 6 blocks;  control with doubled axion coupling: 6 of 6  [16402s]
+Theory(SU(3), nf = 0; axion with lambda^2 = 9; C_A - T(R) = 6): directions disagree in 0 of 6 blocks;  control with doubled axion coupling: 6 of 6  [22s]

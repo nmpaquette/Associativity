@@ -1,0 +1,79 @@
+ok   sl:2:0:2:1,1:1,1                 Theory(SU(2), nf = 0; axion with lambda^2 = 8; C_A - T(R) = 4): simple 17 coeffs, 0 differ; double 12 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 0s
+ok   sl:2:0:2:2,0:0,2                 Theory(SU(2), nf = 0; axion with lambda^2 = 8; C_A - T(R) = 4): simple 17 coeffs, 0 differ; double 12 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 0s
+ok   sl:2:0:2:2,1:1,2                 Theory(SU(2), nf = 0; axion with lambda^2 = 8; C_A - T(R) = 4): simple 72 coeffs, 0 differ; double 38 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 0s
+ok   sl:2:0:2:2,1:1,1                 Theory(SU(2), nf = 0; axion with lambda^2 = 8; C_A - T(R) = 4): simple 36 coeffs, 0 differ; double 15 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 0s
+ok   sl:2:0:2:3,0:0,2                 Theory(SU(2), nf = 0; axion with lambda^2 = 8; C_A - T(R) = 4): simple 36 coeffs, 0 differ; double 15 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 0s
+ok   sl:2:0:2:2,2:1,1                 Theory(SU(2), nf = 0; axion with lambda^2 = 8; C_A - T(R) = 4): simple 76 coeffs, 0 differ; double 38 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 0s
+ok   sl:2:0:2:3,1:2,3                 Theory(SU(2), nf = 0; axion with lambda^2 = 8; C_A - T(R) = 4): simple 190 coeffs, 0 differ; double 95 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 3s
+ok   sl:2:0:2:2,2:2,2                 Theory(SU(2), nf = 0; axion with lambda^2 = 8; C_A - T(R) = 4): simple 171 coeffs, 0 differ; double 88 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 2s
+ok   sl:2:0:2:1,3:3,0                 Theory(SU(2), nf = 0; axion with lambda^2 = 8; C_A - T(R) = 4): simple 114 coeffs, 0 differ; double 57 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 1s
+ok   sl:2:0:2:4,0:1,2                 Theory(SU(2), nf = 0; axion with lambda^2 = 8; C_A - T(R) = 4): simple 76 coeffs, 0 differ; double 38 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 0s
+ok   sl:2:0:3:3,0:0,3                 Theory(SU(2), nf = 0; axion with lambda^2 = 8; C_A - T(R) = 4): simple 28 coeffs, 0 differ; double 12 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 0s
+ok   sl:2:0:3:2,1:1,2                 Theory(SU(2), nf = 0; axion with lambda^2 = 8; C_A - T(R) = 4): simple 28 coeffs, 0 differ; double 12 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 1s
+ok   sl:2:0:3:3,1:1,3                 Theory(SU(2), nf = 0; axion with lambda^2 = 8; C_A - T(R) = 4): simple 230 coeffs, 0 differ; double 68 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 5s
+ok   sl:2:0:3:2,2:2,2                 Theory(SU(2), nf = 0; axion with lambda^2 = 8; C_A - T(R) = 4): simple 122 coeffs, 0 differ; double 18 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 5s
+ok   sl:2:0:3:3,0:1,3                 Theory(SU(2), nf = 0; axion with lambda^2 = 8; C_A - T(R) = 4): simple 78 coeffs, 0 differ; double 24 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 1s
+ok   sl:2:0:3:4,0:0,3                 Theory(SU(2), nf = 0; axion with lambda^2 = 8; C_A - T(R) = 4): simple 80 coeffs, 0 differ; double 24 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 1s
+ok   sl:2:0:3:2,2:1,2                 Theory(SU(2), nf = 0; axion with lambda^2 = 8; C_A - T(R) = 4): simple 80 coeffs, 0 differ; double 24 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 1s
+ok   sl:2:2:2:1,1:1,1                 Theory(SU(2), nf = 2; axion with lambda^2 = 6; C_A - T(R) = 0): simple 19 coeffs, 0 differ; double 12 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 0s
+ok   sl:2:2:2:2,0:0,2                 Theory(SU(2), nf = 2; axion with lambda^2 = 6; C_A - T(R) = 0): simple 19 coeffs, 0 differ; double 12 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 0s
+ok   sl:2:2:2:2,1:1,2                 Theory(SU(2), nf = 2; axion with lambda^2 = 6; C_A - T(R) = 0): simple 76 coeffs, 0 differ; double 38 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 1s
+ok   sl:2:2:2:2,1:1,1                 Theory(SU(2), nf = 2; axion with lambda^2 = 6; C_A - T(R) = 0): simple 38 coeffs, 0 differ; double 19 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 0s
+ok   sl:2:2:2:3,0:0,2                 Theory(SU(2), nf = 2; axion with lambda^2 = 6; C_A - T(R) = 0): simple 38 coeffs, 0 differ; double 19 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 0s
+ok   sl:2:2:2:2,2:1,1                 Theory(SU(2), nf = 2; axion with lambda^2 = 6; C_A - T(R) = 0): simple 76 coeffs, 0 differ; double 38 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 0s
+ok   sl:2:2:2:3,1:2,3                 Theory(SU(2), nf = 2; axion with lambda^2 = 6; C_A - T(R) = 0): simple 186 coeffs, 0 differ; double 95 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 10s
+ok   sl:2:2:2:2,2:2,2                 Theory(SU(2), nf = 2; axion with lambda^2 = 6; C_A - T(R) = 0): simple 171 coeffs, 0 differ; double 88 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 6s
+ok   sl:2:2:2:1,3:3,0                 Theory(SU(2), nf = 2; axion with lambda^2 = 6; C_A - T(R) = 0): simple 112 coeffs, 0 differ; double 57 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 2s
+ok   sl:2:2:2:4,0:1,2                 Theory(SU(2), nf = 2; axion with lambda^2 = 6; C_A - T(R) = 0): simple 74 coeffs, 0 differ; double 38 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 1s
+ok   sl:2:2:3:3,0:0,3                 Theory(SU(2), nf = 2; axion with lambda^2 = 6; C_A - T(R) = 0): simple 30 coeffs, 0 differ; double 12 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 1s
+ok   sl:2:2:3:2,1:1,2                 Theory(SU(2), nf = 2; axion with lambda^2 = 6; C_A - T(R) = 0): simple 30 coeffs, 0 differ; double 12 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 1s
+ok   sl:2:2:3:3,1:1,3                 Theory(SU(2), nf = 2; axion with lambda^2 = 6; C_A - T(R) = 0): simple 230 coeffs, 0 differ; double 72 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 16s
+ok   sl:2:2:3:2,2:2,2                 Theory(SU(2), nf = 2; axion with lambda^2 = 6; C_A - T(R) = 0): simple 134 coeffs, 0 differ; double 38 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 15s
+ok   sl:2:2:3:3,0:1,3                 Theory(SU(2), nf = 2; axion with lambda^2 = 6; C_A - T(R) = 0): simple 80 coeffs, 0 differ; double 28 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 4s
+ok   sl:2:2:3:4,0:0,3                 Theory(SU(2), nf = 2; axion with lambda^2 = 6; C_A - T(R) = 0): simple 80 coeffs, 0 differ; double 28 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 3s
+ok   sl:2:2:3:2,2:1,2                 Theory(SU(2), nf = 2; axion with lambda^2 = 6; C_A - T(R) = 0): simple 80 coeffs, 0 differ; double 28 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 3s
+ok   sl:2:3:2:1,1:1,1                 Theory(SU(2), nf = 3; axion with lambda^2 = 5; C_A - T(R) = -2): simple 19 coeffs, 0 differ; double 12 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 0s
+ok   sl:2:3:2:2,0:0,2                 Theory(SU(2), nf = 3; axion with lambda^2 = 5; C_A - T(R) = -2): simple 19 coeffs, 0 differ; double 12 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 0s
+ok   sl:2:3:2:2,1:1,2                 Theory(SU(2), nf = 3; axion with lambda^2 = 5; C_A - T(R) = -2): simple 76 coeffs, 0 differ; double 38 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 1s
+ok   sl:2:3:2:2,1:1,1                 Theory(SU(2), nf = 3; axion with lambda^2 = 5; C_A - T(R) = -2): simple 34 coeffs, 0 differ; double 19 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 0s
+ok   sl:2:3:2:3,0:0,2                 Theory(SU(2), nf = 3; axion with lambda^2 = 5; C_A - T(R) = -2): simple 34 coeffs, 0 differ; double 19 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 0s
+ok   sl:2:3:2:2,2:1,1                 Theory(SU(2), nf = 3; axion with lambda^2 = 5; C_A - T(R) = -2): simple 76 coeffs, 0 differ; double 38 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 1s
+ok   sl:2:3:2:3,1:2,3                 Theory(SU(2), nf = 3; axion with lambda^2 = 5; C_A - T(R) = -2): simple 190 coeffs, 0 differ; double 95 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 14s
+ok   sl:2:3:2:2,2:2,2                 Theory(SU(2), nf = 3; axion with lambda^2 = 5; C_A - T(R) = -2): simple 171 coeffs, 0 differ; double 88 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 8s
+ok   sl:2:3:2:1,3:3,0                 Theory(SU(2), nf = 3; axion with lambda^2 = 5; C_A - T(R) = -2): simple 114 coeffs, 0 differ; double 57 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 3s
+ok   sl:2:3:2:4,0:1,2                 Theory(SU(2), nf = 3; axion with lambda^2 = 5; C_A - T(R) = -2): simple 76 coeffs, 0 differ; double 38 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 1s
+ok   sl:2:3:3:3,0:0,3                 Theory(SU(2), nf = 3; axion with lambda^2 = 5; C_A - T(R) = -2): simple 30 coeffs, 0 differ; double 12 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 2s
+ok   sl:2:3:3:2,1:1,2                 Theory(SU(2), nf = 3; axion with lambda^2 = 5; C_A - T(R) = -2): simple 30 coeffs, 0 differ; double 12 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 2s
+ok   sl:2:3:3:3,1:1,3                 Theory(SU(2), nf = 3; axion with lambda^2 = 5; C_A - T(R) = -2): simple 230 coeffs, 0 differ; double 72 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 24s
+ok   sl:2:3:3:2,2:2,2                 Theory(SU(2), nf = 3; axion with lambda^2 = 5; C_A - T(R) = -2): simple 134 coeffs, 0 differ; double 38 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 21s
+ok   sl:2:3:3:3,0:1,3                 Theory(SU(2), nf = 3; axion with lambda^2 = 5; C_A - T(R) = -2): simple 80 coeffs, 0 differ; double 30 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 5s
+ok   sl:2:3:3:4,0:0,3                 Theory(SU(2), nf = 3; axion with lambda^2 = 5; C_A - T(R) = -2): simple 80 coeffs, 0 differ; double 30 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 4s
+ok   sl:2:3:3:2,2:1,2                 Theory(SU(2), nf = 3; axion with lambda^2 = 5; C_A - T(R) = -2): simple 80 coeffs, 0 differ; double 30 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 5s
+ok   sl:2:8:2:1,1:1,1                 Theory(SU(2), nf = 8; no axion; C_A - T(R) = -12): simple 18 coeffs, 0 differ; double 11 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 0s
+ok   sl:2:8:2:2,0:0,2                 Theory(SU(2), nf = 8; no axion; C_A - T(R) = -12): simple 18 coeffs, 0 differ; double 11 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 0s
+ok   sl:2:8:2:2,1:1,2                 Theory(SU(2), nf = 8; no axion; C_A - T(R) = -12): simple 72 coeffs, 0 differ; double 36 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 3s
+ok   sl:2:8:2:2,1:1,1                 Theory(SU(2), nf = 8; no axion; C_A - T(R) = -12): simple 36 coeffs, 0 differ; double 18 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 1s
+ok   sl:2:8:2:3,0:0,2                 Theory(SU(2), nf = 8; no axion; C_A - T(R) = -12): simple 36 coeffs, 0 differ; double 18 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 0s
+ok   sl:2:8:2:2,2:1,1                 Theory(SU(2), nf = 8; no axion; C_A - T(R) = -12): simple 72 coeffs, 0 differ; double 36 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 1s
+ok   sl:2:8:2:3,1:2,3                 Theory(SU(2), nf = 8; no axion; C_A - T(R) = -12): simple 180 coeffs, 0 differ; double 90 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 33s
+ok   sl:2:8:2:2,2:2,2                 Theory(SU(2), nf = 8; no axion; C_A - T(R) = -12): simple 162 coeffs, 0 differ; double 83 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 20s
+ok   sl:2:8:2:1,3:3,0                 Theory(SU(2), nf = 8; no axion; C_A - T(R) = -12): simple 102 coeffs, 0 differ; double 54 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 6s
+ok   sl:2:8:2:4,0:1,2                 Theory(SU(2), nf = 8; no axion; C_A - T(R) = -12): simple 72 coeffs, 0 differ; double 36 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 3s
+ok   sl:2:8:3:3,0:0,3                 Theory(SU(2), nf = 8; no axion; C_A - T(R) = -12): simple 30 coeffs, 0 differ; double 12 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 4s
+ok   sl:2:8:3:2,1:1,2                 Theory(SU(2), nf = 8; no axion; C_A - T(R) = -12): simple 30 coeffs, 0 differ; double 12 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 5s
+ok   sl:2:8:3:3,1:1,3                 Theory(SU(2), nf = 8; no axion; C_A - T(R) = -12): simple 228 coeffs, 0 differ; double 72 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 50s
+ok   sl:2:8:3:2,2:2,2                 Theory(SU(2), nf = 8; no axion; C_A - T(R) = -12): simple 134 coeffs, 0 differ; double 38 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 46s
+ok   sl:2:8:3:3,0:1,3                 Theory(SU(2), nf = 8; no axion; C_A - T(R) = -12): simple 80 coeffs, 0 differ; double 30 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 11s
+ok   sl:2:8:3:4,0:0,3                 Theory(SU(2), nf = 8; no axion; C_A - T(R) = -12): simple 80 coeffs, 0 differ; double 30 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 9s
+ok   sl:2:8:3:2,2:1,2                 Theory(SU(2), nf = 8; no axion; C_A - T(R) = -12): simple 80 coeffs, 0 differ; double 30 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 11s
+ok   sl:2:0:4:4,0:0,4                 Theory(SU(2), nf = 0; axion with lambda^2 = 8; C_A - T(R) = 4): simple 41 coeffs, 0 differ; double 20 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 6s
+ok   sl:2:0:4:2,2:2,2                 Theory(SU(2), nf = 0; axion with lambda^2 = 8; C_A - T(R) = 4): simple 41 coeffs, 0 differ; double 20 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 7s
+ok   sl:2:0:4:3,1:1,3                 Theory(SU(2), nf = 0; axion with lambda^2 = 8; C_A - T(R) = 4): simple 41 coeffs, 0 differ; double 20 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 7s
+ok   sl:2:0:4:4,1:0,4                 Theory(SU(2), nf = 0; axion with lambda^2 = 8; C_A - T(R) = 4): simple 134 coeffs, 0 differ; double 45 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 14s
+ok   sl:2:0:4:3,2:2,2                 Theory(SU(2), nf = 0; axion with lambda^2 = 8; C_A - T(R) = 4): simple 134 coeffs, 0 differ; double 45 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 16s
+ok   sl:2:3:4:4,0:0,4                 Theory(SU(2), nf = 3; axion with lambda^2 = 5; C_A - T(R) = -2): simple 45 coeffs, 0 differ; double 20 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 23s
+ok   sl:2:3:4:2,2:2,2                 Theory(SU(2), nf = 3; axion with lambda^2 = 5; C_A - T(R) = -2): simple 45 coeffs, 0 differ; double 20 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 27s
+ok   sl:2:3:4:3,1:1,3                 Theory(SU(2), nf = 3; axion with lambda^2 = 5; C_A - T(R) = -2): simple 45 coeffs, 0 differ; double 20 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 28s
+ok   sl:2:3:4:4,1:0,4                 Theory(SU(2), nf = 3; axion with lambda^2 = 5; C_A - T(R) = -2): simple 134 coeffs, 0 differ; double 41 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 56s
+ok   sl:2:3:4:3,2:2,2                 Theory(SU(2), nf = 3; axion with lambda^2 = 5; C_A - T(R) = -2): simple 134 coeffs, 0 differ; double 41 coeffs, 0 differ; soft-choice mismatches 0; 9 colour pairs; 62s
+78 of 78 cases agree

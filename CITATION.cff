@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper below."
+title: "assoc: OPE coefficients of the all-orders chiral algebra for 4d form factors"
+version: 0.1.0
+license: MIT
+authors:
+  - family-names: Paquette
+    given-names: "N. M."
+preferred-citation:
+  type: article
+  title: "Associativity is enough: an all-orders 2d chiral algebra for 4d form factors"
+  authors:
+    - family-names: Fernández
+      given-names: "V. E."
+    - family-names: Paquette
+      given-names: "N. M."
+  year: 2024
+  identifiers:
+    - type: other
+      value: "arXiv:2412.17168"

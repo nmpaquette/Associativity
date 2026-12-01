@@ -1,0 +1,3 @@
+Theory(SU(4), nf = 4; axion with lambda^2 = 6; C_A - T(R) = 0) dim g = 15
+one loop: 914 sampled equations, 0 with no unknowns violated; consistent=True  [3s]
+two loops: poles of J J at total (2,2) for 4 colour pairs: 84 coefficients; lowering directions disagree in 0 blocks  [8s]
