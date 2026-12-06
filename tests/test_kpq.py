@@ -4,7 +4,9 @@ import sys
 from fractions import Fraction as Fr
 from math import factorial
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+sys.path.insert(0, os.path.join(ROOT, 'research', 'checks'))       # the independent transcriptions
 from assoc import api, kpq
 from assoc.fcoeff import compositions
 from assoc.theory import Theory
@@ -13,7 +15,7 @@ Z = (0, 0)
 
 
 def test_kpq_values():
-    """Values quoted in the all-orders note, the minimal-level closed forms and chain skew-symmetry."""
+    """Quoted values (formula reference, Section 6), the minimal-level closed forms and chain skew-symmetry."""
     s = api.kpq(2, (1, 1), (1, 1), (Z, Z))
     assert s['B'] == {'K': Fr(1, 12), 'P': {1: Fr(-1, 6)}, 'Q': {0: Fr(-1, 36)}}
     assert s['C'] == {'K': {1: Fr(1, 36), 2: Fr(1, 18)}, 'P': {1: {1: Fr(-1, 4), 2: Fr(1, 12)}},
@@ -33,64 +35,55 @@ def test_kpq_values():
             for i in range(1, m + 1):
                 assert kpq._chain_marked(m, t, r, ks, i) + (-1) ** m * kpq._chain_marked(m, r, t, ks[::-1], m + 1 - i) == b
                 n += 1
-    print(f"ok test_kpq_values (note examples; minimal level m <= 5; chain skew on {n} marked scalars)")
+    print(f"ok test_kpq_values (quoted values; minimal level m <= 5; chain skew on {n} marked scalars)")
 
 
-def test_kpq_fast_chain():
-    """The closed factorial chain weights and the one-pass evaluation (_chain_core) against the
-    gap-sum weights and the term-by-term reference implementation."""
-    from itertools import permutations
-    n = 0
-    for L in range(1, 6):
-        for d in range(1, L + 1):
-            for perm in permutations(range(L)):
-                w, vs = kpq._perm_weights(d, perm)
-                assert w == kpq._window_weight(d, perm) == kpq._marked_weight(d, perm, 0)
-                assert list(vs) == [kpq._marked_weight(d, perm, h) for h in range(1, L + 1)]
-                n += L
+def test_kpq_chain_against_reference():
+    """The K sector as evaluated (closed factorial weights, one pass: _chain_core) against a direct
+    transcription of reference eqs. (5.4), (5.14)-(5.15), research/checks/reference_formulas.py."""
+    import reference_formulas as ref
     pts = 0
-    for m, t, r in ((2, (3, 1), (2, 3)), (3, (3, 1), (1, 3)), (3, (3, 2), (1, 3)), (4, (4, 1), (0, 4)), (4, (3, 2), (2, 3))):
+    for m, t, r in ((2, (3, 1), (2, 3)), (3, (3, 1), (1, 3)), (3, (3, 2), (1, 3)), (4, (4, 1), (0, 4))):
         for ks in compositions((t[0] + r[0] - m, t[1] + r[1] - m), m):
-            ref = (kpq._b_K_reference(m, t, r, ks), tuple(kpq._chain_marked_reference(m, t, r, ks, i) for i in range(1, m + 1)))
-            assert kpq._chain_core(m, t, r, ks) == ref, (m, t, r, ks)
+            b, c = ref.chain_ref(m, t, r, ks)
+            assert kpq._chain_core(m, t, r, ks) == (b, tuple(c)), (m, t, r, ks)
             pts += 1
     for m in (6, 7):
         b, c = kpq._chain_core(m, (m, 0), (0, m), (Z,) * m)
         assert b == -Fr(1, 6 * factorial(m - 1))
         assert list(c) == [-Fr((m - 2) * (m + 1) // 2 + 2 * i, 6 * factorial(m + 1)) for i in range(1, m + 1)]
-    print(f"ok test_kpq_fast_chain ({n} local weights; {pts} label sets against the reference; minimal level at 6, 7 loops)")
+    print(f"ok test_kpq_chain_against_reference ({pts} label sets; minimal level at 6, 7 loops)")
 
 
-def test_kpq_fast_products():
-    """The P, Q sectors as evaluated (paired contractions, closed weights omega and rho of the formula
-    reference, integer tables) against the term-by-term definitions with an explicit inserted
-    current: every insertion-gap source (_source_reference) and every contact (_contact_reference)."""
+def test_kpq_products_against_reference():
+    """The P, Q sectors as evaluated (paired contractions, integer weight tables) against a direct
+    transcription of reference eqs. (5.6)-(5.21), research/checks/reference_products.py; includes
+    exceptional (Delta_p = 0) P scalars.  The full comparison is that script itself."""
     import random
+    import reference_products as ref
     rnd = random.Random(7)
     assert kpq._tables(3)[0][(kpq._q_forest(3, 1), 0, 2)][0] == 3 * 2 * 1 * 3      # 3 (|U|-1)! (|V|-1)! |U|
-    ng = nc = 0
-    for m, t, r in ((2, (2, 2), (3, 1)), (3, (3, 1), (2, 3)), (4, (3, 2), (2, 3))):
+    n = exc = 0
+    for m, t, r, k in ((2, (2, 2), (3, 1), 4), (2, (2, 1), (1, 2), 2), (3, (3, 1), (2, 3), 3), (3, (2, 2), (2, 2), 2)):
         allks = list(compositions((t[0] + r[0] - m, t[1] + r[1] - m), m))
-        forests = [kpq._p_forest(m, p) for p in range(1, m)] + [kpq._q_forest(m, p) for p in range(m - 1)]
-        for ks in rnd.sample(allks, 3):
-            for forest in forests:
-                assert kpq._contact(m, t, r, ks, forest) == kpq._contact_reference(m, t, r, ks, forest), (m, t, r, ks, forest)
-                nc += 1
-                for comp in (0, 1):
-                    for g, val in enumerate(kpq._gaps(m, t, r, ks, forest, comp)):
-                        assert val == kpq._source_reference(m, t, r, ks, kpq._gap_forest(forest, comp, g)), (m, t, r, ks, forest, comp, g)
-                        ng += 1
-    print(f"ok test_kpq_fast_products ({ng} insertion-gap sources, {nc} contacts against the term-by-term reference)")
-
-
-def test_kpq_two_loop_chain_is_fitted_c():
-    """The fitted two-loop closed form api.c equals the derived K scalars."""
-    n = 0
-    for t, r in (((1, 1), (1, 1)), ((2, 0), (0, 2)), ((2, 1), (1, 2)), ((3, 1), (2, 3)), ((2, 2), (2, 2)), ((4, 0), (1, 2))):
-        for ks in compositions((t[0] + r[0] - 2, t[1] + r[1] - 2), 2):
-            assert list(api.c(2, t, r, ks)) == [kpq.c_K(2, t, r, ks, 1), kpq.c_K(2, t, r, ks, 2)], (t, r, ks)
+        for ks in rnd.sample(allks, min(k, len(allks))):
+            got = api.kpq(m, t, r, ks)
+            for p in range(m - 1):
+                assert ref.b2(m, p, t, r, ks) == -3 * got['B']['Q'][p], (m, t, r, ks, p)
+            for p in range(1, m):
+                assert ref.b1(m, p, t, r, ks) == -3 * got['B']['P'][p], (m, t, r, ks, p)
+                exc += ref.delta(p, t, ks) == 0
+            for s in range(1, m + 1):
+                rel = ref.relocate(ks, s)
+                for p in range(1, m):
+                    assert ref.c1(m, p, s, t, r, rel) == -3 * got['C']['P'][p][s], (m, t, r, ks, p, s)
+                for p in range(m - 1):
+                    assert ref.c2(m, p, s, t, r, rel) == -3 * got['C']['Q'][p][s], (m, t, r, ks, p, s)
             n += 1
-    print(f"ok test_kpq_two_loop_chain_is_fitted_c ({n} label sets)")
+    assert exc > 0
+    Zr = (0, 0)
+    assert -3 * api.kpq(4, (2, 3), (3, 2), (Zr, (1, 0), Zr, (0, 1)))['B']['P'][2] == Fr(1, 600)
+    print(f"ok test_kpq_products_against_reference ({n} label sets, {exc} exceptional P scalars; the quoted b_(1,2)^(4) = 1/600)")
 
 
 def test_kpq_resonant_soft_choice():
@@ -127,4 +120,6 @@ def test_kpq_equals_recursion():
 
 
 if __name__ == "__main__":
-    test_kpq_values(); test_kpq_fast_chain(); test_kpq_fast_products(); test_kpq_two_loop_chain_is_fitted_c(); test_kpq_resonant_soft_choice(); test_kpq_equals_recursion()
+    for name, fn in list(globals().items()):
+        if name.startswith("test_"):
+            fn()

@@ -1,0 +1,161 @@
+# Status: what is established, how it was checked, what is open
+
+This page says how far each formula in the package has been tested and what remains open. The
+formulas themselves are in the [formula reference](coefficients/closed_form_coefficients_reference.pdf);
+equation numbers below are the reference's. Every check named here is a script in
+[`research/checks/`](../research/checks/README.md) or a test in `tests/`, and every comparison is
+in exact rational arithmetic.
+
+## The coefficients
+
+| Coefficient | OPE | Formula | How it has been checked |
+|---|---|---|---|
+| f | J̃ J | (2.5), (2.10) | both lowering orders of the recursion agree; the J̃ J J associativity equation on 24,786 label sets through three loops; J̃ J J in the engine through two loops |
+| a | J J → J J̃ᵐ | (3.2) | J J J and J̃ J J associativity through two loops (engine) |
+| g, h₁, h₂ | J J → E J̃ᵐ | (3.3)–(3.5) | associativity and covariance at one loop (engine); at higher loops they enter the J J J identities checked for b, c below |
+| k, l | F J | (3.6), (3.7) | F J J associativity and covariance at tree level and one loop |
+| a∗, d∗, e∗, h∗ | matter | (3.11)–(3.14) | through two loops for sl(2) with N_f flavours (engine) |
+| i | J J → F J̃ᵐ | (4.2) | compatible with the fibre SL(2) through two loops; it enters every J J J identity checked for b, c below, including all terms that contain F |
+| j | E J | (4.4)–(4.5) | compatible with the fibre SL(2) and E J J associative through two loops; uses f at physical labels only |
+| b_λ, c_λ | J J → J̃ᵐ | Section 5 | see the next section |
+
+"Engine" means the general associativity engine (`assoc/ope.py`): it takes the OPEs of the
+generators and evaluates Jacobi identities of the full algebra term by term, with no formula
+specific to this algebra built in.
+
+## The complete J J poles b_λ and c_λ
+
+b_λ = b + λ̂²d (double pole) and c_λ = c + λ̂²e (simple pole) are the complete J̃-only terms of
+J J. They live on three families of colour tensors: the chain K, multiplying ν = C_A − T(R), and
+the chain products P_p and Q_p, multiplying λ². The code reaches them by three independent routes.
+
+1. **Closed formulas** (`api.kpq`, `assoc/kpq.py`): Section 5 of the reference. Finite sums of
+   products of f with rational weights, valid for any gauge algebra and matter content, at any
+   loop order.
+2. **Direct recursion** (`api.poles`, `assoc/determine.py`): the Jacobi identity of J[t], J[v],
+   J[ε] with ε a unit label determines the poles of J[t] J[v + ε] from lower ones. Evaluated by
+   the engine for a chosen gauge algebra. It uses a subset of the Jacobi identities, so on its own
+   it gives the unique candidate, not a proof.
+3. **Solving** (`assoc/solve.py`): leave b, c unknown on all invariant tensors, impose every J J J
+   Jacobi identity at given label totals together with fibre-SL(2) covariance, and solve exactly.
+   Slow, but it assumes nothing about the form of the answer.
+
+### What the reference proves
+
+Section 7 of the reference states a conditional theorem: given the identities of the known
+sectors (those of f, of the matter coefficients and of i, j), the collected b_λ, c_λ satisfy the
+associativity equations for every label of the third current, and are unique once the known
+sectors and the one-loop normalisation are fixed. Not all of those input identities are proved at
+every loop order. The derivation is in longer notes that are not in this repository.
+
+### What the code checks
+
+**The code evaluates the reference's formulas.** `reference_formulas.py` and
+`reference_products.py` transcribe the formulas directly from the reference, independently of the
+package, and compare.
+
+| Formula | Loop orders | Comparisons | Result |
+|---|---|---|---|
+| f path sum (2.10) | 1–3 | 159 | equal |
+| i (4.2) | 0–2 | 236 | equal |
+| j (4.4)–(4.5) | 0–2 | 511 | equal |
+| single-chain b (5.4) and c_s (5.14)–(5.15) | 1–4 | 1,060 | equal |
+| short b₂,₀ (5.5) | 2–4 | 329 | equal |
+| b₂,ₚ (5.8) | 2–4 | 1,383 | equal |
+| b₁,ₚ, Δ_p ≠ 0 (5.10) | 2–4 | 1,120 | equal |
+| b₁,ₚ, Δ_p = 0 (5.11)–(5.13) | 2–4 | 263 (114 non-zero) | equal |
+| c₁,ₚ;ₛ and c₂,ₚ;ₛ (5.16)–(5.21) | 2–4 | 7,948 | equal |
+| every number quoted in Section 6, and b₁,₂⁽⁴⁾ = u³/600 | | 39 | equal |
+
+**Formulas = direct recursion**, operator coefficient by operator coefficient: 379 coefficients
+through three loops in sl(2) with N_f = 0, 2, 3, 8 and in sl(3) (`tests/test_kpq.py`), and 378
+coefficients at five loops in sl(2) with N_f = 0 and 3 (`consistency_scan.py`, mode `rec`).
+
+**Direct recursion = solving**: every coefficient through four loops in su(2), with matter, and
+through three loops in sl(3) (`determine_validate.py`).
+
+**Sufficiency.** `sufficiency.py` puts the formula values into the OPE table and evaluates the
+complete J J J Jacobi identity: every component, every order up to m, for every label triple with
+t + r + s = T. The formulas were derived from two components with one unit label, so everything
+else is a test. b and c enter no other Jacobi identity. No non-zero coefficient was found.
+
+| Theory | Loops | Label totals T | Colours |
+|---|---|---|---|
+| SU(2), axion only | 2 | (2,2) (2,3) (3,3) (4,4) (4,5) (5,5) | all |
+| | 3 | (3,3) (3,4) (4,4) (4,5) (5,5) (5,6) (6,6) | all |
+| | 4 | (4,4) (4,5) (5,5) (5,6) (6,6) | all |
+| | 5 | (5,5) (5,6) | all |
+| SU(2), N_f = 3 (with axion) | 2, 3 | (3,3) (4,4) (4,5) | all |
+| | 4 | (4,4) (4,5) (5,5) | all |
+| SU(2), N_f = 8 (no axion) | 2, 3 | (3,3) (4,4) (4,5) | all |
+| | 4 | (4,4) (4,5) (5,5) | all |
+| SU(3), axion only | 2 | (3,3) (3,4) (4,4) | 40 sampled per label triple |
+| | 3 | (3,3) (3,4) (4,4) (4,5) | 40 sampled |
+| | 4 | (4,4) (4,5) | 20 sampled |
+| SU(3), N_f = 3 (with axion) | 2, 3 | (3,3) (3,4) (4,4) | 40 sampled |
+| | 4 | (4,4) (4,5) | 20 sampled |
+| Sp(2) + 12, SU(4) + 4, SO(8) | 2, 3 | (3,3) (3,4) | 12 sampled |
+
+Negative controls: scaling one sector (K, P or Q) of the order-m formula by 11/10 produces
+thousands of non-zero coefficients, all at order m. The exception is the K control in SU(3) with
+N_f = 3, which passes as it must: C_A − T(R) = 0 there, so the K sector is absent.
+
+Limits of this check: colours are sampled outside SU(2); one ordering of each label triple; at
+four and five loops the label totals are the first one or two levels where the order-m poles
+appear. It is strong evidence, not a proof.
+
+**Identities behind the derivation** (`consistency_scan.py`): the chain Ward identity at general
+labels (27 of 27 cases, two to six loops), the P sector at and away from Δ_p = 0 with both
+lowering directions (27 of 27, two to six loops), and operator skew-symmetry and fibre-SL(2)
+covariance of the assembled poles (80 of 80: sl(2) and sl(3) through five loops, Sp(2) and SO(8)
+at three).
+
+**Other gauge algebras** (`validate_family_two_loop.py`): at two loops, t = (2,1), r = (1,2), the
+two lowering directions of the recursion agree for Sp(2) + 12 fundamentals, SU(4) + 4 flavours,
+SO(8) and SU(3), and disagree in every block for each control (wrong matter content, or a doubled
+axion coupling). This is what `Theory.tested` records. It is a compatibility check on sampled
+colour pairs.
+
+## Structural results
+
+- J[0] J[K] is tree-level without this being imposed.
+- With matter, the one-loop b and c are the axion-only values times (2h∨ − T(R))/(2h∨).
+- Through four loops at the lowest label total, full-length chains scale with ν and every other
+  tensor with λ², exactly linearly in N_f (`matter_scan.py`, `four_loop_matter_scan.py`).
+- d and e are non-zero: b_λ and c_λ need the product tensors P_p, Q_p (for instance K_ab K^{de}
+  at two loops), not only the chain K.
+- At ((m,0),(0,m)) with all outputs J̃[0]: b = −1/(6 (m−1)!) and the chain part of c is
+  −[(m−2)(m+1)/2 + 2s]/(6 (m+1)!), checked through seven loops.
+- When all outputs but one are J̃[0], the chain scalars reduce to a function of the degrees of t
+  and r times a single SL(2) invariant. At two loops b and one of the two c's are rational in the
+  degrees; the other c contains harmonic numbers (`reduced_coefficients.py`).
+
+## Open
+
+- **A proof at all orders** that does not rest on unproved known-sector identities. In code,
+  sufficiency is tested only at the levels in the table above.
+- **g, h₁, h₂, k, l beyond one loop** are tested only indirectly, through the J J J identities in
+  which they appear.
+- **The split of b_λ into b and d, and of c_λ into c and e.** Only the totals are determined. A
+  separate meaning for b, d, c, e needs a definition first.
+- **The fibre SL(2) on the axion towers E, F** is taken to act linearly; the quantum
+  transformation law is not derived.
+- **Simpler closed forms**: of f beyond the path sum (2.10), and of the remaining finite sums in
+  Section 5.
+- **Other theories**: exceptional gauge algebras and matter in other representations are not set
+  up in `Theory`. The scalar formulas do not depend on the algebra; what is missing is the group
+  theory and the anomaly bookkeeping.
+- **Speed**: pure Python. The product scalars of `api.kpq` are practical through six loops (about
+  9 s of table building per process, then one to two seconds per label set).
+
+## Advice for anyone extending the checks
+
+- Make sure a test reaches the loop order and the sector it claims to test. Labels that are too
+  small make a test pass vacuously; a compatibility test at label total (2,2) cannot see the
+  anomaly. Use a negative control.
+- Compare tensors as operators. The tensor bases are redundant once the J̃'s commute, so scalar
+  representatives can differ by terms that cancel after collection.
+- When solving, lower-order b and c must be supplied as known: the engine drops products of two
+  unknowns.
+- Long engine runs for sl(3) take hours. Prefer `api.poles`, sampled colours, su(2), or sl(2) with
+  matter.

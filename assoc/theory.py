@@ -7,7 +7,7 @@
     T.ope(('J', 0, (1, 1)), ('J', 2, (1, 1)), 2)      # all two-loop terms of J_E12[1,1] J_E21[1,1]
 
 Theories: gauge algebra sl(N), with nf flavours of Dirac fermions in the fundamental (R = nf copies
-of N + N-bar) and, when needed, the axion.  Anomaly cancellation, eq. (2.10),
+of N + N-bar) and, when needed, the axion.  Anomaly cancellation, paper eq. (2.10),
     Tr_adj X^4 - Tr_R X^4 = lambda^2 (tr_fund X^2)^2,
 holds with  lambda^2 = 6 + N - nf  for N = 2, 3 (any nf with lambda^2 >= 0), and for N >= 4 only if
 nf = N, with lambda^2 = 6.  lambda^2 = 0 means no axion (the E, F towers decouple).
@@ -21,7 +21,7 @@ t = (t1, t2).  ``ope(X, Y, m)`` returns the m-loop terms of X(z) Y(0) in the PAP
 where the OPE term is  prefactor * value * (16 pi^2)^(-m) * monomial / z^pole,  and a monomial is a
 tuple of fields (type, colour-or-matter index or None, label, number of z-derivatives) in
 normal-ordered product.  For J J the Jt-only terms are the complete b + lam-hat^2 d and
-c + lam-hat^2 e, obtained by the direct recursion of assoc/determine.py (see api.STATUS['b']).
+c + lam-hat^2 e, obtained by the direct recursion of assoc/determine.py (see api.STATUS['kpq']).
 """
 from fractions import Fraction
 
@@ -41,7 +41,7 @@ class Theory:
     'sl'     sl(N)     nf flavours (fundamental + anti-fundamental)   N = 2, 3: any nf <= 6 + N;  N >= 4: nf = N
     'so'     so(N)     nf real vectors                                nf = N - 8          (so N >= 8)
     'sp'     sp(N)     nf fundamentals (2N-dimensional), nf even      nf = 2N + 8
-    with the axion coupling lambda^2 fixed by eq. (2.10).  These rules are not put in by hand:
+    with the axion coupling lambda^2 fixed by paper eq. (2.10).  These rules are not put in by hand:
     the identity  Tr_adj X^4 = alpha Tr_def X^4 + beta K(X,X)^2  is fitted exactly for the chosen
     algebra (assoc.algebra.quartic_anomaly) and nf must cancel alpha.  nf=None picks the required
     value (0 where the axion alone suffices).  K is the trace in the defining representation."""

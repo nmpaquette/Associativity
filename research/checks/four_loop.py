@@ -1,4 +1,4 @@
-"""A first four-loop test: su(2), axion only, covariant scheme, label total (4,4)
+"""A first four-loop test: su(2), axion only, label total (4,4), by solving (assoc/solve.py)
 (the minimal level: inputs ((a,4-a),(4-a,a)), all four outputs Jt[0]).
 
 Stages (each solved with all J J J identities at its label totals + covariance of its own order):

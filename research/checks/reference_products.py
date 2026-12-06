@@ -323,7 +323,7 @@ def main():
             for t, r in api.compositions(T, 2):
                 if beta(t) < m or beta(r) < m:
                     continue
-                for ks in api.support('b', m, t, r):
+                for ks in api.support('kpq', m, t, r):
                     got = api.kpq(m, t, r, ks)
                     for p in range(m - 1):
                         count['b2'] += 1

@@ -8,7 +8,7 @@
     python -m assoc terms 3 "J[3,0]" "J[0,4]"                 # command line
 
 No gauge algebra is chosen: the answer is valid for every theory, with the two theory-dependent
-numbers left as symbols,  nu = C_A - T(R)  and  lam^2 = lambda_{g,R}^2 of eq. (2.10)
+numbers left as symbols,  nu = C_A - T(R)  and  lam^2 = lambda_{g,R}^2 of the anomaly condition, paper eq. (2.10)
 (pass nu=..., lam_sq=... or a Theory to have them multiplied in).  Supported pairs:
 J J, Jt J, E J, F J (first operator at z, second at 0; colour indices a, b).
 
@@ -23,15 +23,15 @@ A term is a dict
     fields     tuple of (type, label, derivatives, colour): type 'J', 'Jt', 'E', 'F', 'M', 'Mt';
                colour is 'd' (adjoint index), 'i' (matter index) or None
 
-Tensors:  K^{d_1..d_n}_{ab} = the chain of eq. (3.14);  J^{d_1..d_n}_b = K^{d_1 e} K^{d_2..d_n}_{eb};
-P_p, Q_p = the chain products of assoc/kpq.py;  G = the mixed gauge/matter chain of eq. (3.15).
+Tensors:  K^{d_1..d_n}_{ab} = the chain of paper eq. (3.14);  J^{d_1..d_n}_b = K^{d_1 e} K^{d_2..d_n}_{eb};
+P_p, Q_p = the chain products of assoc/kpq.py;  G = the mixed gauge/matter chain of paper eq. (3.15).
 Sums over output labels are over ORDERED label lists: every term returned is to be added as it
 stands, with no symmetry factor.
 """
 from fractions import Fraction
 
 from . import kpq
-from .coeffs import bj_covariant, i_covariant
+from .coeffs import beta_j_coefficient, i_coefficient
 from .fcoeff import compositions, f
 
 HB = 'hbar^%d'
@@ -86,7 +86,7 @@ def _jj(m, t, r, matter):
     tot1 = (tot[0] - 1, tot[1] - 1)
     if min(tot1) >= 0:
         for ks in compositions(tot1, m + 1):
-            v = i_covariant(m, t, r, ks)
+            v = i_coefficient(m, t, r, ks)
             if v:
                 fields = [('F', ks[0], 0, None)] + [('Jt', k, 0, 'd') for k in ks[1:]]
                 out.append(_term(1, ax, None, v, 'i', ('K', (), tuple(range(1, m + 1))), fields))
@@ -158,7 +158,7 @@ def _ej(m, t, r):
     if min(tot) < 0:
         return out
     for ks in compositions(tot, m + 1):
-        v = bj_covariant(m, t, r, ks) / _beta(t)
+        v = beta_j_coefficient(m, t, r, ks) / _beta(t)
         if v:
             out.append(_term(1, AX % (2 * m + 1), None, v, 'j', ('J', (), tuple(range(m + 1))), [('Jt', k, 0, 'd') for k in ks]))
     return out
@@ -189,7 +189,7 @@ def ope_terms(m, X, Y, matter=True):
         raise ValueError("supported pairs: J J, Jt J, E J, F J")
     if tx == 'J':
         if m < 1:
-            raise ValueError("J J: loop order m >= 1 (tree level is eq. (2.12))")
+            raise ValueError("J J: loop order m >= 1 (tree level is paper eq. (2.12))")
         return _jj(m, t, r, matter)
     if m < 0:
         raise ValueError("m >= 0")
@@ -240,7 +240,7 @@ def show(m, X, Y, nu=None, lam_sq=None, matter=False):
              "repeated indices summed)"]
     if any(x['factor'] for x in terms):
         if nu is None or lam_sq is None:
-            lines.append("nu = C_A - T(R),  lam^2 = lambda_{g,R}^2 of eq. (2.10)")
+            lines.append("nu = C_A - T(R),  lam^2 = lambda_{g,R}^2 of paper eq. (2.10)")
         else:
             lines.append(f"evaluated with nu = {nu}, lam^2 = {lam_sq}")
     if not terms:

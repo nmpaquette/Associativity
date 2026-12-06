@@ -4,7 +4,7 @@ At m loops the Jt-only part of J_a[t](z) J_b[r](0) is
 
     nu * (scalar) * K  +  lambda^2 * sum_p (scalar) * P_p  +  lambda^2 * sum_p (scalar) * Q_p
 
-with nu = C_A - T(R), lambda^2 the anomaly coefficient of eq. (2.10), K the chain of eq. (3.14) and
+with nu = C_A - T(R), lambda^2 the anomaly coefficient of paper eq. (2.10), K the chain of paper eq. (3.14) and
 P_p, Q_p products of two chains (definitions at the top of assoc/kpq.py).  The scalars do not depend
 on the theory.
 

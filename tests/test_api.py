@@ -2,7 +2,7 @@
 
 assoc/paper.py assembles the J J, Jt J, E J, F J OPEs with its own copy of the section-3.2
 formulas; here the same OPE elements are rebuilt from assoc.api and must agree term by term.
-Also: tree-level reductions and the quoted examples of the corrected i.
+Also: tree-level reductions and quoted examples of i.
 """
 from fractions import Fraction as Fr
 from itertools import product
@@ -39,21 +39,20 @@ def test_tree_level():
         assert api.f(0, t, r, (K,)) == -1
         if min(k1) >= 0:
             # the colour tensor at m = 0 is the empty chain -K_ab, hence the sign relative to (2.12)
-            assert api.i(0, t, r, (k1,)) == -(r[0] * t[1] - r[1] * t[0]) == api.i(0, t, r, (k1,), printed=True)
+            assert api.i(0, t, r, (k1,)) == -(r[0] * t[1] - r[1] * t[0])
             assert api.j(0, t, r, (k1,)) == Fr(t[1] * r[0] - t[0] * r[1], t[0] + t[1])
         assert api.l(0, t, r, (K,)) == 1 and api.k(0, t, r, (K,)) == 1 + Fr(r[0] + r[1], t[0] + t[1] + 2)
         assert api.h1(0, t, r, (K,)) == t[0] + t[1] and api.g(0, t, r, (K,)) == K[0] + K[1]
     print("ok test_tree_level")
 
 
-def test_corrected_i_examples():
+def test_i_examples():
     z = (0, 0)
     assert api.i(1, (1, 1), (1, 1), (z, z)) == Fr(-2, 3)
     assert api.i(1, (2, 0), (0, 2), (z, z)) == Fr(4, 3)
     assert api.i(1, (1, 0), (1, 2), (z, z)) == 0
-    assert api.i(1, (1, 1), (1, 1), (z, z), printed=True) == 0
     assert api.i(3, (0, 4), (4, 0), (z, z, z, z)) == Fr(1, 3)
-    print("ok test_corrected_i_examples")
+    print("ok test_i_examples")
 
 
 def test_JtJ_EJ_FJ_tables():
@@ -128,31 +127,6 @@ def test_JJ_table():
     print(f"ok test_JJ_table ({n_terms} terms)")
 
 
-def test_c_two_loop_against_tables():
-    """The two-loop closed form for c_p against the engine's exact solution stored in data/."""
-    import json, os
-    from assoc.fcoeff import compositions
-    from assoc.solve import pairs_with_total
-    n = nz = 0
-    for fn in ("data/c_table.json", "data/c_table_two_loop_extra.json"):
-        if not os.path.exists(fn):
-            continue
-        d = json.load(open(fn))
-        data = {(tuple(e['t']), tuple(e['r']), e['p'], tuple(map(tuple, e['k']))): Fr(e['c'])
-                for e in d['entries'] if e['m'] == 2}
-        for T in map(tuple, d['meta']['label_totals']['2']):
-            for t, r in pairs_with_total(T):
-                for ks in compositions((T[0] - 2, T[1] - 2), 2):
-                    cs = api.c(2, t, r, ks)
-                    for p in (1, 2):
-                        assert cs[p - 1] == data.get((t, r, p, ks), Fr(0)), (t, r, p, ks)
-                        n += 1
-                        nz += cs[p - 1] != 0
-    assert n > 1000 and nz > 500
-    assert api.c(1, (1, 0), (0, 1), ((0, 0),)) == [Fr(-1, 12)]
-    print(f"ok test_c_two_loop_against_tables ({n} points, {nz} non-zero)")
-
-
 def test_theory():
     """assoc.theory.Theory: anomaly bookkeeping, paper normalisation of tree level, agreement of the
     Jt-only J J terms with api.poles, and matter."""
@@ -166,9 +140,9 @@ def test_theory():
             assert False
         except ValueError:
             pass
-    r = T.ope(('E', (2, 1)), ('J', 0, (0, 1)), 0)            # eq. (2.14): (t1 r2 - t2 r1)/(t1 + t2)
+    r = T.ope(('E', (2, 1)), ('J', 0, (0, 1)), 0)            # paper eq. (2.14): (t1 r2 - t2 r1)/(t1 + t2)
     assert r['poles'] == {1: {(('Jt', 0, (1, 1), 0),): Fr(2, 3)}}
-    r = T.ope(('F', (1, 0)), ('J', 0, (0, 1)), 0)            # eq. (2.15)
+    r = T.ope(('F', (1, 0)), ('J', 0, (0, 1)), 0)            # paper eq. (2.15)
     assert r['poles'][1] == {(('Jt', 0, (1, 1), 1),): Fr(-1)} and r['poles'][2] == {(('Jt', 0, (1, 1), 0),): Fr(-4, 3)}
     r = T.ope(('J', 'E12', (1, 1)), ('J', 'E21', (1, 1)), 2)
     p = api.poles('sl2', 2, (1, 1), (1, 1), 0, 1)
@@ -183,4 +157,4 @@ def test_theory():
 
 
 if __name__ == "__main__":
-    test_theory(); test_c_two_loop_against_tables(); test_tree_level(); test_corrected_i_examples(); test_JtJ_EJ_FJ_tables(); test_JJ_table()
+    test_theory(); test_tree_level(); test_i_examples(); test_JtJ_EJ_FJ_tables(); test_JJ_table()

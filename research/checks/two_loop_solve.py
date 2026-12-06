@@ -1,17 +1,21 @@
-"""Two loops with only fibre-SL(2)-covariant terms allowed.
+"""Worked example: solve for unknown coefficients at two loops.
 
-Unknown: the F-term coefficient i at one and two loops, and the two-loop b, c on all invariant
-tensors (so d, e keep their full tensor structure).  Everything else as printed (all of it
-passes the covariance test).  Imposed: every J J J identity whose labels sum to one of TOTALS,
-and SL(2) covariance of the J J OPE.  Nothing is assumed about J[0].
+Unknown: the two-loop b, c on all invariant tensors (so d, e keep their full tensor structure)
+and, unless ``ifixed`` is given, the F-term coefficient i at one and two loops.  Everything else
+is the closed form.  Imposed: every J J J identity whose labels sum to one of TOTALS, and
+fibre-SL(2) covariance of the J J OPE.  Nothing is assumed about J[0].  The system is solved
+exactly and the remaining freedom is reported.
 
-    PYTHONPATH=. python3 research/checks/covariant_two_loop.py [su2|sl3] [sample]
+    PYTHONPATH=. python3 research/checks/two_loop_solve.py [su2|sl3] [sample] [ifixed] [jfree]
+
+ifixed   keep i at its closed form (reference eq. (4.2)) instead of solving for it
+jfree    also leave j unknown, adding the E J J identities and covariance of E J
 """
 import sys, time, random
 from fractions import Fraction as Fr
 from itertools import product
 from assoc.algebra import su2_eps, sl
-from assoc.csolve import solve_sparse
+from assoc.linsolve import solve_sparse
 from assoc.paper import Paper, covariance_rows
 
 z = (0, 0)
@@ -20,12 +24,9 @@ g = sl(3) if (len(sys.argv) > 1 and sys.argv[1] == 'sl3') else su2_eps()
 sample = int(sys.argv[2]) if len(sys.argv) > 2 and sys.argv[2].isdigit() else 0
 rnd = random.Random(3)
 JFREE = 'jfree' in sys.argv
-ICOV = 'icov' in sys.argv          # i fixed to the corrected covariant expression
-mode = {} if ICOV else {'i': 'freeall'}
+mode = {} if 'ifixed' in sys.argv else {'i': 'freeall'}
 if JFREE:
     mode['j'] = 'free'
-if 'jcov' in sys.argv:             # j fixed to the repaired canonical expression
-    mode['j'] = 'covariant'
 P = Paper(g, 2, mode=mode)
 t0 = time.time()
 jac = []
@@ -85,8 +86,6 @@ if res:
     for k in free:
         kinds[k[:2]] = kinds.get(k[:2], 0) + 1
     print("      free parameters by kind:", kinds)
-    # (the comparison of i and j with the printed formulas is done at operator level in
-    #  research/checks/covariant_report.py)
     import pickle, os
     if os.environ.get('COV_CACHE'):
         pickle.dump((sol, free), open(os.environ['COV_CACHE'], 'wb'))

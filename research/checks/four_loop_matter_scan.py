@@ -3,8 +3,7 @@ lambda^2 = 8 - N_f), label total (4,4), all outputs Jt[0].  The full poles come 
 assoc.determine (direct recursion from associativity).
 
  (1) degree in N_f of every operator coefficient (divided differences);
- (2) the analytic minimal m = 4 tensors of 'research/analytic work/bc_analytic_formulas_paper_notation.tex'
-     (written for sl(3): nu = 6, lambda^2 = 9) rescaled as
+ (2) the minimal m = 4 tensors derived by hand for sl(3) (nu = 6, lambda^2 = 9), rescaled as
          chains * nu/6   +   every other group * lambda^2/9
      for both the simple pole and the double pole.
 

@@ -43,7 +43,7 @@ def test_special_cases_3_38():
 
 
 def test_reflection_symmetry():
-    # f_{(r,t)}(k_{m+1},...,k_1) = (-1)^m f_{(t,r)}(k_1,...,k_{m+1})   (B.9)
+    # f_{(r,t)}(k_{m+1},...,k_1) = (-1)^m f_{(t,r)}(k_1,...,k_{m+1})
     for m, N in ((1, 3), (2, 3), (3, 2)):
         for t, r in itertools.product(pairs(N), repeat=2):
             for ks in compositions(sub(add(t, r), (m, m)), m + 1):
@@ -58,7 +58,7 @@ def test_recursion_order_independent():
 
 
 def assoc_3_16(m, r, t, s, ks):
-    """lhs - rhs of eq. (3.16) with subscripts as printed there."""
+    """lhs - rhs of eq. (3.16) of the paper (associativity of Jt J J), subscripts as written there."""
     ks = tuple(ks)
     val = F(m, r, add(t, s), ks)
     val -= F(m, add(t, r), s, ks)
@@ -87,7 +87,7 @@ def test_associativity_3_16():
 
 
 def test_one_loop_sum_rule():
-    # sum_{l1+l2=t+r-1} f^(1)_{(t,r)}(l1,l2) = (t^2 r^1 - t^1 r^2)/(32 pi^2)   (below B.31)
+    # sum_{l1+l2=t+r-1} f^(1)_{(t,r)}(l1,l2) = (t^2 r^1 - t^1 r^2)/(32 pi^2)
     for t, r in itertools.product(pairs(5), repeat=2):
         tot = sum(f1(t, r, k, l) for k, l in compositions(sub(add(t, r), (1, 1)), 2))
         assert tot == Fraction(t[1] * r[0] - t[0] * r[1], 2), (t, r)

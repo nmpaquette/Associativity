@@ -5,7 +5,7 @@
 import sys, time
 from itertools import product
 from assoc.algebra import sl
-from assoc.csolve import solve
+from assoc.linsolve import solve
 from assoc.matter import PaperMatter
 
 N = int(sys.argv[1]) if len(sys.argv) > 1 else 0

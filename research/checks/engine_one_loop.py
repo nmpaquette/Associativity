@@ -1,5 +1,6 @@
-"""One loop with the general engine: all J,Jt,E,F triples with >= 2 J's; a, f, i, j from the
-paper; b, c, g, h unknown on a general tensor basis; gauge: no loop terms when a label is 0.
+"""One loop with the general engine: all J, Jt, E, F triples with >= 2 J's.  f, a, i, j, g, h, k, l
+are the closed forms; b, c are unknown on a general tensor basis and solved for, with no loop terms
+when a label is 0.  The solution is compared with b = -det(t, r)/6, c = b/2.
 
     PYTHONPATH=. python3 research/checks/engine_one_loop.py [su2|sl3] [L]
 """
@@ -7,9 +8,8 @@ import sys, time
 from fractions import Fraction as Fr
 from itertools import product
 from assoc.algebra import su2_eps, sl
-from assoc.csolve import solve
+from assoc.linsolve import solve
 from assoc.paper import Paper
-from assoc.coeffs import b_scalar
 
 z = (0, 0)
 g = sl(3) if (len(sys.argv) > 1 and sys.argv[1] == 'sl3') else su2_eps()
@@ -38,7 +38,7 @@ for t in labels:
     for r in labels:
         if t == z or r == z:
             continue
-        for name, pred in (('c', Fr(t[1] * r[0] - t[0] * r[1], 12)), ('b', b_scalar(1, t, r, (tuple(a + b - 1 for a, b in zip(t, r)),)))):
+        for name, pred in (('c', Fr(t[1] * r[0] - t[0] * r[1], 12)), ('b', Fr(t[1] * r[0] - t[0] * r[1], 6))):
             ks = (tuple(a + b - 1 for a, b in zip(t, r)),)
             if min(ks[0]) < 0:
                 continue
@@ -52,4 +52,4 @@ for t in labels:
             nbad += not ok
             if not ok:
                 print("   MISMATCH", key[:4], "engine:", val, " paper:", pred * x)
-print("b, c compared with the paper's one-loop values: mismatches =", nbad)
+print("b, c compared with the closed one-loop values: mismatches =", nbad)

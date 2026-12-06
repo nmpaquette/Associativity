@@ -6,8 +6,19 @@
     from assoc.symbolic import show
     print(show(3, ('J', (3, 0)), ('J', (0, 4))))            # every 3-loop term, open colour indices
 
-``assoc.api`` is the supported interface (see its docstring for conventions and STATUS).
-The other modules are the machinery behind it: fcoeff/coeffs (closed forms), ope (a general
-OPE / Jacobi engine), paper and matter (the paper's algebra fed to that engine), algebra and
-csolve (Lie-algebra data and exact linear solving).
+    from assoc.theory import Theory
+    Theory(3).ope(('J', 'E12', (1, 1)), ('J', 'E21', (1, 1)), 2)     # the same for SU(3), by components
+
+Where things are:
+
+    api        the scalar coefficients, with conventions and STATUS    (start here)
+    symbolic   whole OPEs with open colour indices
+    theory     whole OPEs for a chosen gauge group and matter content
+    fcoeff, coeffs, kpq     the formulas: f;  i and j;  the complete b and c of J J
+    ope        a general engine for OPEs and Jacobi identities of any chiral algebra
+    paper, matter           this algebra as input for the engine
+    determine, solve, linsolve    deriving b and c from associativity; exact linear solving
+    algebra    Lie-algebra data (structure constants, invariant tensors, anomaly coefficients)
+
+The formulas themselves are in docs/coefficients/.
 """

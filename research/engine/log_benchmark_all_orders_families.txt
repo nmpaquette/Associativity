@@ -1,7 +1,0 @@
-ok   sp:2:12:2:1,1:1,1:8              Theory(Sp(2), nf = 12; axion with lambda^2 = 3; C_A - T(R) = -6): simple 38 coeffs, 0 differ; double 18 coeffs, 0 differ; soft-choice mismatches 0; 8 colour pairs; 3s
-ok   sp:2:12:2:2,1:1,2:8              Theory(Sp(2), nf = 12; axion with lambda^2 = 3; C_A - T(R) = -6): simple 152 coeffs, 0 differ; double 72 coeffs, 0 differ; soft-choice mismatches 0; 8 colour pairs; 62s
-ok   sl:4:4:2:1,1:1,1:6               Theory(SU(4), nf = 4; axion with lambda^2 = 6; C_A - T(R) = 0): simple 12 coeffs, 0 differ; double 6 coeffs, 0 differ; soft-choice mismatches 0; 6 colour pairs; 5s
-ok   sl:4:4:2:2,1:1,2:6               Theory(SU(4), nf = 4; axion with lambda^2 = 6; C_A - T(R) = 0): simple 48 coeffs, 0 differ; double 24 coeffs, 0 differ; soft-choice mismatches 0; 6 colour pairs; 105s
-ok   sp:2:12:3:3,0:0,3:4              Theory(Sp(2), nf = 12; axion with lambda^2 = 3; C_A - T(R) = -6): simple 74 coeffs, 0 differ; double 26 coeffs, 0 differ; soft-choice mismatches 0; 4 colour pairs; 98s
-ok   so:8:0:2:1,1:1,1:4               Theory(SO(8), nf = 0; axion with lambda^2 = 3; C_A - T(R) = 6): simple 36 coeffs, 0 differ; double 18 coeffs, 0 differ; soft-choice mismatches 0; 4 colour pairs; 10s
-6 of 6 cases agree

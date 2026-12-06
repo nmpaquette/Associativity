@@ -13,12 +13,11 @@ else is known (f, a, i, j, g, h, k, l, lower loop orders) or has second label of
 bracket with the Casimir,  h_e^{bc} f_bc^{e'} = delta_e^{e'},  gives a finite recursion ending
 where the support condition min(|t|, |r|) >= m fails.  One loop is the closed-form seed.
 
-This is the same recursion as the analytic determining formulas in 'research/analytic work/'
-(associativity_bc_analytic_handoff.zip and full_b_double_pole_source.zip), but evaluated with the
-general engine of assoc/ope.py instead of hand-expanded Wick sums, so nothing is specific to
-sl(3) or to the axion-only theory.  It is a NECESSARY condition: it returns the unique candidate, and does not by itself prove the
-remaining Jacobi identities (for those see api.STATUS['kpq'] and the formula reference in
-docs/coefficients/, Section 7).
+The recursion is evaluated with the general engine of assoc/ope.py, so nothing is specific to a
+gauge algebra or to the axion-only theory.  It is a NECESSARY condition: it returns the unique
+candidate and does not by itself prove the remaining Jacobi identities.  For those see
+docs/status.md, research/checks/sufficiency.py and Section 7 of the formula reference in
+docs/coefficients/.  The closed formulas for the same poles are in assoc/kpq.py.
 
     D = Determiner(su2_eps())                       # or Determiner(g, make=...) with matter
     D.poles(2, (1, 1), (1, 1), a, e)                # -> {1: C element, 2: B element}
@@ -27,7 +26,6 @@ Elements are {(monomial, None): Fraction} in the conventions of assoc/ope.py, un
 """
 from fractions import Fraction
 
-from .coeffs import b_scalar
 from .paper import Paper
 
 UNIT = ((1, 0), (0, 1))
@@ -108,7 +106,7 @@ class Determiner:
             P = self.P(2)
             k = (t[0] + r[0] - 1, t[1] + r[1] - 1)
             c1 = Fraction(t[1] * r[0] - t[0] * r[1], 12)
-            b1 = b_scalar(1, t, r, (k,))
+            b1 = Fraction(t[1] * r[0] - t[0] * r[1], 6)
             out = {}
             for e in d:
                 C, B = {}, {}

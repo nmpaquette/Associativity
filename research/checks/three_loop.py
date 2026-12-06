@@ -1,4 +1,5 @@
-"""Three loops in the covariant scheme (corrected i, j; b, c on all invariant tensors).
+"""Three loops by solving: b, c free on all invariant tensors, J J J associativity and
+fibre-SL(2) covariance imposed (assoc/solve.py).
 
 Stage 1: two-loop b, c at every label total a three-loop equation can reach (cached).
 Stage 2: three-loop b, c from the J J J identities at the given totals + SL(2) covariance.

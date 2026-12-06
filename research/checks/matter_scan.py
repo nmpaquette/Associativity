@@ -1,7 +1,8 @@
 """How do the two- and three-loop J J coefficients depend on the matter content?
 
 sl(2) with N_f (F + Fbar): 2h - T(R) = 4 - 2 N_f and lam2 = lam-hat^2 hbar/u = -(8 - N_f)/3.
-Covariant scheme; b, c on all invariant tensors; solved for several N_f.  Tests:
+b, c free on all invariant tensors, J J J associativity and fibre-SL(2) covariance imposed;
+solved for several N_f.  Tests:
 
  (1) every operator coefficient is a polynomial in N_f of low degree (finite differences);
  (2) universality: the sl(2) operator equals

@@ -1,7 +1,9 @@
 """The formula reference docs/coefficients/closed_form_coefficients_reference.pdf against the code.
 
 Formulas of the reference are transcribed here independently of the package and compared with
-`assoc.api`; equation numbers are those of the reference.  Units: the reference keeps u = 1/(16 pi^2)
+`assoc.api`: the f path sum, i, j, the single-chain b and c_s, the short b_{2,0} and the quoted
+values of Section 6 (the product families are in reference_products.py).  Equation numbers are those
+of the reference.  Units: the reference keeps u = 1/(16 pi^2)
 inside the coefficients, the package strips u^m; a product scalar X of the reference (multiplying
 lam-hat^2, order u^(m-1)) is -3 times the package's P or Q scalar (multiplying lambda^2, units u^m).
 
@@ -128,6 +130,51 @@ def b20_ref(m, t, r, ks):                                       # (5.5), in unit
     return tot / (m * (m - 1) ** 2)
 
 
+def chain_ref(m, t, r, ks):                                     # (5.3)-(5.4) and (5.14)-(5.15)
+    """Single-chain b and the marked c_1..c_m, in units u^m: returns (b, [c_1, ..., c_m])."""
+    b, c = Fr(0), [Fr(0)] * m
+    for n in range(1, m + 1):
+        for d in range(1, n + 1):
+            L = m - n + d
+            for a in range(n - d + 1):
+                for sg in permutations(range(1, L + 1)):
+                    pos = {s: j for j, s in enumerate(sg, 1)}            # sigma^{-1}
+                    desc = [pos[s] > pos[s + 1] for s in range(1, L)]
+                    N = sum(desc) + (pos[L] >= d)                        # (5.3)
+                    inner = tuple(ks[a + s - 1] for s in sg[d - 1:])
+                    mid = tuple(ks[a + s - 1] for s in sg[:d - 1])
+                    total = add(mul(m - n, ONE), (sum(k[0] for k in inner), sum(k[1] for k in inner)))
+                    ff = Fr(0)
+                    for x0 in range(total[0] + 1):
+                        for x1 in range(total[1] + 1):
+                            x = (x0, x1)
+                            y = sub(total, x)
+                            v = f(n, t, r, ks[:a] + (x,) + mid + (y,) + ks[a + L:])
+                            if v:
+                                ff += v * f(m - n, y, x, inner)
+                    if not ff:
+                        continue
+                    sign = (-1) ** N
+                    wb = Fr(2 * sign * factorial(N) * factorial(L + 1 - N), factorial(L + 2))
+                    b += wb * ff
+                    for i in range(1, m + 1):
+                        h = i - a
+                        if h <= 0:
+                            v = wb
+                        elif h > L:
+                            continue
+                        else:                                            # (5.15)
+                            br = 1 + (pos[h] < d) - 2 * (pos[L] < d) + 2 * sum(desc[h - 1:])
+                            v = Fr(sign * factorial(N) * factorial(L - N), factorial(L + 2)) * (
+                                2 * (L - h + 1) * (N + 1) - (L + 2) * br)
+                        c[i - 1] += v * ff
+    return b, c
+
+
+def relocate(ks, s):                                            # k^[s] of (5.22)
+    return ks[1:s] + (ks[0],) + ks[s:]
+
+
 def boxes(T, n):
     return api.compositions(T, n)
 
@@ -183,10 +230,23 @@ def main():
                 t, r = t
                 if beta(t) < m or beta(r) < m:
                     continue
-                for ks in api.support('b', m, t, r):
+                for ks in api.support('kpq', m, t, r):
                     n += 1
                     w += b20_ref(m, t, r, ks) != -3 * api.kpq(m, t, r, ks)['B']['Q'][0]
     check("b_{2,0}: short formula (5.5) = -3 x api.kpq Q_0, m = 2..4", n, w)
+
+    n = w = 0
+    for m, tots in ((1, [(1, 1), (2, 2), (2, 3)]), (2, [(2, 2), (2, 3), (3, 3), (3, 4)]), (3, [(3, 3), (3, 4), (4, 4)]), (4, [(4, 4)])):
+        for T in tots:
+            for t, r in boxes(T, 2):
+                if beta(t) < m or beta(r) < m:
+                    continue
+                for ks in api.support('kpq', m, t, r):
+                    got = api.kpq(m, t, r, ks)
+                    n += 1 + m
+                    w += chain_ref(m, t, r, ks)[0] != got['B']['K']
+                    w += sum(chain_ref(m, t, r, relocate(ks, s))[1][s - 1] != got['C']['K'][s] for s in range(1, m + 1))
+    check("single chain: b (5.4) and marked c_s (5.14)-(5.15) = api.kpq K, m = 1..4", n, w)
 
     Z = (0, 0)
     vals = [

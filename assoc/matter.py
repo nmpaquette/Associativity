@@ -11,8 +11,8 @@ with R_{ij} the symmetric invariant pairing.  The tensors G are the chains
     G^{A_1..A_n}_{XY} = F^{A_1}_{X E_1} eta^{E_1 E_1'} F^{A_2}_{E_1' E_2} ... F^{A_n}_{Y E'}
 
 (eta = K or R; index types follow from the types of the A's), which reduce to
-K^{d_1..d_n}_{ab} of eq. (3.14) when every index is in g, and reproduce the four examples
-printed below eq. (3.15).  This general rule is OUR reading of the paper's description.
+K^{d_1..d_n}_{ab} of paper eq. (3.14) when every index is in g, and reproduce the four examples
+given below paper eq. (3.15).  The matter coefficients a*, d*, e*, h* are reference eqs. (3.11)-(3.14).
 
 Tree level:  M_i[t] J_a[r] ~ g_{ia}^j M_j[t+r]/z,  Mt likewise,  Mt_i[t] M_j[r] ~ g_{ij}^d Jt_d[t+r]/z
 are the m = 0 members of d_*, e_*, h_* with f^(0) = -1.
@@ -29,8 +29,9 @@ paper.RANK.update({'M': 3, 'Mt': 4})
 paper.WEIGHT.update({'M': 1, 'Mt': 1})
 
 
-# Diagnostic sign switches.  A scan over all 32 choices against the one-loop identities
-# (Mt M J), (M J J), (Mt J J), (M Mt J) leaves exactly one: SX = -1, the rest +1.
+# Sign conventions, kept as named constants so the convention is visible in one place.  They are
+# fixed by associativity: of the 32 choices only this one satisfies the one-loop identities
+# (Mt M J), (M J J), (Mt J J), (M Mt J).
 # SX = -1 means  g_{ij}^d = g^k_{a i} R_{kj} K^{ad} = +rho_a^k_i R_{kj} K^{ad}
 # (lower pair of g in the order (a, i)); with the other order a_* would change sign.
 SX = -1     # overall sign of g_{ij}^d relative to  g_{ia}^k R_{kj} K^{ad}
@@ -220,7 +221,7 @@ class PaperMatter(Paper):
             el[key] = nv
 
     def _MJ(self, typ, i, t, b, r):
-        """M_i[t] J_b[r] -> hbar^n d_* : M_j[k1] Jt^n :   (same for Mt: e_* = d_*, eq. (3.13))"""
+        """M_i[t] J_b[r] -> hbar^n d_* : M_j[k1] Jt^n :   (same for Mt: e_* = d_*)"""
         p1 = {}
         K = add(t, r)
         for n in range(0, self.N + 1):

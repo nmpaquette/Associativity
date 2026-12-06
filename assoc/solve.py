@@ -1,4 +1,7 @@
-"""Order-by-order solution for the J J coefficients b and c in the covariant scheme.
+"""Order-by-order solution for the J J coefficients b and c from associativity and covariance.
+
+This is the "solve for it" route, independent of the closed formulas of kpq.py and of the direct
+recursion of determine.py; the three agree wherever they have been compared (docs/status.md).
 
 ``solve_order(g, N, totals, known)`` builds the algebra through order hbar^N with the closed
 forms for f, a, i, j, g, h, k, l, the one-loop b, c, and ``known`` lower-order b, c; leaves
@@ -13,7 +16,7 @@ import random
 from fractions import Fraction
 from itertools import product
 
-from .csolve import solve_sparse
+from .linsolve import solve_sparse
 from .paper import Paper, covariance_rows
 
 
@@ -47,7 +50,7 @@ def solve_order(g, N, totals, known=None, sample=None, seed=1, make=Paper, cov_t
             for g1, g2 in prs:
                 for (q, mono), row in covariance_rows(P, g1, g2):
                     # cov_top_only: keep only the covariance of the order-N Jt-only terms (the
-                    # unknowns).  The lower orders were made covariant when they were solved, so
+                    # unknowns).  The lower orders already satisfy covariance (it was imposed when they were solved), so
                     # their tables are then not needed at the other label totals of this degree.
                     if cov_top_only and not (len(mono) == N and all(l[0][0] == 'Jt' for l in mono)):
                         continue

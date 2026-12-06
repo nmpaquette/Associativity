@@ -6,7 +6,7 @@ tree-level) and, at two loops, independence of the full J J poles of the lowerin
 """
 import random, sys, time
 from itertools import product
-from assoc.csolve import solve_sparse
+from assoc.linsolve import solve_sparse
 from assoc.determine import Determiner
 from assoc.theory import Theory
 

@@ -1,29 +1,35 @@
 """The chiral algebra of arXiv:2412.17168 as input for the general engine (assoc/ope.py).
 
+``Paper(g, N)`` is the algebra for the gauge algebra g through order hbar^N: it hands the engine
+the OPE of any two generators, and the engine can then test or solve the Jacobi identities.
+
 Generators (gauge sector):  ('J', a, t), ('Jt', a, t), ('E', t), ('F', t),  t = (t1, t2).
+(assoc/matter.py adds the matter fields.)
 
 Rescaling.  We use  E := lam-hat sqrt(hbar) E_paper,  F := lam-hat sqrt(hbar) F_paper  and
 measure hbar in units of u = 1/(16 pi^2).  Then every OPE coefficient is rational, with
     lam2 := lam-hat^2 hbar / u = -lambda^2/3 ,
 and every term has a definite integer order n (power of hbar):
 
-    J J  : tree (2.12) at n = 0;  a, b, c (+ d, e), i, g, h at n = m
-    Jt J : f^(m) at n = m  (tree = m = 0)
-    E J  : lam2 * j^(m) at n = m + 1   (tree (2.14) is m = 0)
-    F J  : tree (2.15) at n = 1;  lam2 * (k, l)^(m) at n = m + 1
+    J J  : tree level at n = 0;  a, b, c, i, g, h at n = m
+    Jt J : f^(m) at n = m  (tree level is m = 0)
+    E J  : lam2 * j^(m) at n = m + 1   (tree level is m = 0)
+    F J  : tree level at n = 1;  lam2 * (k, l)^(m) at n = m + 1
 
-Engine weights are 2*(hbar weight): J, E, F -> 0, Jt -> 2, so order n <-> weight 2n.
+Here b and c are the complete double and simple poles (the paper's b + lam-hat^2 d and
+c + lam-hat^2 e).  Engine weights are twice the hbar weight: J, E, F -> 0, Jt -> 2, so order
+n corresponds to weight 2n.
 
-Each loop coefficient is either taken from its closed form in the paper ("paper") or
-left unknown ("free") on a basis of invariant tensors; see ``mode``.
+Each loop coefficient is either taken from its formula ("formula") or left unknown ("free") on
+a basis of invariant tensors, so that associativity can be solved for it; see ``mode``.
 """
 
 from fractions import Fraction
 from itertools import product
 
 from .algebra import trace_basis
-from .coeffs import alpha, b_scalar, beta, bj_covariant, bj_scalar, i_covariant, i_scalar
-from .csolve import chain_basis, solve
+from .coeffs import beta, beta_j_coefficient, i_coefficient
+from .linsolve import solve
 from .fcoeff import add, compositions, f, nonneg, sub
 from .ope import ONE, OPEAlgebra
 
@@ -43,13 +49,12 @@ def independent(tensors):
     return [b for i, b in enumerate(tensors) if i not in dep]
 
 
-# 'i': 'covariant' = the corrected all-loop expression (coeffs.i_covariant), the working
-# choice since 2026-11-30; 'paper' = the printed (B.13)-(B.15), which breaks fibre SL(2).
-# 'j': 'covariant' = the canonical expression of j_replacement_paper_notation.tex
-# (coeffs.bj_covariant), likewise the working choice; 'paper' = the printed (B.12).
-DEFAULT_MODE = {'f': 'paper', 'a': 'paper', 'i': 'covariant', 'j': 'covariant',
-                'g': 'paper', 'h': 'paper', 'k': 'paper', 'l': 'paper',
-                'b': 'free', 'c': 'free'}
+# How each coefficient enters: 'formula' = its formula (assoc/fcoeff.py, assoc/coeffs.py, and
+# the f-linear expressions written out below); 'free' = unknown at the top order N, on a basis
+# of invariant tensors.  b and c at order N are always unknown here (or left out, with a
+# bc_provider); 'i' also accepts 'freeall' = unknown at every order.
+DEFAULT_MODE = {'f': 'formula', 'a': 'formula', 'i': 'formula', 'j': 'formula',
+                'g': 'formula', 'h': 'formula', 'k': 'formula', 'l': 'formula'}
 
 
 def slot_insert(seq, p, x):
@@ -57,25 +62,27 @@ def slot_insert(seq, p, x):
 
 
 class Paper:
-    def __init__(self, g, order, mode=None, known=None, lam2=None, cbasis='general', bc_provider=None):
+    def __init__(self, g, order, mode=None, known=None, lam2=None, bc_provider=None):
         """order: highest hbar order included.  Coefficients in mode 'free' are unknown at
         exactly that order and must be supplied through ``known`` (a dict ukey -> value)
         at lower orders (missing entries are taken to be zero)."""
         self.g = g
         self.N = order
         self.mode = dict(DEFAULT_MODE, **(mode or {}))
+        for name, how in self.mode.items():
+            if name not in DEFAULT_MODE or how not in ('formula', 'free') + (('freeall',) if name == 'i' else ()):
+                raise ValueError(f"mode[{name!r}] = {how!r}: use 'formula' or 'free'")
         self.known = known or {}
         if lam2 is None and g.lam2 is None:
             raise ValueError(f"{g.name} has no axion-only anomaly cancellation; pass lam2 "
                              "(= lam-hat^2 hbar/u = -lambda_{g,R}^2/3) for the matter content used")
         self.lam2 = -g.lam2 / 3 if lam2 is None else Fraction(lam2)
-        self.colour = g.CA    # = 2 h^vee for sl(N); in general C_A of eq. (B.27) in the chosen K;
+        self.colour = g.CA    # = 2 h^vee for sl(N); in general C_A as defined in algebra.py for the chosen K;
         self._colour_doc = 2 * g.hvee      # one-loop colour factor of b, c; 2 h^vee - T(R) with matter
         # bc_provider(n, t, r, a, b) -> {1: element, 2: element}: the order-n Jt-only simple and
         # double poles of J_a[t] J_b[r] for 2 <= n < N; with a provider the order-N b, c are left out
         # altogether (assoc/determine.py adds them by hand).
         self.bc_provider = bc_provider
-        self.cbasis = cbasis          # tensor basis for the unknown b, c: 'general' or 'chain'
         self._b2, self._b1 = {}, {}
         self.alg = OPEAlgebra(self.table, weight=lambda x: WEIGHT[x[0]], rank=lambda x: RANK[x[0]])
 
@@ -109,11 +116,6 @@ class Paper:
                 out.append((lab, t1))
             self._b1[n] = independent(out)
         return self._b1[n]
-
-    def bcbasis(self, n):
-        if self.cbasis == 'chain':
-            return chain_basis(self.g, n)
-        return self.basis2(n)
 
     # ----------------------------------------------------------------- helpers
     def _put(self, el, letters, coef, ukey=None):
@@ -157,7 +159,7 @@ class Paper:
         p1, p2 = {}, {}
         K = add(t, r)
         Kab = g.Kdn[a][b]
-        # ---- tree level, eq. (2.12)
+        # ---- tree level
         for d, fv in g.fnz[a][b]:
             self._put(p1, [(('J', d, K), 0)], fv)
         if Kab != 0:
@@ -172,7 +174,7 @@ class Paper:
             pn = sub(K, (n, n))
             if not nonneg(pn):
                 break
-            # a^(n): closed form (section 3.2)
+            # a^(n): f with the J output in each slot of the chain
             for Kt in compositions(pn, n + 1):
                 fv = f(n, t, r, Kt)
                 if fv == 0:
@@ -181,13 +183,13 @@ class Paper:
                     for p in range(n + 1):
                         letters = [(('J', D[p], Kt[p]), 0)] + [Jt(D[i], Kt[i]) for i in range(n + 1) if i != p]
                         self._put(p1, letters, fv * cv)
-            # b^(n) (pole 2) and c^(n) (pole 1, derivative on the first Jt); these include d, e
+            # b^(n) (pole 2) and c^(n) (pole 1, derivative on the first Jt): the complete poles
             if n == 1 and self.N > 1:
-                # one loop, closed forms (validated in research/checks/engine_one_loop.py); zero if a label is 0
+                # one loop: b = (t2 r1 - t1 r2)/6 and c = b/2 on the chain K (checked by
+                # research/checks/engine_one_loop.py); zero if a label is 0
                 if t != (0, 0) and r != (0, 0):
-                    ks = (pn,)
-                    c1 = Fraction(t[1] * r[0] - t[0] * r[1], 12)
-                    b1 = b_scalar(1, t, r, ks)
+                    b1 = Fraction(t[1] * r[0] - t[0] * r[1], 6)
+                    c1 = b1 / 2
                     for D, cv in g.chain(1).get((a, b), ()):
                         self._put(p1, [Jt(D[0], pn, 1)], self.colour * c1 * cv)
                         self._put(p2, [Jt(D[0], pn)], self.colour * b1 * cv)
@@ -202,7 +204,7 @@ class Paper:
                             else:
                                 dst[key] = nv
             else:
-                for lab, ten in self.bcbasis(n):
+                for lab, ten in self.basis2(n):
                     for ds, tv in ten.get((a, b), ()):
                         for ks in compositions(pn, n):
                             self._free(p2, n, ('b', n, t, r, lab, ks), [Jt(ds[i], ks[i]) for i in range(n)], tv)
@@ -211,10 +213,9 @@ class Paper:
             # i^(n): F[k1] Jt^n, sum k = t + r - n - 1
             pn1 = sub(pn, (1, 1))
             if nonneg(pn1):
-                if self.mode['i'] in ('paper', 'covariant'):
-                    ifun = i_scalar if self.mode['i'] == 'paper' else i_covariant
+                if self.mode['i'] == 'formula':
                     for ks in compositions(pn1, n + 1):
-                        iv = ifun(n, t, r, ks)
+                        iv = i_coefficient(n, t, r, ks)
                         if iv == 0:
                             continue
                         for D, cv in g.chain(n).get((a, b), ()):
@@ -229,7 +230,7 @@ class Paper:
                                 else:
                                     self._free(p1, n, ('i', n, t, r, lab, ks), letters, tv)
             # g^(n) (pole 2), h_1, h_2 (pole 1): E[k1] Jt^n, sum k = t + r - n
-            if self.mode['g'] == 'paper' and self.mode['h'] == 'paper':
+            if self.mode['g'] == 'formula' and self.mode['h'] == 'formula':
                 for ks in compositions(pn, n + 1):
                     k1, rest = ks[0], ks[1:]
                     if beta(k1) == 0:
@@ -278,7 +279,7 @@ class Paper:
             pn = sub(K, (n, n))
             if not nonneg(pn):
                 break
-            if self.mode['f'] == 'paper' or n == 0:
+            if self.mode['f'] == 'formula' or n == 0:
                 for ks in compositions(pn, n + 1):
                     fv = f(n, t, r, ks)
                     if fv == 0:
@@ -302,10 +303,9 @@ class Paper:
             pn = sub(K, (n, n))
             if not nonneg(pn):
                 break
-            if self.mode['j'] in ('paper', 'covariant') or n == 1:
-                bjfun = bj_covariant if self.mode['j'] == 'covariant' else bj_scalar
+            if self.mode['j'] == 'formula' or n == 1:
                 for ks in compositions(pn, n):
-                    bj = bjfun(n - 1, t, r, ks)
+                    bj = beta_j_coefficient(n - 1, t, r, ks)
                     if bj == 0:
                         continue
                     for D, tv in g.jtensor(n).get(b, ()):
@@ -323,7 +323,7 @@ class Paper:
         p1, p2 = {}, {}
         K = add(t, r)
         if self.N >= 1:
-            # tree level, eq. (2.15)
+            # tree level
             self._put(p1, [Jt(b, K, 1)], -self.lam2)
             self._put(p2, [Jt(b, K)], -self.lam2 * (1 + Fraction(beta(r), beta(t) + 2)))
         for n in range(2, self.N + 1):          # order n  <->  k^(n-1), l^(n-1)
@@ -331,7 +331,7 @@ class Paper:
             pn = sub(K, (m, m))
             if not nonneg(pn):
                 break
-            if self.mode['k'] == 'paper' and self.mode['l'] == 'paper':
+            if self.mode['k'] == 'formula' and self.mode['l'] == 'formula':
                 for ks in compositions(pn, n):
                     fv = f(m, t, r, ks)
                     if fv == 0:

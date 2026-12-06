@@ -13,7 +13,7 @@
                                                    --matter to include the M Mt terms; --json
     python -m assoc kpq 2 1,1 1,1 0,0 0,0          all-order named-tensor scalars of the J J poles: m t r k_1..k_m
                                                    (K x nu, P and Q x lambda^2; see assoc/kpq.py)
-    python -m assoc status                         how far each formula has been checked
+    python -m assoc status                         where each formula is and how it has been checked
 
 Values are exact rationals in units of (16 pi^2)^(-m); add --float for the numerical value.
 """
@@ -34,11 +34,10 @@ def _show(v):
 
 
 def main(argv=None):
-    names = [n for n in api.__all__ if n in api._NARGS]       # scalar coefficients only
+    names = [n for n in api.__all__ if n in api._NARGS and n != "kpq"]       # the f-linear scalars
     p = argparse.ArgumentParser(prog="python -m assoc", description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--float", action="store_true", help="also print the value times (16 pi^2)^(-m)")
-    p.add_argument("--printed", action="store_true", help="for i and j: use the printed (B.13)-(B.15), (B.12)")
     p.add_argument("--nf", type=int, default=0, help="for poles: number of matter flavours (F + Fbar)")
     p.add_argument("--theory", help="for terms: family:N[:nf], e.g. sl:3, sl:2:8, so:10, sp:2")
     p.add_argument("--nu", help="for terms: value of nu = C_A - T(R)")
@@ -51,7 +50,7 @@ def main(argv=None):
 
     if ns.command == "status":
         for n, s in api.STATUS.items():
-            print(f"{n:3s} {s}")
+            print(f"{n:5s} {s}")
         return 0
     if ns.command == "ope":
         from .theory import Theory
@@ -143,22 +142,19 @@ def main(argv=None):
         p.error("need: m t r [k_1 k_2 ...]")
     m, t, r = int(rest[0]), _pair(rest[1]), _pair(rest[2])
     fn = getattr(api, name)
-    kw = {"printed": True} if (ns.printed and name in ("i", "j")) else {}
     if listing:
         out = {}
         for ks in api.support(name, m, t, r):
-            v = fn(m, t, r, ks, **kw)
+            v = fn(m, t, r, ks)
             if (any(v) if isinstance(v, list) else v != 0):
                 out[" ".join(f"{a},{b}" for a, b in ks)] = _show(v)
         print(json.dumps({"coefficient": name, "m": m, "t": t, "r": r, "units": f"(16 pi^2)^-{m}", "values": out}, indent=1))
         return 0
     ks = tuple(_pair(s) for s in rest[3:])
-    v = fn(m, t, r, ks, **kw)
+    v = fn(m, t, r, ks)
     print(_show(v) if isinstance(v, list) else v)
     if ns.float:
         print(api.to_float(v, m))
-    if name == "b":
-        print(f"note: {api.STATUS[name]}", file=sys.stderr)
     return 0
 
 

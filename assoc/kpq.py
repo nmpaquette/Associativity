@@ -1,4 +1,4 @@
-"""Named-tensor ("Option 2") scalar coefficients of the full J J poles at any loop order.
+"""The complete J J poles at any loop order, as scalars on three families of colour tensors.
 
 The Jt-only part of  J_a[t](z) J_b[r](0)  at m loops is, in units u^m (u = 1/(16 pi^2)),
 
@@ -7,43 +7,46 @@ The Jt-only part of  J_a[t](z) J_b[r](0)  at m loops is, in units u^m (u = 1/(16
   simple pole   sum_{k_1..k_m}  sum_{i=1}^m [ nu c_K[i] K^{D[i]} + lam^2 c_P[p][i] P_p^{D[i]} + lam^2 c_Q[p][i] Q_p^{D[i]} ]
                 : dJt_{d_1}[k_1] Jt_{d_2}[k_2] ... Jt_{d_m}[k_m] :
 
-with D = (d_1..d_m), D[i] = (d_2..d_i, d_1, d_{i+1}..d_m), the sums over ORDERED output labels
-(no 1/m!), nu = C_A - T(R), lam^2 = lambda_{g,R}^2 of eq. (2.10) (lam-hat^2 = -lam^2 u / 3), and
+Here D = (d_1..d_m) and D[i] = (d_2..d_i, d_1, d_{i+1}..d_m); the sums run over ORDERED output
+labels (there is no 1/m!); nu = C_A - T(R); lam^2 = lambda_{g,R}^2 is the anomaly coefficient
+(lam-hat^2 = -lam^2 u / 3); and
 
-  K^D_ab  = the chain of eq. (3.14)
+  K^D_ab  = the chain of structure constants, with K^{empty}_ab = -K_ab
   P_p     = K^{d_1 e} K_{ea}^{d_2..d_p}  K^{d_{p+1} f} K_{fb}^{d_{p+2}..d_m}
-  Q_p     = K_ab^{d_1..d_p}  K^{d_{p+1} e} K^{d_m f} K_{ef}^{d_{p+2}..d_{m-1}}      (K^{empty}_ab = -K_ab).
+  Q_p     = K_ab^{d_1..d_p}  K^{d_{p+1} e} K^{d_m f} K_{ef}^{d_{p+2}..d_{m-1}}.
 
-This is the complete b + lam-hat^2 d and c + lam-hat^2 e.  Every scalar is a finite sum of the
-known f (and, at one place, the corrected j) with rational weights; no Lie algebra enters.
+These are the paper's b + lam-hat^2 d and c + lam-hat^2 e.  Every scalar is a finite sum of
+products of the kernel f with rational weights; no Lie algebra enters.
 
     coefficients(m, t, r, ks)  ->  {'B': {'K', 'P': {p}, 'Q': {p}}, 'C': {'K': {i}, 'P': {p: {i}}, 'Q': {p: {i}}}}
 
-The formulas are Section 5 of the formula reference (docs/coefficients/): tensor decomposition
-(5.2), single chain b (5.4), b_{2,p} (5.8), b_{1,p} (5.10) and, on resonance Delta_p = 0,
-(5.11)-(5.13), chain c (5.14)-(5.15), product c (5.16)-(5.21), relocation (5.22)-(5.23) (numbers
-of reference revision 2).  The regular products are evaluated in the revision-2 form: paired
-contractions with the closed weights omega (5.6) and rho (5.7) (_tables), from which the
-insertion-gap sources and the contact beta(y) - beta(x) follow.  The resonant b_{1,p} is the same
-finite sum as (5.11)-(5.13), organised level by level with equal states merged (_p_word); its
-unit-weight translations are kept as steps rather than summed.  The earlier term-by-term
-definitions are kept as _source_reference and _contact_reference, and
-research/checks/reference_products.py transcribes the revision-2 formulas independently of this
-module.  Units: the reference's scalars contain u^m (chain) or u^(m-1) (products, which
-multiply lam-hat^2); here everything is in units u^m and the products multiply lam^2, so
+The formulas are Section 5 of the formula reference (docs/coefficients/):
 
-    b_K = u^-m b,   p_p = -(1/3) u^-(m-1) b_{1,p},   q_p = -(1/3) u^-(m-1) b_{2,p},
+    tensor decomposition (5.2)            single chain: b (5.4), c (5.14)-(5.15)
+    product weights omega, rho (5.6)-(5.7)
+    b_{2,p} (5.8)     b_{1,p} (5.10), and (5.11)-(5.13) when Delta_p = 0
+    product c (5.16)-(5.21)               moving the derivative to the first output (5.22)-(5.23)
 
-likewise for c; c_K[i], c_P[p][i], c_Q[p][i] are the reference's c_i, c_{1,p;i}, c_{2,p;i} evaluated
-at the relocated labels k^[i], i.e. the terms of (5.23).  (Original source:
-'research/analytic work/bc_all_orders_scalar_solution_source.zip', re-implemented here on
-assoc.fcoeff.f and assoc.coeffs.bj_covariant.)
-Status: equals the direct recursion of assoc/determine.py on every operator coefficient at the
-levels listed in api.STATUS['kpq']; the reference states a conditional all-order theorem (its
-Section 7), and research/checks/sufficiency.py checks the complete J J J Jacobi identity.
+Units.  The reference's scalars contain u^m (chain) or u^(m-1) (products, which there multiply
+lam-hat^2).  Here everything is in units u^m and the products multiply lam^2, so
 
-Internal labels: A = 0, B = 1 (the external currents), Z = 2 (an inserted current), outputs 3..m+2.
-A forest is a pair of chains (left endpoint, right endpoint, ordered internal labels).
+    b_K = u^-m b,    p_p = -(1/3) u^-(m-1) b_{1,p},    q_p = -(1/3) u^-(m-1) b_{2,p},
+
+and likewise for c: c_K[i], c_P[p][i], c_Q[p][i] are the reference's c_i, c_{1,p;i}, c_{2,p;i}
+evaluated at the relocated labels k^[i], i.e. the terms of (5.23).
+
+How it is organised.  A "contraction" is one term f^(n) f^(m-n) with two labels of the outer f
+summed over.  Its weight in each scalar depends only on the order of the labels, not on their
+values, so the weights are computed once per loop order (integer tables, _tables) and each
+scalar is then a dot product with the values of the contractions at the given labels.
+
+Checks: research/checks/reference_formulas.py and reference_products.py transcribe the
+reference independently of this module; research/checks/sufficiency.py tests the complete
+J J J Jacobi identity with these values; api.STATUS['kpq'] has the summary.
+
+Internal labels: A = 0 and B = 1 are the two external currents, Z = 2 an inserted third current,
+and 3..m+2 the outputs.  A "forest" is a pair of chains, each written as
+(left endpoint, right endpoint, ordered internal labels); it names one of the tensors P_p, Q_p.
 """
 from array import array
 from fractions import Fraction
@@ -52,7 +55,7 @@ from itertools import permutations
 from math import comb, factorial, lcm
 from operator import mul
 
-from .coeffs import bj_covariant
+from .coeffs import beta_j_coefficient
 from .fcoeff import f as _f
 
 A, B, Z, SOFT = 0, 1, 2, -1
@@ -79,103 +82,30 @@ def _pairs(total):
 
 
 def supported(m, t, r, ks):
+    """True when (m, t, r, k_1..k_m) can carry a non-zero pole: m outputs, non-negative labels,
+    both input degrees at least m, and labels adding up to t + r - m(1,1)."""
     return (m >= 1 and len(ks) == m and all(min(k) >= 0 for k in (t, r) + tuple(ks))
             and min(sum(t), sum(r)) >= m and _msum(ks) == (t[0] + r[0] - m, t[1] + r[1] - m))
 
 
 def _j(m, t, r, ks):
-    """corrected j^(m)_{(t,r)}(ks), t the label of E"""
+    """j^(m)_{(t,r)}(ks), t the label of E"""
     if min(t) < 0 or sum(t) == 0:
         return ZERO
-    return bj_covariant(m, t, r, ks) / sum(t)
+    return beta_j_coefficient(m, t, r, ks) / sum(t)
 
 
 # ---------------------------------------------------------------- single chain K
-@lru_cache(None)
-def _window_weight(d, perm):
-    L = len(perm)
-    inv = tuple(perm.index(i) for i in range(L))
-    n = sum(inv[i] > inv[i + 1] for i in range(L - 1)) + (inv[-1] >= d - 1)
-    return Fraction(2 * (-1) ** n, (L + 2) * comb(L + 1, n))
-
-
-@lru_cache(None)
-def _window_sum(m, n, d, a, perm, t, r, ks):
-    """sum_{x+y} f^(n)_{(t,r)}(k_1..k_a, x, M, y, ..) f^(q)_{(y,x)}(Y): M, Y = the permuted window"""
-    q = m - n
-    L = q + d
-    window = ks[a:a + L]
-    middle = tuple(window[i] for i in perm[:d - 1])
-    inner = tuple(window[i] for i in perm[d - 1:])
-    val = ZERO
-    for x, y in _pairs(_add(_msum(inner), (q, q))):
-        fo = _f(n, t, r, ks[:a] + (x,) + middle + (y,) + ks[a + L:])
-        if fo:
-            val += fo * _f(q, y, x, inner)
-    return val
-
-
-@lru_cache(None)
-def _b_K_reference(m, t, r, ks):
-    """b_K by the window formula as first ported (one term per permutation); kept as a cross-check
-    of the faster _chain_core."""
-    if not supported(m, t, r, ks):
-        return ZERO
-    ans = ZERO
-    for n in range(1, m + 1):
-        for d in range(1, n + 1):
-            for perm in permutations(range(m - n + d)):
-                w = _window_weight(d, perm)
-                for a in range(n - d + 1):
-                    ans += w * _window_sum(m, n, d, a, perm, t, r, ks)
-    return ans
-
-
-def _descent_weight(word, target):
-    pos = {x: i for i, x in enumerate(word)}
-    ranks = tuple(pos[x] for x in target)
-    n = sum(ranks[i] > ranks[i + 1] for i in range(len(ranks) - 1))
-    return Fraction((-1) ** n, len(word) * comb(len(word) - 1, n))
-
-
-@lru_cache(None)
-def _marked_weight(d, perm, rel):
-    L = len(perm)
-    if rel > L:
-        return ZERO
-    middle, inner = perm[:d - 1], perm[d - 1:]
-    b, z = L, L + 1
-    tails = ((z,) + tuple(reversed(inner)) + (b,) + tuple(reversed(middle)),
-             tuple(reversed(inner)) + (z, b) + tuple(reversed(middle)))
-    val = ZERO
-    for gap in range(max(rel, 0), L + 1):
-        target = tuple(range(gap)) + (z,) + tuple(range(gap, L)) + (b,)
-        val += _descent_weight(tails[0], target) + _descent_weight(tails[1], target)
-    return (-1) ** L * val
-
-
-@lru_cache(None)
-def _chain_marked_reference(m, t, r, ks, mark):
-    """marked chain scalar with the gap-sum weights of _marked_weight (cross-check of _chain_core)"""
-    if not supported(m, t, r, ks):
-        return ZERO
-    ans = ZERO
-    for n in range(1, m + 1):
-        for d in range(1, n + 1):
-            for perm in permutations(range(m - n + d)):
-                for a in range(n - d + 1):
-                    w = _marked_weight(d, perm, mark - a)
-                    if w:
-                        ans += w * _window_sum(m, n, d, a, perm, t, r, ks)
-    return ans
-
-
-# Fast evaluation of the same chain scalars ('analytic work/C_CLOSED_FORM_AGENT_PACKAGE.zip'): the marked
-# weight in closed form instead of a gap sum, b_K and all m marks in one pass, and permutations
-# that give the same ordered label lists merged after their (distinct) weights have been added.
+# The chain scalars are sums over "windows": a run of L consecutive outputs of the chain that is
+# fed, in some order, partly into the outer f (d - 1 of them) and partly into the inner f.  The
+# weight of each ordering is a closed factorial expression, reference eqs. (5.4) and (5.15).
+# b_K and all m derivative marks are accumulated in one pass, and orderings that give the same
+# lists of labels are merged before any f is evaluated.
 @lru_cache(None)
 def _closed_weights(L, middle_mask, descent_mask):
-    """(w, (v^(1), .., v^(L))) for a local permutation, from two bit masks over its labels 0..L-1:
+    """(w, (v^(1), .., v^(L))): the weight of one ordering of a window in b_K, and in the scalar with
+    the h-th output of the window differentiated.  The ordering enters through two bit masks over
+    its labels 0..L-1:
     bit j of middle_mask: label j lies in the middle list M;  bit j of descent_mask: label j + 1
     stands before label j.  With N = #descents + [label L-1 not in M] and A = (-1)^N N! (L-N)!/(L+2)!,
         w = 2 (L + 1 - N) A,
@@ -193,6 +123,7 @@ def _closed_weights(L, middle_mask, descent_mask):
 
 @lru_cache(None)
 def _perm_weights(d, perm):
+    """_closed_weights for the ordering `perm` of a window whose first d - 1 entries go to the outer f"""
     L = len(perm)
     pos = [0] * L
     for i, lab in enumerate(perm):
@@ -203,6 +134,7 @@ def _perm_weights(d, perm):
 
 @lru_cache(None)
 def _convolution(n, q, t, r, prefix, middle, inner, suffix):
+    """sum over x + y of  f^(n)_{(t,r)}(prefix, x, middle, y, suffix)  f^(q)_{(y,x)}(inner)"""
     val = ZERO
     for x, y in _pairs(_add(_msum(inner), (q, q))):
         fi = _f(q, y, x, inner)
@@ -277,10 +209,12 @@ def c_K(m, t, r, ks, i):
     return _chain_marked(m, t, r, _relocate(tuple(ks), i), i)
 
 
-# ------------------------------------------------- products P, Q: source weights
+# ------------------------------------------------- products P, Q: helpers
 @lru_cache(None)
 def _cyclic(word, target):
-    """coefficient of an anchored quadratic trace word"""
+    """Weight of a cyclic word of labels on one chain `target`: restrict the word to the chain's
+    labels, rotate until the chain's first label leads, and count the descents n among the rest;
+    the weight is (-1)^n / ((L-1) binom(L-2, n)) for a chain of L labels."""
     allowed = set(target)
     word = tuple(x for x in word if x in allowed)
     at = word.index(target[0])
@@ -295,109 +229,23 @@ def _labels(chain):
     return (chain[0],) + tuple(chain[2]) + (chain[1],)
 
 
-@lru_cache(None)
-def _forest_weight(word, forest):
-    """coefficient of the K x K comb pair in the quartic part of Tr(word), lam^2 removed"""
-    targets = tuple(_labels(c) for c in forest)
-    if set(word) != set(targets[0]) | set(targets[1]):
-        return ZERO
-    val = Fraction((-1) ** (len(word) - 2), 3)
-    for tg in targets:
-        val *= _cyclic(word, tg)
-    return val
-
-
-@lru_cache(None)
-def _wheel_words(m, n, p, j, assignment):
-    """signed cyclic colour words of one f^(n) f^(m-n) contraction with a current Z inserted"""
-    q = m - n
-    low, high = sorted((p, j))
-    outer = [None] * (n + 1)
-    for slot, lab in zip((s for s in range(n + 1) if s not in (p, j)), assignment[:n - 1]):
-        outer[slot] = lab
-    left, right = tuple(outer[:low]), tuple(outer[high + 1:])
-    middle = tuple(reversed(outer[low + 1:high]))
-    inner = tuple(assignment[n - 1:])
-    out = []
-    for lm in range(1 << len(left)):
-        ls = tuple(x for i, x in enumerate(left) if lm >> i & 1)
-        lc = tuple(x for i, x in enumerate(left) if not lm >> i & 1)
-        aw = tuple(reversed(ls)) + (A,) + lc
-        for rm in range(1 << len(right)):
-            rs = tuple(x for i, x in enumerate(right) if rm >> i & 1)
-            rc = tuple(x for i, x in enumerate(right) if not rm >> i & 1)
-            bw = rs + (B,) + tuple(reversed(rc))
-            if p < j:
-                word = aw + (Z,) + tuple(reversed(inner)) + bw + middle
-            else:
-                word = aw + inner + (Z,) + bw + middle
-            out.append((word, (-1) ** (low + 1 + len(ls) + len(rs) + q * (p > j))))
-    return tuple(out)
-
-
-@lru_cache(None)
-def _source_weight(m, n, p, j, assignment, forest):
-    return -sum((s * _forest_weight(w, forest) for w, s in _wheel_words(m, n, p, j, assignment)), ZERO)
-
-
-@lru_cache(None)
-def _contact_weight(m, n, p, j, assignment, forest):
-    o = 1 if p > j else -1
-    return sum((o * s * _forest_weight(tuple(x for x in w if x != Z), forest)
-                for w, s in _wheel_words(m, n, p, j, assignment)), ZERO)
-
-
-@lru_cache(None)
-def _diagram_sum(m, n, p, j, assignment, t, r, ks, beta_weight=False):
-    q = m - n
-    outer = [None] * (n + 1)
-    for slot, lab in zip((s for s in range(n + 1) if s not in (p, j)), assignment[:n - 1]):
-        outer[slot] = ks[lab - 3]
-    inner = tuple(ks[x - 3] for x in assignment[n - 1:])
-    ans = ZERO
-    for x, y in _pairs(_add(_msum(inner), (q, q))):
-        outer[p], outer[j] = x, y
-        fo = _f(n, t, r, tuple(outer))
-        if fo:
-            ans += (sum(x) if beta_weight else 1) * fo * _f(q, y, x, inner)
-    return ans
-
-
-def _coordinate(weight, beta_weight):
-    @lru_cache(None)
-    def coord(m, t, r, ks, forest):
-        ans = ZERO
-        for n in range(1, m + 1):
-            for p, j in permutations(range(n + 1), 2):
-                for assignment in permutations(range(3, m + 3)):
-                    w = weight(m, n, p, j, assignment, forest)
-                    if w:
-                        ans += w * _diagram_sum(m, n, p, j, assignment, t, r, ks, beta_weight)
-        return ans
-    return coord
-
-
-# The two functions below are the term-by-term definitions (one inserted current Z, one contraction
-# orientation at a time); _gaps and _contact further down compute the same numbers from the closed
-# weights of the formula reference and precomputed integer tables, and are what the module uses.
-_source_reference = _coordinate(_source_weight, False)      # insertion-gap source of a forest containing Z
-_contact_reference = _coordinate(_contact_weight, True)     # complete gauge + matter conformal contact
-
-
 # ------------------------------------------------- products P, Q: weight tables
 #
-# Reference (revision 2), section 5.3: the two orientations of a contraction are paired and the sum
-# over the positions of Z along a chain U = (u_0, .., u_{|U|-1}) is done in closed form.  For a word
-# W_0 (without Z) of a paired contraction, with D_U, D_V its descent counts on the two chains,
+# Reference section 5.3.  The two orientations of a contraction are taken together, and the sum
+# over the positions at which a third current Z can be inserted along a chain
+# U = (u_0, .., u_{|U|-1}) is done in closed form.  For a word W_0 of labels, with D_U and D_V
+# its descent counts on the two chains of a forest,
 #
 #   omega = (-1)^(D_U + D_V) D_U! (|U|-2-D_U)! D_V! (|V|-2-D_V)! / ((|U|-1)! (|V|-1)!)           (5.6)
 #   rho_U(alpha) = 2 D_{U,alpha} + [Z before u_alpha in W_+] + [Z before u_alpha in W_-]
 #                  - 2 alpha (D_U + 1)/|U|                                                        (5.7)
 #
-# and  (-1)^m/3 * sum over contractions and words of  sign * omega * rho_U(alpha) * (sum_{x,y} f f)
-# is the sum of the first alpha insertion-gap sources of the chain U (the term-by-term definition
-# _source_reference above); the same with rho replaced by 1 and f f weighted by beta(y) - beta(x)
-# is the conformal contact (_contact_reference).
+# Two kinds of numbers are built from them, and every P and Q scalar is a combination of these:
+#
+#   "prefix"   (-1)^m/3 * sum of  sign * omega * rho_U(alpha) * (sum_{x,y} f f)   over contractions
+#              and words: the first alpha insertion positions of Z along the chain U, summed;
+#   "contact"  the same with rho replaced by 1 and f f weighted by beta(y) - beta(x): the
+#              conformal contact term.
 def _p_forest(m, p):
     return ((A, 3, tuple(reversed(range(4, p + 3)))), (B, p + 3, tuple(reversed(range(p + 4, m + 3)))))
 
@@ -554,13 +402,13 @@ def _weighted(m, t, r, ks, key):
 
 
 def _contact(m, t, r, ks, forest):
-    """complete gauge + matter conformal contact of a forest (equals _contact_reference)"""
+    """the conformal contact term of a forest"""
     return _weighted(m, t, r, ks, (forest, None, 0))
 
 
 def _gaps(m, t, r, ks, forest, comp):
-    """insertion-gap sources of chain comp of the forest, gap by gap (each equals _source_reference
-    of the forest with Z in that gap); computed as differences of the closed prefix sums"""
+    """the contribution of each insertion position of Z along chain `comp` of the forest, position
+    by position: differences of the closed prefix sums"""
     out, last = [], ZERO
     for al in range(1, len(forest[comp][2]) + 2):
         cur = _weighted(m, t, r, ks, (forest, comp, al))
@@ -570,7 +418,8 @@ def _gaps(m, t, r, ks, forest, comp):
 
 
 def _p_direct(m, t, r, ks, forest):
-    """P scalar in left-external-endpoint chains from the conformal equation; None on resonance"""
+    """P scalar from the conformal equation, reference eq. (5.10); None on resonance (Delta_p = 0),
+    where the equation does not determine it and _p_word is used instead"""
     den = sum(t)
     num = -_contact(m, t, r, ks, forest)
     for comp, (left, right, middle) in enumerate(forest):
@@ -589,6 +438,10 @@ def _p_direct(m, t, r, ks, forest):
 
 
 # ------------------------------------------------- resonant P: soft-current paths
+#
+# When Delta_p = 0 the P scalar comes from the associativity equation with a third current of
+# unit label ("soft" current), reference eqs. (5.11)-(5.13): a source built from three f's
+# (_forcing), summed along a finite set of paths that lower the second input label (_transitions).
 @lru_cache(None)
 def _comb_word(order, word):
     if len(order) != len(word) or set(order) != set(word):
@@ -721,9 +574,11 @@ def _transitions(t, r, imodes, jmodes, first):
 
 @lru_cache(None)
 def _p_word(t, r, imodes, jmodes, first=0):
-    """P scalar from the finite soft-current path sum (valid on and off resonance).  On resonance
-    this is (5.13) of the reference: _forcing is the source (5.11) (its axion term vanishes there),
-    _transitions are the steps (5.12) with the unit-weight translation as a step of its own."""
+    """P scalar from the finite soft-current path sum.  On resonance this is reference eq. (5.13):
+    _forcing is the source (5.11) and _transitions are the steps (5.12), with the unit-weight
+    translation kept as a step of its own and equal states merged level by level.  The sum is
+    also valid off resonance, where the axion term of _forcing contributes
+    (research/checks/consistency_scan.py compares the two there)."""
     if not _soft_supported(t, r, imodes, jmodes):
         return ZERO
     level = {(r, jmodes): Fraction(1)}

@@ -1,9 +1,9 @@
-"""Higher-loop scan of the compatibility identities that the all-orders note leaves unproved.
+"""Higher-loop scan of compatibility identities behind the K, P, Q formulas.
 
 The K, P, Q scalars of assoc/kpq.py are determined by a subset of the associativity equations.
-The note (research/analytic work/bc_all_orders_scalar_solution_source.zip, final section) lists what it
-does not prove.  This script tests those statements, and two operator-level necessary conditions,
-exactly, at chosen loop orders and labels:
+Their derivation relies on identities that are not all proved at every loop order (see
+docs/status.md).  This script tests them, and two operator-level necessary conditions, exactly, at
+chosen loop orders and labels:
 
   ward    chain conformal (Ward) identity at general labels:
               sum_i (beta(k_i) + 2) gamma_i - beta(t) b_K = a_K^conf
@@ -31,6 +31,57 @@ from assoc import kpq
 from assoc.fcoeff import compositions
 
 A, B, Z = kpq.A, kpq.B, kpq.Z
+_f = kpq._f
+
+
+# ----------------------------------------------------------------- term-by-term contractions
+# One f^(n) f^(m-n) contraction with an extra current Z inserted, written out diagram by diagram.
+# The package sums these in closed form (the weights omega, rho of the reference); the identities
+# below are statements about the individual diagrams, so they are rebuilt here.
+@lru_cache(None)
+def _wheel_words(m, n, p, j, assignment):
+    """Signed cyclic colour words of the contraction of slots p, j of f^(n) with f^(m-n)."""
+    q = m - n
+    low, high = sorted((p, j))
+    outer = [None] * (n + 1)
+    for slot, lab in zip((s for s in range(n + 1) if s not in (p, j)), assignment[:n - 1]):
+        outer[slot] = lab
+    left, right = tuple(outer[:low]), tuple(outer[high + 1:])
+    middle = tuple(reversed(outer[low + 1:high]))
+    inner = tuple(assignment[n - 1:])
+    out = []
+    for lm in range(1 << len(left)):
+        ls = tuple(x for i, x in enumerate(left) if lm >> i & 1)
+        lc = tuple(x for i, x in enumerate(left) if not lm >> i & 1)
+        aw = tuple(reversed(ls)) + (A,) + lc
+        for rm in range(1 << len(right)):
+            rs = tuple(x for i, x in enumerate(right) if rm >> i & 1)
+            rc = tuple(x for i, x in enumerate(right) if not rm >> i & 1)
+            bw = rs + (B,) + tuple(reversed(rc))
+            if p < j:
+                word = aw + (Z,) + tuple(reversed(inner)) + bw + middle
+            else:
+                word = aw + inner + (Z,) + bw + middle
+            out.append((word, (-1) ** (low + 1 + len(ls) + len(rs) + q * (p > j))))
+    return tuple(out)
+
+
+@lru_cache(None)
+def _diagram_sum(m, n, p, j, assignment, t, r, ks, beta_weight=False):
+    """sum over the contracted labels x + y of f^(n)(.., x, .., y, ..) f^(m-n)_{(y,x)}(inner),
+    optionally weighted with beta(x)."""
+    q = m - n
+    outer = [None] * (n + 1)
+    for slot, lab in zip((s for s in range(n + 1) if s not in (p, j)), assignment[:n - 1]):
+        outer[slot] = ks[lab - 3]
+    inner = tuple(ks[x - 3] for x in assignment[n - 1:])
+    ans = Fr(0)
+    for x, y in kpq._pairs(kpq._add(kpq._msum(inner), (q, q))):
+        outer[p], outer[j] = x, y
+        fo = _f(n, t, r, tuple(outer))
+        if fo:
+            ans += (sum(x) if beta_weight else 1) * fo * _f(q, y, x, inner)
+    return ans
 
 
 # ----------------------------------------------------------------- chain Ward identity
@@ -46,7 +97,7 @@ def _kweight(word, target):
 def _ksource_weight(m, n, p, j, asg, s):
     outs = tuple(range(3, m + 3))
     target = (A,) + outs[:s] + (Z,) + outs[s:] + (B,)
-    return -sum((sg * _kweight(w, target) for w, sg in kpq._wheel_words(m, n, p, j, asg)), Fr(0))
+    return -sum((sg * _kweight(w, target) for w, sg in _wheel_words(m, n, p, j, asg)), Fr(0))
 
 
 @lru_cache(None)
@@ -54,7 +105,7 @@ def _kcontact_weight(m, n, p, j, asg):
     target = (A,) + tuple(range(3, m + 3)) + (B,)
     o = 1 if p > j else -1
     return sum((o * sg * _kweight(tuple(x for x in w if x != Z), target)
-                for w, sg in kpq._wheel_words(m, n, p, j, asg)), Fr(0))
+                for w, sg in _wheel_words(m, n, p, j, asg)), Fr(0))
 
 
 def _coord(m, t, r, ks, wfun, beta):
@@ -64,7 +115,7 @@ def _coord(m, t, r, ks, wfun, beta):
             for asg in permutations(range(3, m + 3)):
                 w = wfun(m, n, p, j, asg)
                 if w:
-                    ans += w * kpq._diagram_sum(m, n, p, j, asg, t, r, ks, beta)
+                    ans += w * _diagram_sum(m, n, p, j, asg, t, r, ks, beta)
     return ans
 
 

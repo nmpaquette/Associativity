@@ -1,9 +1,9 @@
 """Exact Lie-algebra data: structure constants, trace form, and the chains K^{d_1...d_n}_{ab}.
 
-Conventions (paper eq. (3.14) and appendix B)
----------------------------------------------
+Conventions (those of the paper)
+--------------------------------
 [t_a, t_b] = f_ab^c t_c,   K_ab = tr_fund(t_a t_b),   K^ab = inverse.
-With these, K^{cd} f^a_{c e} f^e_{d b} = 2 h^vee delta^a_b  (B.27) and, for su(2)
+With these, K^{cd} f^a_{c e} f^e_{d b} = 2 h^vee delta^a_b and, for su(2)
 in the basis f_abc = epsilon_abc, K^ab = -2 delta^ab as in the paper.
 
     K^{d_1...d_n}_{ab} = - f^{d_1}_{a e_1} K^{e_1 e_2} f^{d_2}_{e_2 e_3} ... f^{d_n}_{e b}
@@ -74,7 +74,7 @@ class LieAlgebra:
                 if v != 0:
                     ent.append((e, b, v))
             self._step.append(ent)
-        # C_A defined by eq. (B.27):  K^{cd} f^a_{ce} f^e_{db} = C_A delta^a_b  (= 2 h^vee when K is the
+        # C_A is defined by  K^{cd} f^a_{ce} f^e_{db} = C_A delta^a_b  (= 2 h^vee when K is the
         # trace in the defining representation of sl(N); for so(n), sp(N) it depends on that choice of K)
         self.CA = sum(self.Kup[c][dd] * self.f[c][e][a] * self.f[dd][a][e]
                       for a in range(d) for c in range(d) for dd in range(d) if self.Kup[c][dd] != 0

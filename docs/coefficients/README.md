@@ -153,9 +153,9 @@ from the reference and nothing else does:
 | $c_s$, $c_{1,p;s}$, $c_{2,p;s}$ at the relocated modes $\mathbf k^{[s]}$, i.e. the terms of (5.23) | `api.kpq(...)['C']`: `'K'[s]`, `'P'[p][s]`, `'Q'[p][s]` |
 | $b_\lambda$, $c_\lambda$ contracted with a chosen theory's tensors | `Theory.poles`, `Theory.ope` |
 
-`research/checks/reference_formulas.py` transcribes (2.10), (4.2), (4.4)–(4.5) and (5.5)
-independently of the package and compares them with it, together with every number in Section 6.
-`research/checks/reference_products.py` does the same for the product formulas (5.6)–(5.13) and
-(5.17)–(5.20), at two to four loops.
+`research/checks/reference_formulas.py` transcribes (2.10), (4.2), (4.4)–(4.5), the single-chain
+(5.4) and (5.14)–(5.15), and (5.5) independently of the package and compares them with it, together
+with every number in Section 6. `research/checks/reference_products.py` does the same for the
+product formulas (5.6)–(5.13) and (5.16)–(5.21), at two to four loops.
 `research/checks/sufficiency.py` checks the complete $JJJ$ Jacobi identity with the Section 5
-values in the engine (levels in the main README).
+values in the engine. The results of all three are in [`docs/status.md`](../status.md).
