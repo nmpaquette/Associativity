@@ -177,7 +177,7 @@ def i_covariant(m: int, t: Pair, r: Pair, ks: tuple[Pair, ...]) -> Fraction:
 @lru_cache(maxsize=None)
 def bj_covariant(m: int, t: Pair, r: Pair, ks: tuple[Pair, ...]) -> Fraction:
     """beta(t) * j^(m)_{(t,r)}(k_1..k_{m+1}) for the canonical, fibre-SL(2)-covariant j of
-    ``j_replacement_paper_notation.tex`` (added to the project 2026-11-30); it supersedes the
+    the formula reference, eqs. (4.4)-(4.5) (docs/coefficients/); it supersedes the
     printed (B.12) = ``bj_scalar``.  With T = beta(t), e = (1,-1), and only PHYSICAL f
     (no continuation to negative labels):
 
@@ -218,6 +218,8 @@ def c_chain(m: int, p: int, t: Pair, r: Pair, ks: tuple[Pair, ...]) -> Fraction:
     :dJt_{d_1}[k_1] prod Jt_{d_j}[k_j]:, units u^m.  Available for m = 1, 2.
 
     m = 1 (paper):  c_1 = (t2 r1 - t1 r2)/12.
+
+    Superseded by the all-order formula, reference eq. (5.17) (assoc.kpq.c_K), which it equals.
 
     m = 2: a closed form FOUND BY FITTING the engine's exact solution (covariant scheme) and
     confirmed on label totals not used in the fit (research/checks/fit_c_two_loop.py; 1084 points):

@@ -16,8 +16,9 @@ where the support condition min(|t|, |r|) >= m fails.  One loop is the closed-fo
 This is the same recursion as the analytic determining formulas in 'research/analytic work/'
 (associativity_bc_analytic_handoff.zip and full_b_double_pole_source.zip), but evaluated with the
 general engine of assoc/ope.py instead of hand-expanded Wick sums, so nothing is specific to
-sl(3) or to the axion-only theory.  Like those formulas it is a NECESSARY condition: it
-returns the unique candidate, and does not by itself prove the remaining Jacobi identities.
+sl(3) or to the axion-only theory.  It is a NECESSARY condition: it returns the unique candidate, and does not by itself prove the
+remaining Jacobi identities (for those see api.STATUS['kpq'] and the formula reference in
+docs/coefficients/, Section 7).
 
     D = Determiner(su2_eps())                       # or Determiner(g, make=...) with matter
     D.poles(2, (1, 1), (1, 1), a, e)                # -> {1: C element, 2: B element}

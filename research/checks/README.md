@@ -17,6 +17,7 @@ in `tests/`.
 | `consistency_scan.py` | higher-loop scan of the identities the all-orders note leaves unproved (chain Ward identity, resonant P, soft choices) plus operator skew-symmetry, covariance and formula = recursion; logs `research/engine/log_scan_*.txt` |
 | `reduced_coefficients.py` | fibre-SL(2)-reduced chain scalars: two-loop closed forms in the degrees (rational, and one with harmonic numbers) |
 | `benchmark_all_orders.py` | the all-order scalar formulas for b_λ, c_λ on K, P, Q (`research/analytic work/bc_all_orders_scalar_solution_source.zip`, unzipped to `$ALLORDERS`) against the direct recursion, operator by operator, for any `Theory` |
+| `reference_formulas.py` | the formula reference `docs/coefficients/` against the package: f path sum (2.10), i (4.2), j (4.4)–(4.5), short b₂,₀ (5.16), and every number of its Section 6 |
 | `sufficiency.py` | the K/P/Q values of b, c satisfy the complete J J J Jacobi identity (all components, all orders) through 5 loops in sl(2), 4 in sl(3), 3 in Sp(2), SU(4), SO(8); controls with one sector scaled fail |
 
 ## Paper audit (appendix formulas as printed)

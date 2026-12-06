@@ -1,0 +1,1765 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage{longtable,booktabs,array,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Closed-form OPE coefficients: a companion reference},pdfauthor={Associativity project},bookmarksdepth=2}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\numberwithin{equation}{section}
+% Self-contained source: compile with pdfLaTeX twice.
+% Formula definitions use the physical modes and normalization of 2412.17168v2.
+% Keep displayed formulas together; no global allowdisplaybreaks.
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Closed-form OPE coefficients}\\[5pt]
+{\large A companion reference in the notation of Fern\'andez--Paquette}\\[5pt]
+{\small arXiv:2412.17168 \quad\textbar\quad Reference revision 1, 6 December 2026}
+\end{center}
+
+This document collects the gauge kernel $f$, the corrected canonical
+$i,j$, every tensor family of the total $b_\lambda,c_\lambda$, and
+the remaining known coefficients expressed in $f$. All finite sums,
+ordered-list operations, boundary cases and numerical weights needed
+for evaluation are given here. The physical normalization of the paper
+is retained throughout. The all-order compatibility result for $b,c$
+is conditional on the known-sector identities stated in
+Section~\ref{fr:scope}; this reference does not reprove those inputs.
+
+\subsection*{Formula index}
+\small
+\begin{tabular}{@{}p{0.37\linewidth}p{0.45\linewidth}r@{}}
+\toprule
+Coefficient or convention & Formula / section & Pages\\
+\midrule
+Modes, tensors, loop and pole factors & Section~\ref{fr:conventions} & \pageref{fr:conventions}--\pageref{fr:conventions-end}\\[4pt]
+Gauge tree and one loop & \eqref{frk:f-tree}, \eqref{frk:seed}--\eqref{frk:f-one} & \pageref{frk:f-one}\\[4pt]
+Gauge kernel $f^{(m)}$, all $m$ & \eqref{frk:f-path-labels}--\eqref{frk:f-path} & \pageref{frk:f-path-labels}--\pageref{frk:f-path}\\[4pt]
+$a,g,h_1,h_2,k,l$ & \eqref{frk:a}--\eqref{frk:l} & \pageref{frk:a}\\[4pt]
+Ordinary matter $a^*,d^*,e^*,h^*$ & \eqref{frk:astar}--\eqref{frk:hstar} & \pageref{frk:astar}\\[4pt]
+Corrected $i^{(m)}$ & \eqref{fr:i-color}--\eqref{fr:i} & \pageref{fr:i-section}\\[4pt]
+Corrected $j^{(m)}$ and its boundary & \eqref{fr:j-color}--\eqref{fr:j-boundary} & \pageref{fr:j-section}\\[4pt]
+Full double-pole tensor $b_\lambda$ & \eqref{frbc:eq:editor-b-tensors} & \pageref{frbc:eq:editor-b-tensors}\\[4pt]
+Single-chain $b^{(m)}$ & \eqref{frbc:eq:editor-N}--\eqref{frbc:eq:editor-b-answer} & \pageref{frbc:sec:editor-single-b}\\[4pt]
+Product $b_{1,p}$, $\Delta_p\ne0$ & \eqref{frbc:eq:ep-Delta}--\eqref{frbc:eq:ep-b1} & \pageref{frbc:eq:ep-b1}\\[4pt]
+Product $b_{1,p}$, $\Delta_p=0$ & \eqref{frbc:eq:ep-transitions}--\eqref{frbc:eq:ep-resonant} & \pageref{frbc:eq:ep-transitions}--\pageref{frbc:eq:ep-resonant}\\[4pt]
+Product $b_{2,p}$; shorter $b_{2,0}$ & \eqref{frbc:eq:ep-b2}; \eqref{frbc:eq:editor-b20} & \pageref{frbc:eq:ep-b2}, \pageref{frbc:eq:editor-b20}\\[4pt]
+Marked single-chain $c_s$ & \eqref{frbc:eq:editor-c-answer}--\eqref{frbc:eq:editor-c-weight} & \pageref{frbc:eq:editor-c-answer}\\[4pt]
+All product marks in $c$ & \eqref{frbc:eq:ecp-c1}, \eqref{frbc:eq:ecp-c2-external}, \eqref{frbc:eq:ecp-c2-output} & \pageref{frbc:eq:ecp-c1}--\pageref{frbc:eq:ecp-c2-output}\\[4pt]
+Full differentiated-first-output $c_\lambda$ & \eqref{frbc:eq:ecp-relocation}--\eqref{frbc:eq:ecp-paper} & \pageref{frbc:eq:ecp-relocation}\\[4pt]
+Evaluation order and checks & Section~\ref{fr:checks} & \pageref{fr:checks}--\pageref{fr:checks-end}\\[4pt]
+Scope and paper concordance & Section~\ref{fr:scope} & \pageref{fr:scope}--\pageref{fr:scope-end}\\
+\bottomrule
+\end{tabular}
+\normalsize
+\clearpage
+\section{Conventions and how to use the formulas}
+\label{fr:conventions}
+
+All modes are the paper's two-component labels:
+\[
+ t=(t^1,t^2),\quad r=(r^1,r^2),\quad k=(k^1,k^2),\qquad
+ \mathbf1=(1,1),\quad 0=(0,0),\quad
+ \beta(k)=k^1+k^2,
+\]
+\[
+ \alpha(t,k)=t^2(k^1+1)-t^1(k^2+1),\qquad
+ u=\frac1{16\pi^2},\qquad
+ \widehat\lambda_{\mathfrak g,R}
+ =\frac{\lambda_{\mathfrak g,R}}{(2\pi i)\sqrt{12}},\qquad
+ \widehat\lambda_{\mathfrak g,R}^{\,2}
+ =-\frac{\lambda_{\mathfrak g,R}^{\,2}}{48\pi^2}.
+\]
+The paper sometimes writes the pair $(n,n)$ simply as $n$.
+Here a shift by that pair is written $n\mathbf1$ or $n(1,1)$.
+In particular, $\beta(k+\mathbf1)=\beta(k)+2$.
+The mode normalization is exactly that of the defect coupling in
+paper equation (2.8). No additional input- or output-mode factorial
+is to be absorbed into the operators or the displayed coefficients.
+
+\subsection{Scalar coefficients, color tensors, and physical support}
+
+Parentheses denote an ordered scalar coefficient; square brackets
+with color indices denote the corresponding tensor. For example,
+\begin{equation}
+ \underset{(t,r)}{\overset{(m)}{f}}
+ [k_1,\ldots,k_{m+1}]_{ab}^{d_1\cdots d_{m+1}}
+ =\underset{(t,r)}{\overset{(m)}{f}}
+ (k_1,\ldots,k_{m+1})K_{ab}^{d_1\cdots d_{m+1}}.
+ \label{fr:scalar-tensor}
+\end{equation}
+The $f_{ab}{}^c$ with color indices are Lie-algebra structure constants;
+the $f^{(m)}_{(t,r)}$ with mode arguments are scalar gauge kernels.
+Let $K_{ab}$ be the paper's invariant form and $K^{ab}$ its inverse.
+An equivalent recursive definition of its chain (3.14), including
+the empty and one-output cases, is
+\begin{align}
+ K_{ab}^{\varnothing}&=-K_{ab},\qquad K_{ab}^{d}=-f_{ab}{}^d,
+ \notag\\
+ K_{ab}^{d_1\cdots d_N}
+ &=f_{ae}{}^{d_1}K^{ef}K_{fb}^{d_2\cdots d_N},\qquad N\ge1.
+ \label{fr:K-chain}
+\end{align}
+For instance $K_{ab}^{de}=-f_{ax}{}^dK^{xy}f_{yb}{}^e$.
+Use the same invariant-form and trace normalization in $K$,
+$h^\vee$, $T(R)$, and the anomaly coefficient.
+
+Every physical input and output mode is componentwise nonnegative.
+An evaluation with a negative physical component or the wrong
+total output mode is zero. Empty ordered lists are omitted, empty
+sums are zero, and empty products are one. These rules are applied
+to each shifted kernel separately, before evaluating factorials or
+choosing a lowering step. Auxiliary prefix labels and signed word
+weights are not physical modes and can be negative.
+
+For the positive-loop formulas, the support and operator content are:
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.17\linewidth}p{0.23\linewidth}p{0.12\linewidth}p{0.38\linewidth}@{}}
+\toprule
+Coefficient & Input OPE & Outputs & Output content and total mode\\
+\midrule
+$f^{(m)}$ & $\widetilde J_a[t]J_b[r]$ & $m+1$ &
+$\widetilde J^{m+1}$; $\sum k=t+r-m\mathbf1$\\[3pt]
+$a^{(m)}$ & $J_a[t]J_b[r]$ & $m+1$ &
+$J[k_1]\widetilde J^m$; $\sum k=t+r-m\mathbf1$\\[3pt]
+$b_\lambda^{(m)},c_\lambda^{(m)}$ & $J_a[t]J_b[r]$ & $m$ &
+$\widetilde J^m$; $\sum k=t+r-m\mathbf1$\\[3pt]
+$i^{(m)}$ & $J_a[t]J_b[r]$ & $m+1$ &
+$F[k_1]\widetilde J^m$; $\sum k=t+r-(m+1)\mathbf1$\\[3pt]
+$g^{(m)},h_1^{(m)},h_2^{(m)}$ & $J_a[t]J_b[r]$ & $m+1$ &
+$E[k_1]\widetilde J^m$; $\sum k=t+r-m\mathbf1$\\[3pt]
+$j^{(m)}$ & $E[t]J_b[r]$ & $m+1$ &
+$\widetilde J^{m+1}$; $\sum k=t+r-(m+1)\mathbf1$\\[3pt]
+$k^{(m)},l^{(m)}$ & $F[t]J_b[r]$ & $m+1$ &
+$\widetilde J^{m+1}$; $\sum k=t+r-m\mathbf1$\\[3pt]
+$a^{*(m)}$ & $J_a[t]J_b[r]$ & $m+1$ &
+$M[k_1]\widetilde M[k_2]\widetilde J^{m-1}$; $\sum k=t+r-m\mathbf1$\\[3pt]
+$d^{*(m)},e^{*(m)}$ & $M[t]J[r],\ \widetilde M[t]J[r]$ & $m+1$ &
+$M[k_1]\widetilde J^m$ or $\widetilde M[k_1]\widetilde J^m$; same support\\[3pt]
+$h^{*(m)}$ & $\widetilde M[t]M[r]$ & $m+1$ &
+$\widetilde J^{m+1}$; $\sum k=t+r-m\mathbf1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each output carries its displayed color index except the colorless
+$E,F$ output. In particular $i,g,h_1,h_2$ have no output color $d_1$.
+The $E$ tower has $\beta(k)\ge1$: $E[0,0]$ is absent both as an
+input and as an output.
+
+\subsection{Pole factors and loop normalization}
+
+The coefficients do not include the following external OPE factors:
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Coefficient & Factor multiplying the tensor and normal product\\
+\midrule
+$f,a,a^*,d^*,e^*,h^*$ & $\hbar^m/z$\\[3pt]
+$b_\lambda$ & $\hbar^m/z^2$\\[3pt]
+$c_\lambda$ & $\hbar^m/z$, with $\partial\widetilde J[k_1]$\\[3pt]
+$i,j$ & $\widehat\lambda_{\mathfrak g,R}\hbar^{m+1/2}/z$\\[3pt]
+$g,k$ & $\widehat\lambda_{\mathfrak g,R}\hbar^{m+1/2}/z^2$\\[3pt]
+$h_1,h_2,l$ & $\widehat\lambda_{\mathfrak g,R}\hbar^{m+1/2}/z$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $h_1$ differentiate the first output $E[k_1]$; for $h_2$
+differentiate the second output $\widetilde J[k_2]$; for $l$
+differentiate the first output $\widetilde J[k_1]$.
+
+The physical $f^{(m)}$ includes $u^m$. Therefore $i,j$ and the
+other $f$-linear coefficients below already include $u^m$ as well.
+The single-chain $b,c_s$ have order $u^m$.
+After extracting $\widehat\lambda^{\,2}$, the product scalars
+$b_{1,p},b_{2,p},c_{1,p;s},c_{2,p;s}$ have order $u^{m-1}$.
+When comparing with a numerical implementation that strips loop
+factors, divide the former coefficients by $u^m$ and the latter
+by $u^{m-1}$. Do not remove or insert the hatted coupling twice.
+
+The totals at fixed $m$ are
+\[
+ b_\lambda=b+\widehat\lambda_{\mathfrak g,R}^{\,2}d,
+ \qquad
+ c_\lambda=c+\widehat\lambda_{\mathfrak g,R}^{\,2}e,
+\]
+in the original diagrammatic notation. In the tensor decomposition
+below, the scalar named $b$ is the single-chain coefficient of
+the total $b_\lambda$; it is not a separate determination of the
+original diagrammatic tensor $b$.
+
+\subsection{Ordered outputs and the derivative mark}
+
+All mode sums are over ordered output lists, with the paper's
+normal-product convention and no extra $m!$ or $(m-1)!$.
+Move an output's color and mode together. Equal modes do not
+identify their distinct position labels in permutation sums.
+The symbol $\doteq$ denotes equality after collecting the
+commuting output fields in that ordered sum. Ordered coefficient
+arrays may differ by terms that vanish after this collection.
+This commuting-output convention concerns the bosonic
+$\widetilde J$ outputs. In the matter sectors retain the displayed
+$M,\widetilde M$ order and the corresponding fermionic signs.
+
+For $c$, keep the differentiated output marked until the final
+relocation formula \eqref{frbc:eq:ecp-paper}. Only the remaining
+undifferentiated output pairs can be averaged freely. A local
+total derivative remains a local operator; it is not discarded.
+The integer $s$ in $c_{1,p;s},c_{2,p;s}$ is an output position,
+distinct from a third-current mode sometimes called $s$ in the
+associativity derivations. The symbols $e_U$ and $a_{U|V}$ below
+are numerical word weights, distinct from the OPE families $e$ and $a$.
+
+
+\label{fr:conventions-end}
+
+
+\clearpage
+
+% Standalone formula-reference fragment. Standard amsmath/amssymb/mathtools.
+% No custom macros or external references. Labels use frk:.
+
+\section{The gauge kernel \texorpdfstring{$f$}{f}}
+\label{frk:f}
+
+The numerical kernel includes its loop normalization
+$u^m$, where $u=(16\pi^2)^{-1}$. Its tensor coefficient is
+\begin{equation}
+ f^{(m)}_{(t,r)}[k_1,\ldots,k_{m+1}]_{ab}^{d_1\cdots d_{m+1}}
+ =f^{(m)}_{(t,r)}(k_1,\ldots,k_{m+1})K_{ab}^{d_1\cdots d_{m+1}}.
+ \label{frk:f-color}
+\end{equation}
+For $m\geq0$ the physical support conditions are
+\begin{equation}
+ t,r,k_i\in\mathbb Z_{\geq0}^2,\qquad
+ \sum_{i=1}^{m+1}k_i=t+r-m\mathbf1,\qquad
+ \beta(t),\beta(r)\geq m,
+ \quad \mathbf1=(1,1).
+ \label{frk:f-support}
+\end{equation}
+The kernel is zero if any condition fails, including the output count.
+Its tree value is
+\begin{equation}
+ f^{(0)}_{(t,r)}(t+r)=-1.
+ \label{frk:f-tree}
+\end{equation}
+All formulas below use the ordered input convention $(t,r)$ literally.
+
+\subsection{An explicit one-loop factorial formula}
+
+For nonnegative two-component labels define the paper's function
+\begin{equation}
+ \mathrm m(s;p,q)
+ =u\,
+ \frac{s^1!s^2!\,[\beta(p)+1]!\,\beta(q)!}
+ {p^1!p^2!q^1!q^2!\,[\beta(s)+1]!}.
+ \label{frk:seed}
+\end{equation}
+Set this function to zero when any component of $s,p,q$ is negative;
+there is no additional conservation condition on this auxiliary function.
+Let $e_1=(1,0)$ and $e_2=(0,1)$. On physical support,
+\begin{align}
+ f^{(1)}_{(t,r)}(k,\ell)
+ ={}&\sum_{j=1}^{r^1}
+ \Bigl[
+ \mathrm m\bigl(t+r-je_1;k,\ell+(1-j)e_1\bigr)
+ \nonumber\\[-2pt]
+ &\hspace{28mm}
+ -\mathrm m\bigl(r-je_1;k-t,\ell+(1-j)e_1\bigr)
+ \Bigr]
+ \nonumber\\
+ &-\sum_{j=1}^{r^2}
+ \mathrm m\bigl(t+(r^2-j)e_2;
+       k,\ell-r^1e_1+(1-j)e_2\bigr).
+ \label{frk:f-one}
+\end{align}
+Empty sums vanish. In particular, on their respective supports,
+\begin{equation}
+ f^{(1)}_{(t,e_1)}(k,\ell)=\mathrm m(t;k,\ell),
+ \qquad
+ f^{(1)}_{(t,e_2)}(k,\ell)=-\mathrm m(t;k,\ell).
+ \label{frk:f-soft}
+\end{equation}
+For example,
+$f^{(1)}_{((1,0),(0,1))}(0,0)=-u/2$.
+
+\subsection{A finite all-loop evaluation using only the one-loop formula}
+\label{frk:f-path-section}
+
+The following finite sum is an explicit unrolling of the physical scalar
+recurrence. It avoids conventions for Clebsch--Gordan phases and contains
+no unknown lower-loop coefficient. The first input $t$ is held fixed.
+
+A state is $(n,r;k_1,\ldots,k_{n+1})$ satisfying
+\eqref{frk:f-support} with $m=n$. At a state with $n\geq2$, for each
+$h=0,\ldots,\beta(r)-1$ define
+\begin{align}
+ d_h&=\min(h,r^1)e_1+\max(0,h-r^1)e_2,
+ &\varepsilon_h&=
+ \begin{cases}e_1,&h<r^1,\\e_2,&h\geq r^1,\end{cases}
+ \nonumber\\
+ r_h&=r-d_h,&q_h&=k_{n+1}-d_h,
+ \nonumber\\
+ \ell_h^-&=k_n+q_h+\mathbf1-\varepsilon_h,
+ &\ell^+&=r-\mathbf1-k_{n+1}.
+ \label{frk:f-path-labels}
+\end{align}
+There are two possible transitions, each carrying the displayed numerical
+weight:
+\begin{align}
+ &(n,r;k_1,\ldots,k_{n+1})
+ \longrightarrow
+ (n-1,r_h-\varepsilon_h;k_1,\ldots,k_{n-1},\ell_h^-),
+ \nonumber\\[-2pt]
+ &\hspace{23mm}
+ w_h^-=-f^{(1)}_{(\ell_h^-,\varepsilon_h)}(k_n,q_h),
+ \label{frk:f-minus-edge}\\[3pt]
+ &(n,r;k_1,\ldots,k_{n+1})
+ \longrightarrow
+ (n-1,\ell^+;k_1,\ldots,k_n),
+ \nonumber\\[-2pt]
+ &\hspace{23mm}
+ w_h^+=f^{(1)}_{(r_h-\varepsilon_h,\varepsilon_h)}(\ell^+,q_h).
+ \label{frk:f-plus-edge}
+\end{align}
+Omit a transition if its new state is outside physical support or its
+weight is zero. Distinct values of $h$ contribute separately even when
+they give the same new state. The one-loop weights are evaluated by
+\eqref{frk:f-one}, including its physical guards.
+
+Let $\Gamma$ run over all paths of exactly $m-1$ such transitions from
+$(m,r;k_1,\ldots,k_{m+1})$ to a state $(1,r_\Gamma;p_\Gamma,q_\Gamma)$.
+Then the all-loop answer is
+\begin{equation}
+ \boxed{
+ f^{(m)}_{(t,r)}(k_1,\ldots,k_{m+1})
+ =\sum_{\Gamma}
+   \left(\prod_{e\in\Gamma}w_e\right)
+   f^{(1)}_{(t,r_\Gamma)}(p_\Gamma,q_\Gamma),
+ \qquad m\geq1.}
+ \label{frk:f-path}
+\end{equation}
+For $m=1$ there is a single empty path with weight one. Each edge lowers
+the loop index, so this is a bounded finite sum. Every summand contains
+exactly $m$ one-loop factors and therefore already contains $u^m$.
+The two coordinate directions may be interchanged consistently in
+\eqref{frk:f-path-labels}; this gives the alternative lowering order for
+the same physical kernel. Equal states may be collected during evaluation.
+
+For orientation, the first four zero-output axis values are
+\[
+ u^{-m} f^{(m)}_{((m,0),(0,m))}(0,\ldots,0)
+ =-\frac12,-\frac16,-\frac1{24},-\frac1{120}
+ \qquad (m=1,2,3,4).
+\]
+This evaluation form is obtained from the corrected recurrence preceding
+(3.43) and its summed form (3.44); the one-loop formula is (3.41)--(3.42).
+Its use here retains the stated known-sector all-order hypotheses.
+
+\section{The other coefficients expressed in \texorpdfstring{$f$}{f}}
+\label{frk:ancillary}
+
+This section records the remaining known-sector formulas in the paper's
+normalization. They are stated for $m\geq1$, have $M=m+1$ output labels,
+and have support $\sum_{a=1}^{M}k_a=t+r-m\mathbf1$.
+Each occurrence of $f^{(m)}$ has the physical support and normalization
+specified above. These formulas contain no $i$ or $j$ input.
+
+\subsection{Ordered insertion lists}
+
+For $j=1,\ldots,M$ write
+\begin{equation}
+ \sigma_j=(2,\ldots,j,1,j+1,\ldots,M),\qquad
+ \boldsymbol k_{\sigma}=(k_{\sigma(1)},\ldots,k_{\sigma(M)}).
+ \label{frk:insertions}
+\end{equation}
+Thus $\sigma_1$ is the original ordering and $\sigma_M$ places label 1
+last. Let $\mathcal P_M$ be the permutations of $1,\ldots,M$ that
+preserve the relative order of $3,\ldots,M$. In a tensor upper-index
+list, ``$\sigma\setminus1$'' means delete label 1 from the ordered list
+$\sigma$, then retain the colors of the remaining labels in that order.
+No permutation sums in this section include an additional factorial.
+
+\subsection{The gauge and remaining axion coefficients}
+
+The coefficient with one positive-helicity output is
+\begin{equation}
+ a^{(m)}_{(t,r)}[\boldsymbol k]_{ab}^{d_1\cdots d_M}
+ =\sum_{j=1}^{M}
+ f^{(m)}_{(t,r)}(\boldsymbol k_{\sigma_j})
+ K_{ab}^{d_{\sigma_j(1)}\cdots d_{\sigma_j(M)}}.
+ \label{frk:a}
+\end{equation}
+The positive-helicity operator remains $J_{d_1}[k_1]$ in the ordered
+normal product; the permutation concerns the arguments and the color
+chain in its coefficient.
+
+For the $E\widetilde J^{m}$ terms of $JJ$, the first output is the
+colorless $E[k_1]$ and must obey $\beta(k_1)\geq1$. The formulas are
+\begin{align}
+ g^{(m)}_{(t,r)}[\boldsymbol k]_{ab}^{d_2\cdots d_M}
+ &=-\beta(k_1)
+   \sum_{j=1}^{M}f^{(m)}_{(t,r)}(\boldsymbol k_{\sigma_j})
+   K_{ab}^{d_2\cdots d_M},
+ \label{frk:g}\\
+ h_1^{(m)}{}_{(t,r)}[\boldsymbol k]_{ab}^{d_2\cdots d_M}
+ &=\sum_{j=1}^{M}
+   \beta\!\left(-t+\sum_{\ell=2}^{j}(k_\ell+\mathbf1)\right)
+   f^{(m)}_{(t,r)}(\boldsymbol k_{\sigma_j})
+   K_{ab}^{d_2\cdots d_M},
+ \label{frk:h1}\\
+ h_2^{(m)}{}_{(t,r)}[\boldsymbol k]_{ab}^{d_2\cdots d_M}
+ &=-\beta(k_1)
+   \sum_{\substack{\sigma\in\mathcal P_M\\
+             \sigma^{-1}(2)<\sigma^{-1}(1)}}
+   f^{(m)}_{(t,r)}(\boldsymbol k_\sigma)
+   K_{ab}^{d_{\sigma\setminus1}}.
+ \label{frk:h2}
+\end{align}
+Here $g$ multiplies the double pole, $h_1$ differentiates $E[k_1]$,
+and $h_2$ differentiates $\widetilde J_{d_2}[k_2]$. The prefix in
+\eqref{frk:h1} is auxiliary and can have negative components.
+
+For $F[t]J_b[r]$, the double-pole and derivative coefficients are
+\begin{align}
+ k^{(m)}_{(t,r)}[\boldsymbol k]_{b}^{d_1\cdots d_M}
+ &=-\frac{\beta(k_1+\mathbf1)}{\beta(t+\mathbf1)}
+ f^{(m)}_{(t,r)}(\boldsymbol k)
+ K^{d_1a}K_{ab}^{d_2\cdots d_M},
+ \label{frk:k}\\
+ l^{(m)}_{(t,r)}[\boldsymbol k]_{b}^{d_1\cdots d_M}
+ &=-f^{(m)}_{(t,r)}(\boldsymbol k)
+ K^{d_1a}K_{ab}^{d_2\cdots d_M}.
+ \label{frk:l}
+\end{align}
+The derivative in the $l$ term acts on the first output. Since
+$\beta(t+\mathbf1)=\beta(t)+2\geq2$, this denominator has no
+exceptional physical modes.
+
+\subsection{The ordinary-matter coefficients}
+\label{frk:matter}
+
+Fix the matter representation and its tree vertices in the paper's
+orientation. In a basis $e_i$ of $R$ with dual basis $e^j$,
+\begin{equation}
+ g_{ia}{}^j=-\langle e^j,t_a e_i\rangle,
+ \qquad g_{ai}{}^j=-g_{ia}{}^j.
+ \label{frk:matter-action}
+\end{equation}
+Use the paper's symmetric invariant pairing $R_{ij}$ and its inverse $R^{ij}$,
+and the mixed tree tensor in the orientation
+\begin{equation}
+ \widetilde M_i[t](z)M_j[r](0)
+ \sim \frac1z g_{ij}{}^a\widetilde J_a[t+r](0).
+ \label{frk:matter-tree-input}
+\end{equation}
+The indices of the two matter fields in this formula retain their
+respective roles. These are the specified tree data, not an instruction
+to add a sign by treating the two matter slots as interchangeable.
+
+The tensor $G$ is the paper's ordered chain of these $f,g$ vertices.
+Starting at its first lower index, follow the upper labels from left
+to right. At each vertex use the $f$ or $g$ with the indicated index
+types; contract consecutive adjoint internal indices with $K^{ab}$ and
+matter internal indices with $R^{ij}$, in the same ordered chain
+convention as $K$. The overall chain sign and final-vertex orientation
+are inherited from $K$; the signs in the following endpoint orientations
+are already included:
+\begin{align}
+ G_{ab}^{ij}
+ &=R^{i_1i_2}g_{ai_1}{}^i g_{bi_2}{}^j,
+ &G_{ib}^{jd_2}
+ &=K^{e_1e_2}g_{ie_1}{}^j f_{be_2}{}^{d_2},
+ \nonumber\\
+ G_{ab}^{ijd_3}
+ &=R^{i_1i_2}K^{e_1e_2}
+       g_{ai_1}{}^i g_{i_2e_1}{}^j f_{be_2}{}^{d_3},
+ \nonumber\\
+ G_{ab}^{jd_3i}
+ &=R^{i_1i_2}R^{i_3i_4}
+       g_{ai_1}{}^j g_{i_2i_3}{}^{d_3}g_{bi_4}{}^i.
+ \label{frk:G-examples}
+\end{align}
+All matter index raising and lowering uses this fixed $R$ pairing.
+The scalar formulas do not select a new matter representation or a new
+normalization of these vertices.
+
+For $a^*$ attach the colors $c_1=i$, $c_2=j$, and $c_a=d_a$ for $a\geq3$.
+For $d^*,e^*$ attach $c_1=j$ and $c_a=d_a$ for $a\geq2$ instead. Then
+\begin{align}
+ \underset{(t,r)}{\overset{(m)}{a^*}}[\boldsymbol k]_{ab}^{d_3\cdots d_M,ij}
+ &=\sum_{\sigma\in\mathcal P_M}
+ f^{(m)}_{(t,r)}(\boldsymbol k_\sigma)
+ G_{ab}^{c_{\sigma(1)}\cdots c_{\sigma(M)}},
+ \label{frk:astar}\\
+ \underset{(t,r)}{\overset{(m)}{d^*}}[\boldsymbol k]_{b,i}^{d_2\cdots d_M,j}
+ &=\sum_{a=1}^{M}
+ f^{(m)}_{(t,r)}(\boldsymbol k_{\sigma_a})
+ G_{ib}^{c_{\sigma_a(1)}\cdots c_{\sigma_a(M)}},
+ \label{frk:dstar}\\
+ \underset{(t,r)}{\overset{(m)}{e^*}}[\boldsymbol k]_{b,i}^{d_2\cdots d_M,j}
+ &=\underset{(t,r)}{\overset{(m)}{d^*}}[\boldsymbol k]_{b,i}^{d_2\cdots d_M,j},
+ \label{frk:estar}\\
+ \underset{(t,r)}{\overset{(m)}{h^*}}[\boldsymbol k]_{ij}^{d_1\cdots d_M}
+ &=f^{(m)}_{(t,r)}(\boldsymbol k)
+ G_{ij}^{d_1\cdots d_M}.
+ \label{frk:hstar}
+\end{align}
+In $a^*$ the physical output order remains
+$M_i[k_1]\widetilde M_j[k_2]\widetilde J_{d_3}[k_3]\cdots$;
+the permutation is inside the scalar and its chain. In particular no
+additional permutation sign is appended to \eqref{frk:astar}.
+
+\paragraph{Source and scope.}
+Equations \eqref{frk:a}--\eqref{frk:hstar} are the known-sector
+constructions of v2, Section~3.2 (printed pp.~30--33), with the
+permutation ellipses made explicit; \eqref{frk:estar} is v2 equation (3.13).
+Their full gauge, axion and matter identities are among the stated
+inputs of the joint compatibility result. This reference does not
+infer the matter identities from the numerical formula for $f$ alone.
+
+
+\clearpage
+
+\section{The corrected axion coefficients \texorpdfstring{$i$ and $j$}{i and j}}
+\label{fr:ij}
+
+These are the canonical fibre-covariant coefficients in the
+paper's ordinary modes. Both have support
+\[
+ \sum_{a=1}^{m+1}k_a=t+r-(m+1)\mathbf1.
+\]
+The displayed formulas include their tree values at $m=0$;
+the external axion factor remains the one listed in
+Section~\ref{fr:conventions}.
+
+\subsection{The coefficient \texorpdfstring{$i$}{i}}
+\label{fr:i-section}
+
+The first output is $F[k_1]$ and the tensor is
+\begin{equation}
+ \underset{(t,r)}{\overset{(m)}{i}}
+ [k_1,\ldots,k_{m+1}]_{ab}^{d_2\cdots d_{m+1}}
+ =\underset{(t,r)}{\overset{(m)}{i}}
+ (k_1,\ldots,k_{m+1})K_{ab}^{d_2\cdots d_{m+1}}.
+ \label{fr:i-color}
+\end{equation}
+Define only the following abbreviations for ordered argument lists:
+\[
+ \boldsymbol k^{(j)}[q]
+ =(k_2,\ldots,k_j,q,k_{j+1},\ldots,k_{m+1}),\quad
+ 1\le j\le m+1.
+\]
+For $2\le\ell\le j$, the list
+$\boldsymbol k^{(j,\ell)}[q;w]$ is obtained by replacing its
+original entry $k_\ell$ by $w$, leaving the distinguished
+entry $q$ unchanged. For example
+$\boldsymbol k^{(1)}[q]=(q,k_2,\ldots,k_{m+1})$ and
+$\boldsymbol k^{(m+1)}[q]=(k_2,\ldots,k_{m+1},q)$.
+
+The complete scalar is
+\begin{align}
+&\underset{(t,r)}{\overset{(m)}{i}}(k_1,\ldots,k_{m+1})
+\nonumber\\
+&=-\frac{1}{\beta(k_1)+3}\sum_{j=1}^{m+1}\Bigg\{
+ (k_1^1+1)(k_1^2+1)
+ \left[t^1-t^2-\sum_{\ell=2}^{j}(k_\ell^1-k_\ell^2)\right]
+ \underset{(t,r)}{\overset{(m)}{f}}
+ \bigl(\boldsymbol k^{(j)}[k_1+(1,1)]\bigr)
+\nonumber\\
+&\quad +(k_1^2+1)(k_1^2+2)
+ \Bigg[t^1\underset{(t+(-1,1),r)}{\overset{(m)}{f}}
+ \bigl(\boldsymbol k^{(j)}[k_1+(0,2)]\bigr)
+\nonumber\\
+&\hspace{33mm}
+ -\sum_{\ell=2}^{j}(k_\ell^1+1)
+ \underset{(t,r)}{\overset{(m)}{f}}
+ \bigl(\boldsymbol k^{(j,\ell)}[k_1+(0,2);k_\ell+(1,-1)]\bigr)
+ \Bigg]
+\nonumber\\
+&\quad -(k_1^1+1)(k_1^1+2)
+ \Bigg[t^2\underset{(t+(1,-1),r)}{\overset{(m)}{f}}
+ \bigl(\boldsymbol k^{(j)}[k_1+(2,0)]\bigr)
+\nonumber\\
+&\hspace{33mm}
+ -\sum_{\ell=2}^{j}(k_\ell^2+1)
+ \underset{(t,r)}{\overset{(m)}{f}}
+ \bigl(\boldsymbol k^{(j,\ell)}[k_1+(2,0);k_\ell+(-1,1)]\bigr)
+ \Bigg]\Bigg\}.
+ \label{fr:i}
+\end{align}
+The inner sums vanish at $j=1$. Each shifted $f$ obeys its
+physical support rule. The denominator is strictly positive.
+There is no extra factor $u^m$. In particular,
+\[
+ i^{(0)}_{(t,r)}(t+r-\mathbf1)=t^1r^2-t^2r^1,
+\]
+on physical support. The empty-chain sign in
+\eqref{fr:i-color} then reproduces the tree $JJ\to F$ sign.
+The canonical family vanishes unless
+$\beta(t),\beta(r)\ge m+1$.
+
+\subsection{The coefficient \texorpdfstring{$j$}{j}}
+\label{fr:j-section}
+
+Here $t$ is the mode of the input $E[t]$, and every output
+is a $\widetilde J$. The tensor is
+\begin{equation}
+ \underset{(t,r)}{\overset{(m)}{j}}
+ [k_1,\ldots,k_{m+1}]_b^{d_1\cdots d_{m+1}}
+ =\underset{(t,r)}{\overset{(m)}{j}}
+ (k_1,\ldots,k_{m+1})K^{d_1a}K_{ab}^{d_2\cdots d_{m+1}}.
+ \label{fr:j-color}
+\end{equation}
+Put $T=\beta(t)$ and $\bar k=(k_2,\ldots,k_{m+1})$.
+For $T\ge2$, the scalar is the following three physical
+$f$ evaluations:
+\begin{align}
+&\underset{(t,r)}{\overset{(m)}{j}}(k_1,\bar k)
+\nonumber\\
+&=\frac{1}{T(T-1)}\Big[
+ t^1(t^1-1)(k_1^2+1)
+ \underset{(t-(2,0),r)}{\overset{(m)}{f}}(k_1+(-1,1),\bar k)
+\nonumber\\
+&\hspace{26mm}
+ -t^1t^2(k_1^1-k_1^2)
+ \underset{(t-\mathbf1,r)}{\overset{(m)}{f}}(k_1,\bar k)
+\nonumber\\
+&\hspace{26mm}
+ -t^2(t^2-1)(k_1^1+1)
+ \underset{(t-(0,2),r)}{\overset{(m)}{f}}(k_1+(1,-1),\bar k)
+ \Big].
+ \label{fr:j}
+\end{align}
+The degree-one case is specified separately:
+\begin{equation}
+ T=1:\qquad
+ j^{(0)}_{(t,r)}(t+r-\mathbf1)
+ =\frac{t^2r^1-t^1r^2}{T},\qquad
+ j^{(m)}=0\quad(m\ge1).
+ \label{fr:j-boundary}
+\end{equation}
+The $T=0$ case is absent because $E[0,0]$ is not a generator.
+For $T\ge2$, \eqref{fr:j} itself yields the tree value in
+\eqref{fr:j-boundary}; its color tensor at $m=0$ is
+$K^{da}K_{ab}^{\varnothing}=-\delta_b^d$.
+
+At positive loops, the useful cutoffs are
+\[
+ j^{(m)}=0\quad\hbox{unless}\quad
+ \beta(t)\ge m+2,\qquad\beta(r)\ge m+1.
+\]
+Thus the degree-one and degree-two $E$ modes have no quantum
+correction. All $f$ terms in \eqref{fr:j} use the ordinary
+physical negative-label zero rule. No auxiliary negative-label
+coefficient is part of this prescription.
+
+
+
+\clearpage
+
+% Complete b_lambda,c_lambda finite-formula catalogue.
+% Extracted from the current 35-page editor source, formula sections 1--5.
+% All numbered coefficient definitions are copied exactly, modulo label prefixes.
+% Requires standard amsmath/amssymb; no custom macros or external inputs.
+
+\section{The complete double pole and derivative coefficient}
+\label{frbc:section}
+
+The following formulas determine the collected tensors
+$b_\lambda^{(m)},c_\lambda^{(m)}$ at every positive loop order
+$m$, in terms of the physical gauge kernels $f^{(n)}$.
+They use the corrected known-sector data and the trace convention
+specified below. They do not assign separate diagrammatic
+coefficients to the original $b,d$ or $c,e$ contributions.
+The all-order compatibility statement is relative to the stated
+known-sector identities of the accompanying reference.
+
+For evaluation, first form the three double-pole families, choosing
+the finite exceptional expression when $\Delta_p=0$. Then evaluate
+the marked derivative coefficients and use the final relocation
+formula to put the derivative on the first output. Every weight
+and finite sum needed for these operations is defined in this section.
+
+\subsection{Tensor decomposition, normalization, and support}
+\label{frbc:sec:editor-conventions}
+
+We first separate the invariant tensors from their numerical
+coefficients. We retain the notation
+\(\underset{(t,r)}{\overset{(m)}{b}}(k_1,\ldots,k_m)\)
+for the scalar multiplying a single $K$-chain. The full double-pole
+coefficient, denoted by $b_\lambda$, also contains products of two
+$K$-chains. The normalization is
+\begin{equation}
+ \widehat\lambda_{\mathfrak g,R}^{\,2}
+ =-\frac{\lambda_{\mathfrak g,R}^{\,2}}{48\pi^2}.
+ \label{frbc:eq:editor-hat-normalization}
+\end{equation}
+Each product scalar below contains $(16\pi^2)^{-(m-1)}$, whereas the
+single-chain $b$ contains $(16\pi^2)^{-m}$. Their full OPE
+contributions have the same order. We write
+\begin{align}
+&\underset{(t,r)}{\overset{(m)}{b_\lambda}}
+ [k_1,\ldots,k_m]_{ab}^{d_1\cdots d_m}
+\nonumber\\
+&\quad\doteq
+ (2h^\vee-T(R))
+ \underset{(t,r)}{\overset{(m)}{b}}(k_1,\ldots,k_m)
+ K_{ab}^{d_1\cdots d_m}
+\nonumber\\
+&\qquad+
+ \widehat\lambda_{\mathfrak g,R}^{\,2}
+ \sum_{p=1}^{m-1}
+ \underset{(t,r)}{\overset{(m)}{b_{1,p}}}(k_1,\ldots,k_m)
+ K^{d_1e}K_{ea}^{d_2\cdots d_p}
+ K^{d_{p+1}f}K_{fb}^{d_{p+2}\cdots d_m}
+\nonumber\\
+&\qquad+
+ \widehat\lambda_{\mathfrak g,R}^{\,2}
+ \sum_{p=0}^{m-2}
+ \underset{(t,r)}{\overset{(m)}{b_{2,p}}}(k_1,\ldots,k_m)
+ K_{ab}^{d_1\cdots d_p}
+ K^{d_{p+1}e}K^{d_mf}K_{ef}^{d_{p+2}\cdots d_{m-1}}.
+\label{frbc:eq:editor-b-tensors}
+\end{align}
+The symbol $\doteq$ denotes equality in the ordered output sum of
+the OPE. Equivalently, one may average both sides over simultaneous
+permutations of the pairs $(d_j,k_j)$. No extra output factorial is
+inserted in the OPE. The convention for an empty chain is
+$K_{ab}^{\varnothing}=-K_{ab}$. In particular, at two loops the
+two product tensors are $\delta_a^{d_1}\delta_b^{d_2}$ and
+$K_{ab}K^{d_1d_2}$.
+
+We use the decomposition in which closed gauge and matter traces
+are first expanded into fully symmetric invariant traces with
+Lie brackets on their legs. The quadratic trace gives the first
+line of \eqref{frbc:eq:editor-b-tensors}; the quartic anomaly identity
+gives the two products. Higher symmetric traces cancel in the
+summed source. This convention fixes the meaning of the scalar
+$b$ before imposing any additional identities particular to a
+chosen Lie algebra. The formulas apply to the simple gauge
+algebras and self-dual matter representations obeying the
+paper's anomaly condition.
+
+Write $\beta(k)=k^1+k^2$. All coefficients have support
+\[
+ \sum_{j=1}^{m}k_j=t+r-m(1,1),\qquad
+ t,r,k_j\in\mathbb Z_{\geq0}^{2},\qquad
+ \beta(t),\beta(r)\geq m.
+\]
+The whole coefficient is zero off this support. At $m=1$ both
+product sums in \eqref{frbc:eq:editor-b-tensors} are empty.
+The $f$'s below have their original normalization, including
+$(16\pi^2)^{-n}$ at order $n$. In particular
+\(\underset{(y,x)}{\overset{(0)}{f}}(x+y)=-1\).
+Every mode sum is over nonnegative integer pairs; a coefficient
+with a negative physical input or output is zero.
+
+
+
+In the $J_a[t](z)J_b[r](0)$ OPE, these tensors multiply
+\begin{align*}
+&\frac{\hbar^m}{z^2}
+ \underset{(t,r)}{\overset{(m)}{b_\lambda}}[k_1,\ldots,k_m]_{ab}^{d_1\cdots d_m}
+ :\widetilde J_{d_1}[k_1]\cdots\widetilde J_{d_m}[k_m]:,\\
+&\frac{\hbar^m}{z}
+ \underset{(t,r)}{\overset{(m)}{c_\lambda}}[k_1,\ldots,k_m]_{ab}^{d_1\cdots d_m}
+ :\partial\widetilde J_{d_1}[k_1]\widetilde J_{d_2}[k_2]\cdots
+   \widetilde J_{d_m}[k_m]:,
+\end{align*}
+summed over the ordered output modes and color indices. The
+derivative distinguishes the first output of $c_\lambda$;
+its ordered representative may therefore be averaged only
+over the remaining output pairs. In both cases the product
+coefficients contain $(16\pi^2)^{-(m-1)}$ after extracting
+$\widehat\lambda^2$, while the single-chain scalars contain
+$(16\pi^2)^{-m}$.
+
+\subsection{The single-chain double-pole coefficient}
+\label{frbc:sec:editor-single-b}
+
+For each term in the following sum put $L=m-n+d$. For a
+permutation $\sigma\in S_L$, let
+\begin{equation}
+ N_d(\sigma)=
+ \sum_{s=1}^{L-1}
+  \mathbf1_{\sigma^{-1}(s)>\sigma^{-1}(s+1)}
+ +\mathbf1_{\sigma^{-1}(L)\geq d}.
+\label{frbc:eq:editor-N}
+\end{equation}
+Here $\mathbf1$ of a condition is one when that condition holds
+and zero otherwise. Thus the first term counts adjacent labels
+which appear in reversed order in the permutation. The answer is
+\begin{align}
+&\underset{(t,r)}{\overset{(m)}{b}}(k_1,\ldots,k_m)
+\nonumber\\
+&=\sum_{n=1}^{m}\sum_{d=1}^{n}\sum_{a=0}^{n-d}
+ \sum_{\sigma\in S_L}
+ \frac{2(-1)^{N_d(\sigma)}N_d(\sigma)!
+                  (L+1-N_d(\sigma))!}{(L+2)!}
+\nonumber\\
+&\quad\times
+ \sum_{\substack{x,y\geq0\\
+ x+y=(m-n)(1,1)+\sum_{j=d}^{L}k_{a+\sigma(j)}}}
+\nonumber\\
+&\quad\times
+ \underset{(t,r)}{\overset{(n)}{f}}
+ \bigl(k_1,\ldots,k_a,x,
+       k_{a+\sigma(1)},\ldots,k_{a+\sigma(d-1)},y,
+       k_{a+L+1},\ldots,k_m\bigr)
+\nonumber\\
+&\quad\times
+ \underset{(y,x)}{\overset{(m-n)}{f}}
+ \bigl(k_{a+\sigma(d)},\ldots,k_{a+\sigma(L)}\bigr).
+\label{frbc:eq:editor-b-answer}
+\end{align}
+An empty list is omitted. The integer $d$ measures the separation
+of the two contracted slots in the outer $f$, and $a$ counts
+the slots preceding the first one. Only the outputs belonging
+to the inner $f$ enter the constraint on $x+y$.
+
+The $n=m$ terms contain a single $f^{(m)}$, since the inner
+factor is then $f^{(0)}=-1$. The terms with $n<m$ contain
+$f^{(n)}f^{(m-n)}$. Retain every $d=1,\ldots,n$ in the
+sum; the adjacent contracted slots are only its $d=1$ part.
+
+\subsection{Every product coefficient in the double pole}
+\label{frbc:sec:editor-products}
+
+We now give the two product families in the same normalization as
+the paper. Thus \(b_{1,p}\) and \(b_{2,p}\) multiply, respectively,
+\begin{align*}
+&\widehat\lambda_{\mathfrak g,R}^{\,2}
+ K^{d_1e}K_{ea}^{d_2\cdots d_p}
+ K^{d_{p+1}f}K_{fb}^{d_{p+2}\cdots d_m},
+ &&1\le p<m,\\
+&\widehat\lambda_{\mathfrak g,R}^{\,2}
+ K_{ab}^{d_1\cdots d_p}
+ K^{d_{p+1}e}K^{d_mf}K_{ef}^{d_{p+2}\cdots d_{m-1}},
+ &&0\le p\le m-2.
+\end{align*}
+The formulas are finite sums of the established \(f\)'s. The
+additional weights defined below are numerical functions of
+permutations and finite ordered lists. They require neither a
+Lie-algebra specialization nor an inverse color matrix.
+
+Here \(\beta(k)=k^1+k^2\). All inputs and outputs are
+nonnegative integer pairs, and the physical support is
+\[
+ \sum_{\alpha=1}^{m}k_\alpha=t+r-m(1,1),\qquad
+ \beta(t),\beta(r)\ge m.
+\]
+Coefficients vanish off this support. A lowered state below
+uses the same support with its own loop order.
+
+Each \(f^{(n)}\) includes its physical factor
+\((16\pi^2)^{-n}\), and \(f^{(0)}=-1\) on support. The explicit
+factor \(-48\pi^2\) in the answers converts the coefficient
+obtained by removing \(\lambda_{\mathfrak g,R}^{\,2}\) into the
+coefficient obtained by removing
+\(\widehat\lambda_{\mathfrak g,R}^{\,2}\). Thus the product
+coefficients below have order \((16\pi^2)^{-(m-1)}\).
+
+\subsubsection{The numerical weights}
+
+The labels \(A,B,Z\) stand for \(J_a[t]\), \(J_b[r]\), and
+\(J_c[0]\), respectively. The labels \(1,\ldots,m\) mark the outputs. The labels remain distinct even when two
+output modes coincide. For an ordered list
+\(U=(u_0,\ldots,u_{s-1})\), restrict a word \(W\) to these
+labels and rotate it until \(u_0\) is first. Let \(D_U(W)\)
+count the descents in the positions of \(u_1,\ldots,u_{s-1}\)
+in the resulting list: if $q_a$ is the position of $u_a$,
+then $D_U(W)=\sum_{a=1}^{s-2}\mathbf1_{q_a>q_{a+1}}$.
+Define
+\begin{equation}
+ e_U(W)=\frac{(-1)^{D_U(W)}}
+ {(s-1)\binom{s-2}{D_U(W)}}.
+ \label{frbc:eq:ep-e}
+\end{equation}
+All lists used here have at least two entries; for two entries
+the weight is one. If \(U,V\) are disjoint lists which together
+contain every letter of \(W\), put
+\begin{equation}
+ R_{U|V}(W)=\frac{(-1)^{|U|+|V|-2}}3\,e_U(W)e_V(W).
+ \label{frbc:eq:ep-R}
+\end{equation}
+Set this weight to zero if the letter sets do not match.
+The factor \(1/3\) is the coefficient of each pairing in the
+polarized quartic anomaly identity. The sign includes the
+empty-chain convention \(K_{ab}^{\varnothing}=-K_{ab}\).
+
+For each \(n=1,\ldots,m\), choose two different positions
+\(r_0,s_0\in\{0,\ldots,n\}\) and a permutation
+\(\pi\in S_m\). Fill the positions other than \(r_0,s_0\)
+in the list \(D_0,\ldots,D_n\), in order, with
+\(\pi(1),\ldots,\pi(n-1)\). Put
+\[
+ Y=(\pi(n),\ldots,\pi(m)),\qquad
+ \ell_{r_0}=x,\quad \ell_{s_0}=y,\quad
+ \ell_h=k_{D_h}\quad(h\ne r_0,s_0).
+\]
+Thus the two mode factors in every term are explicitly
+\[
+ \underset{(t,r)}{\overset{(n)}{f}}(\ell_0,\ldots,\ell_n)
+ \underset{(y,x)}{\overset{(m-n)}{f}}
+ (k_{\pi(n)},\ldots,k_{\pi(m)}),
+\]
+with
+\[
+ x+y=(m-n)(1,1)+\sum_{\alpha=n}^{m}k_{\pi(\alpha)}.
+\]
+
+To specify the weight, let \(a=\min(r_0,s_0)\),
+\(b=\max(r_0,s_0)\), and set
+\[
+ L=(D_0,\ldots,D_{a-1}),\quad
+ H=(D_{b+1},\ldots,D_n),\quad
+ M=(D_{b-1},\ldots,D_{a+1}).
+\]
+For subsets \(S\) of the positions of \(L\) and \(T\) of the
+positions of \(H\), form the literal words
+\[
+ A_S=\operatorname{rev}(L_S)\,A\,L_{S^c},
+ \qquad
+ B_T=H_T\,B\,\operatorname{rev}(H_{T^c}).
+\]
+Subsequences retain their original order unless a reversal is
+shown. Define
+\begin{align}
+ W_{S,T}
+ &=\begin{cases}
+ A_S\,Z\,\operatorname{rev}(Y)\,B_T\,M,&r_0<s_0,\\
+ A_S\,Y\,Z\,B_T\,M,&r_0>s_0,
+ \end{cases}
+ \notag\\
+ \epsilon_{S,T}
+ &=(-1)^{a+1+|S|+|T|+(m-n)\mathbf1_{r_0>s_0}}.
+ \label{frbc:eq:ep-word}
+\end{align}
+The two required numerical weights are
+\begin{align}
+ r_{U|V}(n,r_0,s_0,\pi)
+ &=-\sum_{S\subseteq L,\,T\subseteq H}
+     \epsilon_{S,T}R_{U|V}(W_{S,T}),\label{frbc:eq:ep-r}\\
+ a_{U|V}(n,r_0,s_0,\pi)
+ &=\operatorname{sgn}(r_0-s_0)
+   \sum_{S\subseteq L,\,T\subseteq H}
+     \epsilon_{S,T}R_{U|V}(W_{S,T}\setminus Z).
+ \label{frbc:eq:ep-a}
+\end{align}
+In the first line \(U,V\) include \(Z\); in the second they do
+not. Equations \eqref{frbc:eq:ep-e}--\eqref{frbc:eq:ep-a} are explicit
+finite rational sums, not names for unknown OPE coefficients.
+
+\subsubsection{Every coefficient \(b_{2,p}\)}
+
+Set
+\[
+ U_h=(A,1,\ldots,h,Z,h+1,\ldots,p,B),
+ \qquad V=(p+1,p+2,\ldots,m).
+\]
+Here \(0\le h\le p\), with empty intervals omitted. Then
+\begin{align}
+&\underset{(t,r)}{\overset{(m)}{b_{2,p}}}
+ (k_1,\ldots,k_m)
+ \notag\\
+&=-\frac{48\pi^2}{(m-p)(m-p-1)}
+ \sum_{n=1}^{m}
+ \sum_{\substack{0\le r_0,s_0\le n\\r_0\ne s_0}}
+ \sum_{\pi\in S_m}
+ \left(\sum_{h=0}^{p}r_{U_h|V}(n,r_0,s_0,\pi)\right)
+ \notag\\
+&\quad\times
+ \sum_{\substack{x,y\ge0\\
+ x+y=(m-n)(1,1)+\sum_{\alpha=n}^{m}k_{\pi(\alpha)}}}
+ \underset{(t,r)}{\overset{(n)}{f}}(\ell_0,\ldots,\ell_n)
+ \underset{(y,x)}{\overset{(m-n)}{f}}
+ (k_{\pi(n)},\ldots,k_{\pi(m)}).
+ \label{frbc:eq:ep-b2}
+\end{align}
+This holds for every \(0\le p\le m-2\), without an exceptional
+denominator. The sum over \(h\) is the sum over all insertion
+gaps on the chain joining the two external currents. The
+derivative coefficients cancel telescopically in that sum.
+The denominator counts the ordered choices of endpoints in
+the output-only component. It averages equivalent endpoint
+representations; it is not an additional OPE factorial.
+
+For \(p=0\), the shorter equivalent formula
+\eqref{frbc:eq:editor-b20} is available below.
+
+\subsubsection{The coefficients \(b_{1,p}\) when \(\Delta_p\ne0\)}
+
+For this paragraph use the reversed output lists
+\[
+ (i_1,\ldots,i_p)=(p,p-1,\ldots,1),\qquad
+ (j_1,\ldots,j_{m-p})=(m,m-1,\ldots,p+1).
+\]
+Write
+\[
+ U=(A,i_1,\ldots,i_p),\qquad
+ V=(B,j_1,\ldots,j_{m-p}),
+\]
+and let \(U_h\) insert \(Z\) after \(i_h\) in \(U\), with
+\(h=0\) meaning immediately after \(A\). Define \(V_h\)
+similarly, immediately after \(B\) when \(h=0\). Set
+\begin{equation}
+ \Delta_p=\beta(t)-\sum_{\alpha=1}^{p}\bigl(\beta(k_\alpha)+2\bigr).
+ \label{frbc:eq:ep-Delta}
+\end{equation}
+If \(\Delta_p\ne0\), the answer is
+\begin{align}
+&\underset{(t,r)}{\overset{(m)}{b_{1,p}}}(k_1,\ldots,k_m)
+ \notag\\
+&=\frac{48\pi^2(-1)^m}{p(m-p)\Delta_p}
+ \sum_{n=1}^{m}
+ \sum_{\substack{0\le r_0,s_0\le n\\r_0\ne s_0}}
+ \sum_{\pi\in S_m}
+ \sum_{\substack{x,y\ge0\\
+ x+y=(m-n)(1,1)+\sum_{\alpha=n}^{m}k_{\pi(\alpha)}}}
+ \notag\\
+&\quad\times
+ \Bigg[
+ \sum_{\alpha=1}^{p}
+   \bigl(\beta(k_{i_\alpha})+2\bigr)
+   \sum_{h=0}^{\alpha-1}r_{U_h|V}(n,r_0,s_0,\pi)
+ \notag\\
+&\hspace{18mm}
+ +\sum_{\alpha=1}^{m-p}
+   \bigl(\beta(k_{j_\alpha})+2\bigr)
+   \sum_{h=0}^{\alpha-1}r_{U|V_h}(n,r_0,s_0,\pi)
+ +\beta(x)a_{U|V}(n,r_0,s_0,\pi)
+ \Bigg]
+ \notag\\
+&\quad\times
+ \underset{(t,r)}{\overset{(n)}{f}}(\ell_0,\ldots,\ell_n)
+ \underset{(y,x)}{\overset{(m-n)}{f}}
+ (k_{\pi(n)},\ldots,k_{\pi(m)}).
+ \label{frbc:eq:ep-b1}
+\end{align}
+The two gap-prefix sums determine the relative derivative
+coefficients. The last term is the full gauge-plus-matter
+conformal contact. The conformal identity then fixes the
+remaining double-pole coefficient. The sign \((-1)^m\)
+converts the two external-left chain orientations to the
+orientations of the tensors displayed above. The factor
+\(p(m-p)\) averages the output endpoint choices.
+
+\subsubsection{The finite answer when \(\Delta_p=0\)}
+
+Division by \(\Delta_p\) is not a prescription on its zero
+set. On that set a soft-current associativity equation gives
+the following finite expression. Use the original forward
+lists of output modes
+\[
+ \mathbf i=(k_1,\ldots,k_p),\qquad
+ \mathbf j=(k_{p+1},\ldots,k_m),\qquad a=|\mathbf i|,\quad b=|\mathbf j|.
+\]
+The lists carry distinct output labels \(I,J\), even when modes
+coincide. Keep \(t,\mathbf i\) fixed. At each state choose
+\(\varepsilon\in\{(1,0),(0,1)\}\) with \(r-\varepsilon\ge0\),
+using a fixed rule, and put \(v=r-\varepsilon\). For a
+concrete prescription, use \(\varepsilon=(1,0)\) when \(r^1>0\),
+and \(\varepsilon=(0,1)\) otherwise.
+
+There are four allowed transitions of the state
+\((r;j_1,\ldots,j_b)\):
+\begin{align}
+ S:\;&(r;j_1,\ldots,j_b)\longmapsto
+       (v;j_1,\ldots,j_{b-1},j_b-\varepsilon),
+ &&w_S=1;\notag\\
+ A:\;&(r;j_1,\ldots,j_b)\longmapsto
+       (\ell_A;j_2,\ldots,j_b),
+ &&w_A=-\underset{(\varepsilon,v)}{\overset{(1)}{f}}(\ell_A,j_1),
+ \notag\\[-2pt]
+ &&&\ell_A=r-(1,1)-j_1;\notag\\
+ H:\;&(r;j_1,\ldots,j_b)\longmapsto
+       (\ell_H;j_1,\ldots,j_{b-1}),
+ &&w_H=-\underset{(\varepsilon,v)}{\overset{(1)}{f}}(j_b,\ell_H),
+ \notag\\[-2pt]
+ &&&\ell_H=r-(1,1)-j_b;\notag\\
+ M:\;&(r;j_1,\ldots,j_b)\longmapsto
+       (v;j_1,\ldots,j_{b-2},\ell_M),
+ &&w_M=-\underset{(\ell_M,\varepsilon)}{\overset{(1)}{f}}(j_{b-1},j_b),
+ \notag\\[-2pt]
+ &&&\ell_M=j_{b-1}+j_b-\varepsilon+(1,1).
+ \label{frbc:eq:ep-transitions}
+\end{align}
+The last three transitions require \(b\ge2\) and lower the loop
+order by one. Every transition retains only physical states.
+All transitions preserve \(\Delta_p=0\) and lower \(\beta(r)\).
+At a new state use its own loop order \(m'=p+|\mathbf j'|\)
+and the same physical support and input-degree bounds with \(m'\).
+Relabel the current output positions consecutively in their current
+order before evaluating its forcing. A transition producing a
+negative mode or another unsupported state contributes zero.
+Distinct transition paths are summed separately even if they reach
+the same state.
+
+For completeness we specify the known forcing at each state.
+In these words \(Z\) labels the soft current with mode
+\(\varepsilon\); the external mode assignments are those of
+the two placements below:
+\[
+ (H,h;U,\tau)=(B,v;A,t),\qquad (A,t;B,v).
+\]
+Choose \(0\le n\le m-1\), put \(q=m-1-n\), choose
+\(d\in\{0,\ldots,n\}\), and permute all \(m\) output labels.
+Place the first \(n\) labels in the unmarked slots of
+\(G_0,\ldots,G_n\), in order, with slot \(d\) left for an
+internal mode. Place the remaining labels in
+\(Y_1,\ldots,Y_{q+1}\). Let \(g_h,y_\gamma\) denote their
+assigned modes. Sum over \(\ell,k\ge0\) with
+\[
+ \ell+k=\varepsilon+\tau-(1,1),\qquad
+ g_d=\sum_{\gamma=1}^{q+1}y_\gamma+q(1,1)-k\ge0.
+\]
+Let \(L=(G_0,\ldots,G_{d-1})\), \(H'=(G_{d+1},\ldots,G_n)\).
+For each subset \(S\) of the positions of \(L\), form
+\[
+ H_S=\operatorname{rev}(L_S)\,H\,L_{S^c},
+ \quad
+ W_{0,S}=H_S\,\operatorname{rev}(Y)\,U\,Z\,\operatorname{rev}(H'),
+ \quad
+ W_{1,S}=H_S\,\operatorname{rev}(Y)\,Z\,U\,\operatorname{rev}(H').
+\]
+Using the numerical function in \eqref{frbc:eq:ep-e}, set
+\[
+ \omega_\eta
+ =\frac13\sum_{S\subseteq L}(-1)^{d+|S|}
+ e_{(A,\operatorname{rev}I)}(W_{\eta,S})
+ e_{(B,Z,\operatorname{rev}J)}(W_{\eta,S}),
+ \qquad\eta=0,1.
+\]
+The forcing is the following explicit triple-\(f\) sum:
+\begin{align}
+ \mathcal R(t,r;\mathbf i\mid\mathbf j)
+ ={}-&\sum_{\text{two placements}}
+ \sum_{n=0}^{m-1}\sum_{d=0}^{n}\sum_{\pi\in S_m}
+ \sum_{\substack{\ell,k\ge0\\
+ \ell+k=\varepsilon+\tau-(1,1)\\g_d\ge0}}
+ \underset{(h,\ell)}{\overset{(n)}{f}}(g_0,\ldots,g_n)
+ \underset{(k,g_d)}{\overset{(q)}{f}}(y_1,\ldots,y_{q+1})
+ \notag\\
+ &\quad\times\left[
+ \underset{(\varepsilon,\tau)}{\overset{(1)}{f}}(\ell,k)\omega_0
+ +\underset{(\varepsilon,\tau)}{\overset{(1)}{f}}(k,\ell)\omega_1
+ \right],\qquad q=m-1-n.
+ \label{frbc:eq:ep-force}
+\end{align}
+Each factor is evaluated with physical support; unsupported
+terms are zero.
+
+The remaining axion insertion could contribute only when the
+second component has one output. Its $E$-mode would then be
+$\ell=r-(1,1)-j_1$. Resonance implies $\beta(\ell)=0$, so
+this term is either unsupported or proportional to the absent
+field $E[0,0]$. Thus the forcing on resonance is precisely the
+displayed sum of $f$'s.
+
+Let \((r_\alpha;\mathbf j_\alpha)\) be the states along a path
+of the transitions \eqref{frbc:eq:ep-transitions}, with weights
+\(w_\alpha\). Then on resonance
+\begin{equation}
+ \underset{(t,r)}{\overset{(m)}{b_{1,p}}}(k_1,\ldots,k_m)
+ =
+ -\frac{48\pi^2}{p(m-p)}
+ \sum_{s=0}^{\beta(r)-p-1}
+ \sum_{\substack{\text{physical paths}\\\text{of length }s}}
+ \left(\prod_{\alpha=0}^{s-1}w_\alpha\right)
+ \mathcal R(t,r_s;\mathbf i\mid\mathbf j_s).
+ \label{frbc:eq:ep-resonant}
+\end{equation}
+The empty path contributes the forcing at the initial state.
+At the final state, \(\mathcal R\) uses its own loop order
+\(p+|\mathbf j_s|\). The bound follows because each transition
+lowers \(\beta(r)\), while a physical state has at least
+\(p+1\) outputs in total. Equations
+\eqref{frbc:eq:ep-transitions}--\eqref{frbc:eq:ep-resonant} contain no
+undetermined \(b\) or \(c\).
+
+\subsubsection{The product containing $K_{ab}$}
+
+The $p=0$ term in the last line of
+\eqref{frbc:eq:editor-b-tensors} admits a similarly direct expression.
+For $\sigma\in S_m$, rotate the list
+$(\sigma(1),\ldots,\sigma(m))$ until label $1$ is first.
+Let $D^\circ_\sigma$ count reversed adjacent labels among
+$2,\ldots,m$ in this rotated list. For $m\geq2$,
+\begin{align}
+&\underset{(t,r)}{\overset{(m)}{b_{2,0}}}(k_1,\ldots,k_m)
+\nonumber\\
+&=\frac{16\pi^2}{m(m-1)^2}
+ \sum_{n=1}^{m}\sum_{\sigma\in S_m}
+ \frac{(-1)^{D^\circ_\sigma}}{\binom{m-2}{D^\circ_\sigma}}
+\nonumber\\
+&\quad\times
+ \sum_{\substack{x,y\geq0\\
+ x+y=(m-n)(1,1)+\sum_{\alpha=n}^{m}k_{\sigma(\alpha)}}}
+ \underset{(t,r)}{\overset{(n)}{f}}
+ (x,k_{\sigma(1)},\ldots,k_{\sigma(n-1)},y)
+\nonumber\\
+&\quad\times
+ \underset{(y,x)}{\overset{(m-n)}{f}}
+ (k_{\sigma(n)},\ldots,k_{\sigma(m)}).
+\label{frbc:eq:editor-b20}
+\end{align}
+The tensor multiplying this scalar is
+\[
+ \widehat\lambda_{\mathfrak g,R}^{\,2}
+ K_{ab}^{\varnothing}K^{d_1e}K^{d_mf}
+ K_{ef}^{d_2\cdots d_{m-1}}.
+\]
+The empty-chain sign in this display is part of the answer.
+At two loops its two empty chains give the positive tensor
+$\widehat\lambda_{\mathfrak g,R}^{\,2}K_{ab}K^{d_1d_2}$.
+
+\subsection{The single-chain derivative coefficients}
+\label{frbc:sec:editor-c}
+
+Keep the color ordering fixed and let
+\(\underset{(t,r)}{\overset{(m)}{c_i}}(k_1,\ldots,k_m)\)
+denote the scalar coefficient of
+\[
+ (2h^\vee-T(R))K_{ab}^{d_1\cdots d_m}
+ :\widetilde J_{d_1}[k_1]\cdots
+   \partial\widetilde J_{d_i}[k_i]\cdots
+   \widetilde J_{d_m}[k_m]:.
+\]
+The mode sums are exactly those in \eqref{frbc:eq:editor-b-answer};
+only their rational weights change:
+\begin{align}
+&\underset{(t,r)}{\overset{(m)}{c_i}}(k_1,\ldots,k_m)
+\nonumber\\
+&=\sum_{n=1}^{m}\sum_{d=1}^{n}\sum_{a=0}^{n-d}
+ \sum_{\sigma\in S_L}v_{L,d}^{(i-a)}(\sigma)
+ \sum_{\substack{x,y\geq0\\
+ x+y=(m-n)(1,1)+\sum_{j=d}^{L}k_{a+\sigma(j)}}}
+\nonumber\\
+&\quad\times
+ \underset{(t,r)}{\overset{(n)}{f}}
+ \bigl(k_1,\ldots,k_a,x,
+       k_{a+\sigma(1)},\ldots,k_{a+\sigma(d-1)},y,
+       k_{a+L+1},\ldots,k_m\bigr)
+\nonumber\\
+&\quad\times
+ \underset{(y,x)}{\overset{(m-n)}{f}}
+ \bigl(k_{a+\sigma(d)},\ldots,k_{a+\sigma(L)}\bigr),
+ \qquad L=m-n+d.
+\label{frbc:eq:editor-c-answer}
+\end{align}
+Writing $N=N_d(\sigma)$, for $1\leq h\leq L$ the weight is
+\begin{align}
+v_{L,d}^{(h)}(\sigma)
+={}&\frac{(-1)^N N!(L-N)!}{(L+2)!}
+ \Bigg\{2(L-h+1)(N+1)
+\nonumber\\
+&\quad-(L+2)\Bigg[
+ 1+\mathbf1_{\sigma^{-1}(h)<d}
+ -2\mathbf1_{\sigma^{-1}(L)<d}
+ +2\sum_{s=h}^{L-1}
+   \mathbf1_{\sigma^{-1}(s)>\sigma^{-1}(s+1)}
+ \Bigg]\Bigg\}.
+\label{frbc:eq:editor-c-weight}
+\end{align}
+For $h\leq0$, set
+\[
+ v_{L,d}^{(h)}(\sigma)
+ =\frac{2(-1)^N N!(L+1-N)!}{(L+2)!};
+\]
+for $h>L$, set $v_{L,d}^{(h)}(\sigma)=0$.
+These weights are ordinary rational numbers; they contain no
+unknown OPE coefficient.
+
+The derivative-first tensor is reconstructed for all three
+families together in \eqref{frbc:eq:ecp-paper}. Keep each $c_i$
+attached to its indicated position until that relocation.
+
+\subsection{Every derivative coefficient in the two product families}
+\label{frbc:sec:ecp-products}
+\label{frbc:sec:ecp-complete}
+
+We now keep track of which output is differentiated in each
+of the two products. For clarity write the tensors as
+\begin{align}
+ P_{p;ab}^{d_1\cdots d_m}
+ &=K^{d_1e}K_{ea}^{d_2\cdots d_p}
+   K^{d_{p+1}f}K_{fb}^{d_{p+2}\cdots d_m},
+ &&1\le p<m,\notag\\
+ Q_{p;ab}^{d_1\cdots d_m}
+ &=K_{ab}^{d_1\cdots d_p}
+   K^{d_{p+1}e}K^{d_mf}K_{ef}^{d_{p+2}\cdots d_{m-1}},
+ &&0\le p\le m-2.
+ \label{frbc:eq:ecp-tensors}
+\end{align}
+For the moment leave their outputs in exactly this order.
+The scalar
+\(\underset{(t,r)}{\overset{(m)}{c_{1,p;s}}}
+(k_1,\ldots,k_m)\) multiplies
+\(\widehat\lambda_{\mathfrak g,R}^{\,2}P_{p;ab}^{d_1\cdots d_m}\)
+when the derivative acts on
+\(\widetilde J_{d_s}[k_s]\).
+Define \(c_{2,p;s}\) in the same way for \(Q_p\).
+Thus \(s=1,\ldots,m\) is a position in the displayed tensor;
+it is not yet the paper's convention that the first output
+is differentiated. We restore that convention below.
+
+All numerical weights \(r_{U|V}\), \(a_{U|V}\), contracted
+slots \(r_0,s_0\), permutations \(\pi\), and modes
+\(\ell_0,\ldots,\ell_n\) have the explicit definitions
+\eqref{frbc:eq:ep-e}--\eqref{frbc:eq:ep-a}.
+In particular, the right-hand sides below contain known
+\(f^{(n)}f^{(m-n)}\) sums and the already evaluated
+\(b_{1,p},b_{2,p}\). There is no unknown derivative
+coefficient on any right-hand side. The hats and loop factors
+are unchanged: each \(f^{(n)}\) includes
+\((16\pi^2)^{-n}\), while \(c_{1,p;s},c_{2,p;s}\) have order
+\((16\pi^2)^{-(m-1)}\).
+
+\subsubsection{The coefficients \(c_{1,p;s}\)}
+
+Use precisely the reversed lists already used for
+\(b_{1,p}\):
+\[
+ U=(A,p,p-1,\ldots,1),\qquad
+ V=(B,m,m-1,\ldots,p+1).
+\]
+For \(0\le h\le p-1\), let \(U_h\) insert \(Z\) after
+the first \(h\) output labels of \(U\); \(U_0\) inserts it
+immediately after \(A\). Define \(V_h\) in the same way for
+\(0\le h\le m-p-1\), starting immediately after \(B\).
+Then, for every \(1\le p<m\) and every \(1\le s\le m\),
+\begin{align}
+&\underset{(t,r)}{\overset{(m)}{c_{1,p;s}}}
+ (k_1,\ldots,k_m)
+ \notag\\
+&=\mathbf1_{s\le p}\,
+ \underset{(t,r)}{\overset{(m)}{b_{1,p}}}(k_1,\ldots,k_m)
+ \notag\\
+&\quad+\frac{48\pi^2(-1)^m}{p(m-p)}
+ \sum_{n=1}^{m}
+ \sum_{\substack{0\le r_0,s_0\le n\\r_0\ne s_0}}
+ \sum_{\pi\in S_m}
+ \begin{cases}
+ \displaystyle\sum_{h=0}^{p-s}r_{U_h|V}(n,r_0,s_0,\pi),
+       &s\le p,\\[2mm]
+ \displaystyle\sum_{h=0}^{m-s}r_{U|V_h}(n,r_0,s_0,\pi),
+       &s>p
+ \end{cases}
+ \notag\\
+&\qquad\times
+ \sum_{\substack{x,y\ge0\\
+ x+y=(m-n)(1,1)+\sum_{\alpha=n}^{m}k_{\pi(\alpha)}}}
+ \underset{(t,r)}{\overset{(n)}{f}}(\ell_0,\ldots,\ell_n)
+ \underset{(y,x)}{\overset{(m-n)}{f}}
+ (k_{\pi(n)},\ldots,k_{\pi(m)}).
+ \label{frbc:eq:ecp-c1}
+\end{align}
+The term proportional to \(b_{1,p}\) is present exactly when
+the differentiated output belongs to the component containing
+the first external current. The upper limits \(p-s\) and
+\(m-s\) reflect the reversed lists, rather than a new
+reversal of the differentiated output.
+
+Use \eqref{frbc:eq:ep-b1} for \(b_{1,p}\) when
+\(\Delta_p\ne0\), and the explicit finite expression
+\eqref{frbc:eq:ep-resonant} when \(\Delta_p=0\).
+Equation \eqref{frbc:eq:ecp-c1} introduces no further exceptional
+denominator and applies to both cases.
+
+\subsubsection{The coefficients \(c_{2,p;s}\)}
+
+Here the two lists are in the displayed, unreversed order:
+\[
+ U=(A,1,\ldots,p,B),\qquad V=(p+1,p+2,\ldots,m).
+\]
+The insertion lists are
+\begin{align*}
+ U_h&=(A,1,\ldots,h,Z,h+1,\ldots,p,B),
+ &&0\le h\le p,\\
+ V_h&=(p+1,\ldots,p+1+h,Z,p+2+h,\ldots,m),
+ &&0\le h\le m-p-2.
+\end{align*}
+An empty interval in a list is omitted. To keep the weights
+of the conformal equation visible, put
+\begin{equation}
+ w_\alpha=\beta(k_\alpha)+2,\qquad
+ W_p=\sum_{\alpha=p+1}^{m}w_\alpha
+      \ge2(m-p)\ge4.
+ \label{frbc:eq:ecp-positive}
+\end{equation}
+These are just mode degrees; neither is an additional
+coefficient to be determined.
+
+For \(1\le s\le p\), the differentiated output lies on the
+component joining the two external currents. Its coefficient is
+\begin{align}
+&\underset{(t,r)}{\overset{(m)}{c_{2,p;s}}}
+ (k_1,\ldots,k_m)
+ \notag\\
+&=\underset{(t,r)}{\overset{(m)}{b_{2,p}}}(k_1,\ldots,k_m)
+ +\frac{48\pi^2}{(m-p)(m-p-1)}
+ \sum_{n=1}^{m}
+ \sum_{\substack{0\le r_0,s_0\le n\\r_0\ne s_0}}
+ \sum_{\pi\in S_m}
+ \notag\\
+&\quad\times
+ \left(\sum_{h=0}^{s-1}r_{U_h|V}(n,r_0,s_0,\pi)\right)
+ \sum_{\substack{x,y\ge0\\
+ x+y=(m-n)(1,1)+\sum_{\alpha=n}^{m}k_{\pi(\alpha)}}}
+ \underset{(t,r)}{\overset{(n)}{f}}(\ell_0,\ldots,\ell_n)
+ \underset{(y,x)}{\overset{(m-n)}{f}}
+ (k_{\pi(n)},\ldots,k_{\pi(m)}).
+ \label{frbc:eq:ecp-c2-external}
+\end{align}
+For \(p=0\) there are no outputs of this type.
+
+If the differentiated output lies on the component containing
+only outputs, all its coefficients are given by
+\begin{align}
+&\underset{(t,r)}{\overset{(m)}{c_{2,p;s}}}
+ (k_1,\ldots,k_m)
+ \notag\\
+&=\frac{\displaystyle\beta(t)-\sum_{\alpha=1}^{p}w_\alpha}{W_p}
+ \underset{(t,r)}{\overset{(m)}{b_{2,p}}}(k_1,\ldots,k_m)
+ \notag\\
+&\quad+\frac{48\pi^2}{(m-p)(m-p-1)W_p}
+ \sum_{n=1}^{m}
+ \sum_{\substack{0\le r_0,s_0\le n\\r_0\ne s_0}}
+ \sum_{\pi\in S_m}
+ \sum_{\substack{x,y\ge0\\
+ x+y=(m-n)(1,1)+\sum_{\alpha=n}^{m}k_{\pi(\alpha)}}}
+ \notag\\
+&\quad\times\Bigg[
+ W_p\sum_{h=0}^{s-p-2}r_{U|V_h}(n,r_0,s_0,\pi)
+ \notag\\
+&\hspace{20mm}
+ -\sum_{\alpha=1}^{p}w_\alpha
+       \sum_{h=0}^{\alpha-1}r_{U_h|V}(n,r_0,s_0,\pi)
+ \notag\\
+&\hspace{20mm}
+ -\sum_{\alpha=p+1}^{m}w_\alpha
+       \sum_{h=0}^{\alpha-p-2}r_{U|V_h}(n,r_0,s_0,\pi)
+ -\beta(x)a_{U|V}(n,r_0,s_0,\pi)
+ \Bigg]
+ \notag\\
+&\quad\times
+ \underset{(t,r)}{\overset{(n)}{f}}(\ell_0,\ldots,\ell_n)
+ \underset{(y,x)}{\overset{(m-n)}{f}}
+ (k_{\pi(n)},\ldots,k_{\pi(m)}),
+ \qquad p+1\le s\le m.
+ \label{frbc:eq:ecp-c2-output}
+\end{align}
+Every sum with upper limit \(-1\) is zero. In particular,
+the first prefix in the square bracket vanishes for
+\(s=p+1\). The remaining terms then give the value at the
+first endpoint of the output-only component explicitly.
+The formula therefore fixes its additive constant as well
+as all differences along that component. It applies without
+exception for \(0\le p\le m-2\), including the two-output
+component at \(p=m-2\).
+
+The \(b_{2,p}\) in both formulas is the explicit sum
+\eqref{frbc:eq:ep-b2}. All mode sums above are componentwise over
+\(x,y\in\mathbb Z_{\ge0}^2\); all other inputs satisfy the
+support conditions of the preceding section. Thus every sum
+is finite. The \(n=m\) terms include the stated tree
+convention \(f^{(0)}=-1\), and must be retained.
+
+\subsubsection{The full conformal contact}
+
+There is no external endpoint on the other component of
+\(Q_p\), so its successive differences leave one common
+additive constant. The degree-weighted equation from global
+conformal covariance is
+\begin{align}
+&\sum_{\alpha=1}^{m}w_\alpha
+ \underset{(t,r)}{\overset{(m)}{c_{2,p;\alpha}}}
+ (k_1,\ldots,k_m)
+ \notag\\*
+&=\beta(t)
+ \underset{(t,r)}{\overset{(m)}{b_{2,p}}}(k_1,\ldots,k_m)
+ -\frac{48\pi^2}{(m-p)(m-p-1)}
+ \sum_{n=1}^{m}
+ \sum_{\substack{0\le r_0,s_0\le n\\r_0\ne s_0}}
+ \sum_{\pi\in S_m}
+ \notag\\
+&\quad\times
+ \sum_{\substack{x,y\ge0\\
+ x+y=(m-n)(1,1)+\sum_{\alpha=n}^{m}k_{\pi(\alpha)}}}
+ \beta(x)a_{U|V}(n,r_0,s_0,\pi)
+ \underset{(t,r)}{\overset{(n)}{f}}(\ell_0,\ldots,\ell_n)
+ \underset{(y,x)}{\overset{(m-n)}{f}}
+ (k_{\pi(n)},\ldots,k_{\pi(m)}).
+ \label{frbc:eq:ecp-conformal}
+\end{align}
+The last term is the full gauge-plus-matter normal-product
+contact. It is included in \eqref{frbc:eq:ep-b1} and
+\eqref{frbc:eq:ecp-c2-output}; no extra contact coefficient must
+be supplied. The denominator $W_p$ in the latter is strictly
+positive by \eqref{frbc:eq:ecp-positive}.
+
+\subsubsection{Restoring the paper's differentiated first output}
+
+Write \(D=(d_1,\ldots,d_m)\),
+\(\mathbf k=(k_1,\ldots,k_m)\), and, for \(1\le s\le m\),
+\begin{align}
+ D^{[s]}&=(d_2,\ldots,d_s,d_1,d_{s+1},\ldots,d_m),
+ \notag\\
+ \mathbf k^{[s]}&=(k_2,\ldots,k_s,k_1,k_{s+1},\ldots,k_m).
+ \label{frbc:eq:ecp-relocation}
+\end{align}
+For \(s=1\) these are the original lists. In the relocated
+lists the marked position \(s\) contains the pair
+\((d_1,k_1)\). Hence the complete derivative coefficient, including the single chain, is
+\begin{align}
+&\underset{(t,r)}{\overset{(m)}{c_\lambda}}
+ [k_1,\ldots,k_m]_{ab}^{d_1\cdots d_m}
+ \notag\\
+&\quad\doteq\sum_{s=1}^{m}\Bigg[
+ (2h^\vee-T(R))
+ \underset{(t,r)}{\overset{(m)}{c_s}}
+ (\mathbf k^{[s]})\,K_{ab}^{D^{[s]}}
+ \notag\\
+&\hspace{26mm}
+ +\widehat\lambda_{\mathfrak g,R}^{\,2}
+ \sum_{p=1}^{m-1}
+ \underset{(t,r)}{\overset{(m)}{c_{1,p;s}}}
+ (\mathbf k^{[s]})\,P_{p;ab}^{D^{[s]}}
+ \notag\\
+&\hspace{26mm}
+ +\widehat\lambda_{\mathfrak g,R}^{\,2}
+ \sum_{p=0}^{m-2}
+ \underset{(t,r)}{\overset{(m)}{c_{2,p;s}}}
+ (\mathbf k^{[s]})\,Q_{p;ab}^{D^{[s]}}
+ \Bigg].
+ \label{frbc:eq:ecp-paper}
+\end{align}
+The derivative now acts on \(\widetilde J_{d_1}[k_1]\).
+As in the single-chain formula, only the remaining
+\(m-1\) color--mode pairs are averaged if a symmetric
+representative is desired. No extra factorial is inserted.
+Both product sums are empty at one loop. Equation
+\eqref{frbc:eq:ecp-paper} contains every tensor family in
+\(c_\lambda^{(m)}\); all its numerical coefficients have now
+been displayed explicitly.
+
+
+
+\clearpage
+
+\section{Evaluation order and normalization checks}
+\label{fr:checks}
+
+\subsection{Evaluation order}
+
+\begin{enumerate}
+\item Check the physical modes, output count and support. Evaluate
+      $f^{(0)}=-1$ on its support and use the physical one-loop
+      kernel for the finite all-order $f$ expression. Each physical
+      $f^{(n)}$ includes $u^n$.
+\item Evaluate the corrected $i,j$ using
+      \eqref{fr:i}, \eqref{fr:j} and the boundary rule
+      \eqref{fr:j-boundary}. The other known coefficients are
+      direct ordered insertion sums in $f$.
+\item For the double pole, compute the single chain
+      \eqref{frbc:eq:editor-b-answer} and both product families.
+      Use \eqref{frbc:eq:ep-b1} for $\Delta_p\ne0$ and
+      \eqref{frbc:eq:ep-resonant} for $\Delta_p=0$; use
+      \eqref{frbc:eq:ep-b2} for the second product family.
+      Combine them with \eqref{frbc:eq:editor-b-tensors}.
+\item For the derivative pole, evaluate all marked scalars in
+      \eqref{frbc:eq:editor-c-answer}, \eqref{frbc:eq:ecp-c1},
+      \eqref{frbc:eq:ecp-c2-external} and
+      \eqref{frbc:eq:ecp-c2-output}. The conformal contact is
+      already included. Use \eqref{frbc:eq:ecp-paper} once to
+      restore the differentiated first output.
+\item Restore the external factors of $\hbar$, the pole,
+      and the axion coupling listed in Section~\ref{fr:conventions}.
+      Collect commuting outputs only after their mode, color and
+      derivative labels have been assembled together.
+\end{enumerate}
+
+These are finite formulas in the known kernels. The corrected
+$i,j$ enter the associativity identities that justify the
+$b,c$ source boundaries; the final finite $b,c$ sums have
+already expressed their numerical ingredients in $f$.
+No linear system for an unknown $b$ or $c$ is part of evaluation.
+
+\subsection{Short scalar checks}
+
+Write $\det(t,r)=t^1r^2-t^2r^1$. The scalar and tensor signs
+at tree level obey
+\[
+ f^{(0)}K_{ab}^{d}=f_{ab}{}^d,\qquad
+ i^{(0)}K_{ab}^{\varnothing}
+ =-\det(t,r)K_{ab},\qquad
+ j^{(0)}K^{da}K_{ab}^{\varnothing}
+ =\frac{\det(t,r)}{\beta(t)}\delta_b^d.
+\]
+The last expression applies to the allowed $E$ modes and physical
+output. These checks distinguish the scalar conventions from
+the signs of their color tensors.
+
+Useful supported one-loop checks, in units of $u$, are
+\begin{align*}
+ f^{(1)}_{((2,1),(1,0))}((2,0),0)&=\frac14u,\\
+ i^{(1)}_{((2,0),(0,2))}(0,0)&=\frac43u,
+ &i^{(1)}_{((1,1),(1,1))}(0,0)&=-\frac23u,\\
+ i^{(1)}_{((1,0),(1,2))}(0,0)&=0,\\
+ j^{(1)}_{((3,0),(0,2))}((1,0),0)&=-\frac13u,
+ &j^{(1)}_{((3,0),(0,2))}(0,(1,0))&=0.
+\end{align*}
+The two $j$ values are ordered scalar values. Their common-order
+one-loop tensor uses the corresponding antisymmetric combination.
+The first check uses the paper's normalized main $f$ expression;
+an additional output-factorial factor would change it.
+
+Two useful all-order checks, for $m\ge1$, are
+\begin{align}
+ j^{(m)}_{((m+2,0),(0,m+1))}((1,0),0,\ldots,0)
+ &=-\frac{2u^m}{(m+2)!},\notag\\
+ b^{(m)}_{((m,0),(0,m))}(0,\ldots,0)
+ &=-\frac{u^m}{6(m-1)!}.
+ \label{fr:minimal-checks}
+\end{align}
+The second line is the single-chain scalar. At one loop the
+product sums are empty and, on support,
+\begin{equation}
+ b^{(1)}_{(t,r)}(t+r-\mathbf1)
+ =-\frac{u}{6}\det(t,r),\qquad
+ c_1^{(1)}=\frac12b^{(1)}.
+ \label{fr:one-loop-bc}
+\end{equation}
+
+\subsection{A complete two-loop tensor check}
+
+For $t=r=(1,1)$ and $k_1=k_2=0$, all three tensor families
+are visible at once:
+\begin{align}
+ \underset{((1,1),(1,1))}{\overset{(2)}{b_\lambda}}
+ [0,0]_{ab}^{de}
+ \doteq{}&\frac{(2h^\vee-T(R))u^2}{12}K_{ab}^{de}
+ \nonumber\\
+ &+\widehat\lambda_{\mathfrak g,R}^{\,2}u
+ \left(\frac12\delta_a^d\delta_b^e
+       +\frac1{12}K_{ab}K^{de}\right),
+ \label{fr:check-b}\\
+ \underset{((1,1),(1,1))}{\overset{(2)}{c_\lambda}}
+ [0,0]_{ab}^{de}
+ ={}&(2h^\vee-T(R))u^2
+ \left(\frac{K_{ab}^{de}}{36}+\frac{K_{ab}^{ed}}{18}\right)
+ \nonumber\\
+ &+\widehat\lambda_{\mathfrak g,R}^{\,2}u
+ \left(\frac34\delta_a^d\delta_b^e
+       -\frac14\delta_a^e\delta_b^d
+       +\frac1{12}K_{ab}K^{de}\right).
+ \label{fr:check-c}
+\end{align}
+The derivative in the second line acts on the $d$ output.
+Before the final relocation, the marked coefficients of the
+output-only product are
+\[
+ c_{2,0;1}^{(2)}(0,0)=c_{2,0;2}^{(2)}(0,0)=\frac{u}{24}.
+\]
+Their two contributions give $u/12$ multiplying $K_{ab}K^{de}$
+in \eqref{fr:check-c}. This is a useful check that the derivative
+mark has been restored with its correct multiplicity.
+
+For a nonminimal check, at $t=(3,1)$, $r=(2,3)$,
+$k=(1,0)$, $\ell=(2,2)$,
+\[
+ b_{1,1}^{(2)}(k,\ell)=\frac9{20}u,\qquad
+ b_{1,1}^{(2)}(\ell,k)=-\frac3{20}u.
+\]
+In the differentiated-first-output $c$ tensor, the product
+coefficients of
+$\delta_a^d\delta_b^e$, $\delta_a^e\delta_b^d$, $K_{ab}K^{de}$,
+respectively, are
+\[
+ \widehat\lambda_{\mathfrak g,R}^{\,2}u
+ \left(\frac{77}{100},\frac{17}{100},-\frac{61}{700}\right).
+\]
+
+\label{fr:checks-end}
+
+\section{Scope and source concordance}
+\label{fr:scope}
+
+This reference uses the simple gauge algebras and self-dual matter
+representations of the paper, in its fixed generator, invariant-form
+and trace conventions. The anomaly condition is
+\[
+ \operatorname{Tr}_{\rm adj}(X^4)-\operatorname{Tr}_R(X^4)
+ =\lambda_{\mathfrak g,R}^{\,2}
+       \bigl(\operatorname{Tr}_{\rm fun}(X^2)\bigr)^2.
+\]
+The all-order $b,c$ compatibility theorem takes as input the full
+gauge/$f$ identities, their one-current normal-product consequences,
+the specified ordinary-matter module and preservation identities,
+and the corrected $i,j$ identities. Relative to those inputs, the
+collected answer satisfies the full zero-current, conformal and
+three-current equations for every physical third-current mode.
+The exceptional path has the required exchange and fibre covariance,
+and its value is independent of the permitted lowering choice.
+Uniqueness concerns the collected OPE with the known sectors and
+one-loop normalization fixed. Ordered arrays can retain coordinate
+redundancies.
+
+Where an all-order known-sector identity remains conjectural, this
+is a conditional theorem. The present reference collects explicit
+evaluation formulas and does not supply a new proof of those input
+identities. It does not fix the original diagrammatic $b/d$ or $c/e$
+split and makes no assertion $d=e=0$. The separate SDGR calculation
+is outside its scope.
+
+The baseline is V.~E.~Fern\'andez and N.~M.~Paquette,
+\emph{Associativity is enough: an all-orders 2d chiral algebra for
+4d form factors},
+\href{https://arxiv.org/abs/2412.17168}{arXiv:2412.17168}, version~2.
+The following table makes the relation to that notation explicit.
+Page numbers are the printed footer numbers in v2; PDF viewer
+page numbers are two greater. Formula numbers in this reference
+are independent of the paper's numbering.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.24\linewidth}p{0.30\linewidth}p{0.39\linewidth}@{}}
+\toprule
+Material & v2 source & Reference convention\\
+\midrule
+Modes and external factors & (2.8), (2.22); (3.14)--(3.15) &
+Same modes, poles, color chains and hatted coupling.\\[4pt]
+Gauge kernel $f$ & (3.40)--(3.44), pp.~39--40 &
+Physical one-loop factorial kernel and finite unrolling of the gauge recursion.\\[4pt]
+Other known coefficients & Section~3.2, pp.~30--33 &
+Ordered insertion sums in $f$, with all list operations explicit.\\[4pt]
+Corrected $i$ & Main unnumbered display p.~31; B.4 &
+Canonical projected component formula \eqref{fr:i}.\\[4pt]
+Corrected $j$ & Main unnumbered display p.~32; B.3 &
+Three physical $f$ evaluations \eqref{fr:j}, with \eqref{fr:j-boundary}.\\[4pt]
+Complete $b_\lambda$ & Replaces the main $b$ block, pp.~30--31, and B.6 &
+Single chain and both products; exceptional degree values included.\\[4pt]
+Complete $c_\lambda$ & Completes the result discussed in B.6.6, pp.~73--74 &
+Every marked coefficient and the first-output relocation \eqref{frbc:eq:ecp-paper}.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The corrected $i,j$ definitions reproduce the complete axion
+derivation notes dated 30 November 2026. The $b,c$ definitions
+reproduce Sections~1--5 of the current expanded editor draft;
+its Section~9.7 gives the short general-input closure proof and
+Section~10.5 states the precise conditional theorem. The detailed
+analytic compatibility note gives the full proof and its independent
+audit. Every auxiliary definition needed to \emph{evaluate} the
+coefficients is included in this reference; those longer notes are
+needed only for the derivations.
+
+
+\label{fr:scope-end}
+
+\end{document}

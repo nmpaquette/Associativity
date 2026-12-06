@@ -28,6 +28,11 @@ J_a[t] J_b[r]    kpq(m,t,r,ks)   nu K, lam^2 P_p, lam^2 Q_p    :prod Jt: / z^2, 
 m = 0 is tree level, eqs. (2.12)-(2.15), in every case.  Support: sum(ks) = t + r - m for
 f, a, g, h, k, l;  t + r - (m+1) for i and j.
 
+The formulas themselves are written out in the paper's notation in the formula reference,
+docs/coefficients/closed_form_coefficients_reference.pdf ("ref." below; its coefficients contain
+u^m, and its product scalars multiply lam-hat^2: ref. b_{1,p}, b_{2,p}, c_{1,p;s}, c_{2,p;s} in
+units u^(m-1) are -3 times the P, Q scalars of kpq).
+
 STATUS says how far each formula has been checked; read it before relying on a coefficient.
 """
 
@@ -41,9 +46,9 @@ from .paper import Paper
 __all__ = ["f", "a", "i", "g", "h1", "h2", "j", "k", "l", "b", "c", "b_lambda_minimal2", "kpq", "poles", "support", "nonzero", "to_float", "STATUS"]
 
 STATUS = {
-    "f": "validated: eq. (3.16) on 24,786 instances; Jt J J associativity to two loops (general engine)",
-    "a": "validated: J J J and Jt J J associativity to two loops (general engine)",
-    "i": "corrected: the fibre-SL(2)-covariant expression of i_replacement_paper_notation.tex, checked for "
+    "f": "ref. (2.5), (2.10).  Validated: eq. (3.16) on 24,786 instances; Jt J J associativity to two loops (general engine)",
+    "a": "ref. (3.2).  Validated: J J J and Jt J J associativity to two loops (general engine)",
+    "i": "corrected: the fibre-SL(2)-covariant expression, ref. (4.2), checked for "
          "covariance and F-sector associativity at m = 1, 2, 3.  The printed (B.13)-(B.15) is i(..., printed=True) "
          "and breaks the covariance",
     "g": "validated at one loop (associativity, covariance); higher m as printed, unchecked",
@@ -51,7 +56,7 @@ STATUS = {
     "h2": "validated at one loop (associativity, covariance); higher m as printed, unchecked",
     "k": "validated at m = 0, 1 (F J J associativity, covariance)",
     "l": "validated at m = 0, 1 (F J J associativity, covariance)",
-    "j": "corrected: the canonical fibre-SL(2)-covariant expression of j_replacement_paper_notation.tex, "
+    "j": "corrected: the canonical fibre-SL(2)-covariant expression, ref. (4.4)-(4.5), "
          "which uses only physical f (no negative-label continuation).  Checked at one loop for covariance, "
          "E J J associativity and against an independent kernel; it equals the j that associativity plus "
          "covariance select.  The printed (B.12) is j(..., printed=True): same operator for E labels of "
@@ -59,21 +64,23 @@ STATUS = {
     "b": "full double pole b_lambda = b + lam-hat^2 d at any loop order, any algebra and matter: api.poles "
          "(assoc.determine), a direct recursion from associativity; it equals the engine's solution of the "
          "complete J J J + covariance system at 2, 3, 4 loops in su(2), with matter in sl(2) and in sl(3), and "
-         "the analytic transfer formula of 'research/analytic work/'.  It is a necessary condition (unique candidate), "
-         "not by itself a proof of all Jacobi identities.  api.b is only the chain scalar of section 3.2 "
+         "the analytic transfer formula of 'research/analytic work/'.  The analytic form is api.kpq (ref. section 5); "
+         "for what is proved and what is checked see STATUS['kpq'].  api.b is only the chain scalar of section 3.2 "
          "(right at one loop); api.b_lambda_minimal2 is the universal minimal two-loop tensor",
     "c": "full simple pole c_lambda = c + lam-hat^2 e at any loop order: api.poles, same status as b.  "
-         "Chain part in closed form: m = 1 validated; m = 2 found by fitting and confirmed out of sample "
-         "(api.c, conjectural; it equals the K scalars of api.kpq); data/c_table.json tabulates m = 2, 3",
+         "The analytic form at every loop order is api.kpq (ref. (5.17)-(5.26)).  api.c is an older closed "
+         "form of the chain part for m = 1, 2 (m = 2 found by fitting); it equals the K scalars of api.kpq "
+         "and is kept for comparison; data/c_table.json tabulates m = 2, 3",
     "kpq": "all-order scalars of the complete J J poles on named tensors: nu x single chain K, lambda^2 x the "
-           "chain products P_p, Q_p (assoc/kpq.py; formulas of 'research/analytic work/bc_all_orders_scalar_solution_source"
-           ".zip').  Finite sums of f (and the corrected j) with rational weights, no Lie algebra.  Equal to the "
+           "chain products P_p, Q_p (assoc/kpq.py; the formulas of ref. section 5: (5.2), (5.4), (5.10), (5.12), "
+           "(5.15), (5.17)-(5.26)).  Finite sums of f (and the corrected j) with rational weights, no Lie algebra.  Equal to the "
            "direct recursion (api.poles) on every operator coefficient in 101 of 101 cases: sl(2) with N_f = 0, 2, "
            "3, 8 at 2 and 3 loops and N_f = 0, 3 at 4 loops, non-minimal labels and resonant P included; sl(3) "
            "with N_f = 0, 3 at 2 loops, at 3 loops and at the minimal 4-loop level; Sp(2) + 12 fundamentals, "
-           "SU(4) + 4 flavours and SO(8) at 2 loops (sampled colours).  A unique candidate from necessary "
-           "conditions, like api.poles: not a proof of all Jacobi identities.  Checked sufficient where "
-           "tested (research/checks/sufficiency.py): with these values the complete J J J Jacobi identity "
+           "SU(4) + 4 flavours and SO(8) at 2 loops (sampled colours).  Ref. section 7 states a conditional "
+           "theorem (given the known-sector identities of f, matter and the corrected i, j, the collected "
+           "b_lambda, c_lambda satisfy associativity for every third-current label); its derivation is not in "
+           "this repository.  Independent engine check (research/checks/sufficiency.py): with these values the complete J J J Jacobi identity "
            "holds, every component and every order, in sl(2) with N_f = 0 through 5 loops, sl(2) with "
            "N_f = 3, 8 and sl(3) with N_f = 0, 3 through 4 loops, Sp(2) + 12, SU(4) + 4 and SO(8) through "
            "3 loops (sl(3) and the last three with sampled colours; label totals in HANDOFF 5f).  The chain (K) scalars use closed "
@@ -184,7 +191,8 @@ def b_lambda_minimal2(t: Pair, r: Pair, nu, lam_sq) -> dict:
 def c(m: int, t: Pair, r: Pair, ks) -> list:
     """The chain coefficients [c_1, ..., c_m] of the J J simple pole at (m, t, r, k_1..k_m):
     c[k] = (2h - T(R)) sum_p c_p K^{d_2..d_p d_1 d_{p+1}..d_m}_{ab} on :dJt_{d_1}[k_1] prod Jt:.
-    Closed form for m = 1, 2 only (m = 2 conjectural; see STATUS['c'])."""
+    Older closed form for m = 1, 2 only (m = 2 found by fitting; equal to the all-order K scalars
+    of kpq, which is the formula to use; see STATUS['c'])."""
     ks = tuple(map(tuple, ks))
     return [c_chain(m, p, tuple(t), tuple(r), ks) for p in range(1, m + 1)]
 

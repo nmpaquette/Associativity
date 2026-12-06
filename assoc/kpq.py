@@ -19,11 +19,21 @@ known f (and, at one place, the corrected j) with rational weights; no Lie algeb
 
     coefficients(m, t, r, ks)  ->  {'B': {'K', 'P': {p}, 'Q': {p}}, 'C': {'K': {i}, 'P': {p: {i}}, 'Q': {p: {i}}}}
 
-Source: 'research/analytic work/bc_all_orders_scalar_solution_source.zip' (note bc_all_orders_scalar_solution.tex
-and its research/ evaluators), re-implemented here on assoc.fcoeff.f and assoc.coeffs.bj_covariant.
+The formulas are Section 5 of the formula reference (docs/coefficients/): tensor decomposition
+(5.2), single chain b (5.4), word weights (5.5)-(5.9), b_{2,p} (5.10), b_{1,p} (5.12) and, on
+resonance Delta_p = 0, (5.13)-(5.15), chain c (5.17)-(5.18), product c (5.19)-(5.24), relocation
+(5.25)-(5.26).  Units: the reference's scalars contain u^m (chain) or u^(m-1) (products, which
+multiply lam-hat^2); here everything is in units u^m and the products multiply lam^2, so
+
+    b_K = u^-m b,   p_p = -(1/3) u^-(m-1) b_{1,p},   q_p = -(1/3) u^-(m-1) b_{2,p},
+
+likewise for c; c_K[i], c_P[p][i], c_Q[p][i] are the reference's c_i, c_{1,p;i}, c_{2,p;i} evaluated
+at the relocated labels k^[i], i.e. the terms of (5.26).  (Original source:
+'research/analytic work/bc_all_orders_scalar_solution_source.zip', re-implemented here on
+assoc.fcoeff.f and assoc.coeffs.bj_covariant.)
 Status: equals the direct recursion of assoc/determine.py on every operator coefficient at the
-levels listed in api.STATUS['kpq'].  Like that recursion it is the unique candidate from necessary
-conditions, not a proof of all Jacobi identities.
+levels listed in api.STATUS['kpq']; the reference states a conditional all-order theorem (its
+Section 7), and research/checks/sufficiency.py checks the complete J J J Jacobi identity.
 
 Internal labels: A = 0, B = 1 (the external currents), Z = 2 (an inserted current), outputs 3..m+2.
 A forest is a pair of chains (left endpoint, right endpoint, ordered internal labels).

@@ -1,6 +1,8 @@
 # Handoff: all-orders chiral algebra coefficients (arXiv:2412.17168)
 
-Written 2026-11-30 to continue this work in a new conversation. Read this first, then
+Written 2026-11-30 to continue this work in a new conversation. **The analytic state of the art
+is `docs/coefficients/closed_form_coefficients_reference.pdf` (added 2026-12-06, section 5g
+below); where an older statement in this note disagrees with it, the reference wins.** Read this first, then
 `README.md` (package overview) and `research/checks/README.md` (index of research scripts).
 
 ## 1. Where things stand
@@ -11,8 +13,8 @@ theory and get coefficients at chosen loop order and labels.
 
 **Scheme now in use ("covariant scheme").**
 - f, a, g, h₁, h₂, k, l: as printed in §3.2.
-- i and j: **corrected** fibre-SL(2)-covariant closed forms (`research/analytic work/i_replacement_paper_notation.tex`,
-  `j_replacement_paper_notation.tex`). The printed (B.13)–(B.15) and (B.12) break the linear
+- i and j: **corrected** fibre-SL(2)-covariant closed forms (reference eqs. (4.2), (4.4)–(4.5);
+  originally `research/analytic work/i_replacement_paper_notation.tex`, `j_replacement_paper_notation.tex`). The printed (B.13)–(B.15) and (B.12) break the linear
   fibre SL(2) (i from one loop; j from E labels of degree 4) and were the cause of every
   "J[0] is not tree-level" puzzle.
 - b, c (full tensors b + λ̂²d, c + λ̂²e): determined, not assumed. d and e are non-zero and need
@@ -23,7 +25,8 @@ theory and get coefficients at chosen loop order and labels.
    tensors (`assoc/ope.py`, `assoc/paper.py`, `assoc/solve.py`). Slow, but the full check.
 2. *Direct recursion* (`assoc/determine.py`, `api.poles`): Jacobi of (J[t], J[v], J[ε]) with ε a
    unit label; any algebra and matter; seconds. A necessary condition (unique candidate).
-3. *Analytic formulas* from the parallel effort in `research/analytic work/` (sl(3)-specific evaluators).
+3. *Analytic formulas*: the all-order scalars on K, P, Q of the formula reference, Section 5
+   (`assoc/kpq.py`, `api.kpq`); earlier, sl(3)-specific evaluators in `research/analytic work/`.
 
 **Established results.**
 - j-terms of the two-loop c equation carry the sign of (B.44), not (B.40).
@@ -35,8 +38,8 @@ theory and get coefficients at chosen loop order and labels.
   through three loops (total (3,3)); sl(2) with N_f flavours at two and three loops.
 - Through four loops at the minimal level: full-length chains scale with ν = C_A − T(R), every
   other tensor with λ̂², exactly linearly in N_f (matter scans in sl(2), N_f = 0,1,2,3,4,5,8).
-- Chain coefficients: one loop (t²r¹ − t¹r²)/12; **two-loop closed form** found by fitting and
-  confirmed out of sample (`api.c`, conjectural, not derived); tables at two and three loops in
+- Chain coefficients: all orders by reference eq. (5.17) (`kpq.c_K`). Earlier: one loop
+  (t²r¹ − t¹r²)/12; a two-loop closed form found by fitting (`api.c`), which equals (5.17); tables at two and three loops in
   `data/c_table.json`. Minimal-level pattern for the full-length chains of c_λ at ((m,0),(0,m)):
   −[(m−2)(m+1)/2 + 2p]/(m+1)! (checked against m = 1,2,3,4,5,7 of the analytic note).
 
@@ -107,13 +110,17 @@ To do:
 
 ## 4. Broader open work
 
-- **Proof status.** `api.poles` and the analytic formulas are necessary conditions. That they are
-  also sufficient for J J J is checked, not proved, at the levels of §5f (through five loops in
-  sl(2)). Higher loops and labels are open; so is a proof.
+- **Proof status.** The formula reference (Section 7) states a conditional theorem: given the
+  known-sector identities (f, matter, corrected i, j; conjectural at all orders where not proved),
+  the collected b_λ, c_λ satisfy associativity for every third-current label. Its derivation is in
+  the longer notes, not in the repository. In code, `api.poles` is a necessary condition and the
+  complete J J J identity is checked at the levels of §5f (through five loops in sl(2)).
 - **g, h, k, l** beyond low order are tested only indirectly (consistency of the b, c solves).
-- **Closed forms.** c at two loops is fitted, not derived; three loops and up are computed, not
-  closed-form (the new all-orders note may settle this — benchmark it first).
-- **b/d and c/e split.** Only the totals are intrinsic. The matter scans separate a ν-part and a
+- **Closed forms.** Settled as finite sums: Section 5 of the reference gives b_λ and c_λ at every
+  loop order (benchmarked, ported as `assoc/kpq.py`). Still open: simpler closed forms of the
+  product word weights, and of f itself beyond the path sum (2.10).
+- **b/d and c/e split.** Only the totals are intrinsic (the reference assigns no separate values
+  and does not claim d = e = 0). The matter scans separate a ν-part and a
   λ̂²-part empirically; the analytic notes argue a formal split fails when the axion source is
   switched off. Needs a definition before any claim about d, e separately.
 - **Fibre SL(2) on E, F** is assumed linear; the quantum law is not derived.
@@ -244,6 +251,20 @@ Limits: sampled colours outside SU(2); one label ordering; the top label totals 
 five loops are the first one or two levels where the order-m poles appear. Not a proof. Logs:
 `research/engine/log_sufficiency_*.txt`. Longest runs: SU(3) N_f = 3, four loops, (4,5): 55 min;
 SU(2) four loops (6,6): 42 min.
+
+## 5g. Formula reference (2026-12-06)
+
+`docs/coefficients/` holds the user's formula reference (PDF, self-contained LaTeX, README with
+the equation index): every coefficient in the paper's notation, with u^m inside the coefficients
+and λ̂² extracted from the product scalars. The user maintains it; it is the best current analytic
+statement and is linked from the top of the main README. `research/checks/reference_formulas.py`
+transcribes its formulas independently and compares them with the package: the path sum (2.10)
+for f, i (4.2), j (4.4)–(4.5) with physical f only, the short b₂,₀ formula (5.16) against the Q₀
+scalar at m = 2..4, and all 38 numbers of its Section 6; everything agrees. Conversion:
+reference product scalars (units u^(m−1), multiplying λ̂²) = −3 × the package's P, Q scalars
+(units u^m, multiplying λ²). The remaining Section 5 formulas are what `assoc/kpq.py` implements
+(equation map in its docstring). Not in the package: the path-sum form of f (the code uses the
+equivalent memoised recursion) and (5.16) (the code uses the general (5.10)).
 
 ## 6. Suggested next steps, in order
 
