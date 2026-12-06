@@ -273,9 +273,19 @@ resonant b₁,ₚ path has at most m − p − 1 loop-lowering steps, with the u
 summed. Equation numbers above are revision 2's. `research/checks/reference_products.py`
 transcribes all of it independently of `kpq.py` and compares with `api.kpq` (counts in its output;
 all equal at two, three and four loops, including the PDF's exceptional example
-b₁,₂⁽⁴⁾ = u³/600). `kpq.py` itself still evaluates the revision-1 form (explicit Z-gap forests via
-integer tables). Revision 2 is the "closed form of the P/Q weights" that was listed as open;
-porting it into `kpq._tables` could remove the gap sums and shrink the tables. Not done.
+b₁,₂⁽⁴⁾ = u³/600). **Ported the same day.** `kpq._tables` now holds, for each paired contraction (n, a, d, π) and
+each forest, the integer numerators of Σ sign·ω (contact, dotted with the β(y) − β(x)-weighted
+diagram values) and of Σ sign·ω·ρ(α) for each chain and α (prefix sums of insertion gaps);
+`_gaps` returns differences of prefixes, so `_p_direct`, `_p_marked`, `_q_marked`, `q_Q` are
+unchanged. Relation to the old quantities: prefix of gap sources = (−1)^m/3 · Σ sign ω ρ(α) · ff,
+contact = (−1)^m/3 · Σ sign ω (β(y) − β(x)) ff. Checked: 304 label points at m = 2..6 (both
+lowering choices) identical to the pre-port code; `tests/test_kpq.py` compares every gap source
+and contact with the term-by-term `_source_reference`, `_contact_reference`. Six loops: tables
+9 s and 40 MB (was 13.5 s, 185 MB), 0.6–1.5 s per label set. The resonant path (`_p_word`,
+`_forcing`, `_transitions`) was left as it was: it is the same finite sum as (5.11)–(5.13) with
+equal states merged level by level; `consistency_scan.py` also uses it off resonance, where its
+axion term is needed. Possible further gain there: for the placement D = A the two soft
+orientations have equal weights (5.11).
 
 ## 6. Suggested next steps, in order
 

@@ -62,31 +62,25 @@ def test_kpq_fast_chain():
 
 
 def test_kpq_fast_products():
-    """The integer weight tables and dot products of the P, Q sectors against the term-by-term
-    definitions (_source_weight, _contact_weight, _source_reference, _contact_reference)."""
+    """The P, Q sectors as evaluated (paired contractions, closed weights omega and rho of the formula
+    reference, integer tables) against the term-by-term definitions with an explicit inserted
+    current: every insertion-gap source (_source_reference) and every contact (_contact_reference)."""
     import random
     rnd = random.Random(7)
-    nw = 0
-    for m in (2, 3, 4):
-        table = kpq._tables(m)[0]
-        diagrams = kpq._diagrams(m)
-        for (forest, contact), (den, ids, ws) in table.items():
-            ref = kpq._contact_weight if contact else kpq._source_weight
-            got = dict(zip(ids, ws))
-            picks = range(len(diagrams)) if m < 4 else rnd.sample(range(len(diagrams)), 120)
-            for d in picks:
-                n, p, j, assignment = diagrams[d][:4]
-                assert Fr(got.get(d, 0), den) == ref(m, n, p, j, assignment, forest)
-                nw += 1
-    ns = 0
+    assert kpq._tables(3)[0][(kpq._q_forest(3, 1), 0, 2)][0] == 3 * 2 * 1 * 3      # 3 (|U|-1)! (|V|-1)! |U|
+    ng = nc = 0
     for m, t, r in ((2, (2, 2), (3, 1)), (3, (3, 1), (2, 3)), (4, (3, 2), (2, 3))):
         allks = list(compositions((t[0] + r[0] - m, t[1] + r[1] - m), m))
+        forests = [kpq._p_forest(m, p) for p in range(1, m)] + [kpq._q_forest(m, p) for p in range(m - 1)]
         for ks in rnd.sample(allks, 3):
-            for forest, contact in kpq._tables(m)[0]:
-                new, ref = (kpq._contact, kpq._contact_reference) if contact else (kpq._source, kpq._source_reference)
-                assert new(m, t, r, ks, forest) == ref(m, t, r, ks, forest), (m, t, r, ks, forest)
-                ns += 1
-    print(f"ok test_kpq_fast_products ({nw} diagram weights, {ns} forest sums against the reference)")
+            for forest in forests:
+                assert kpq._contact(m, t, r, ks, forest) == kpq._contact_reference(m, t, r, ks, forest), (m, t, r, ks, forest)
+                nc += 1
+                for comp in (0, 1):
+                    for g, val in enumerate(kpq._gaps(m, t, r, ks, forest, comp)):
+                        assert val == kpq._source_reference(m, t, r, ks, kpq._gap_forest(forest, comp, g)), (m, t, r, ks, forest, comp, g)
+                        ng += 1
+    print(f"ok test_kpq_fast_products ({ng} insertion-gap sources, {nc} contacts against the term-by-term reference)")
 
 
 def test_kpq_two_loop_chain_is_fitted_c():

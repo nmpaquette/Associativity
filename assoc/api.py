@@ -85,8 +85,9 @@ STATUS = {
            "N_f = 3, 8 and sl(3) with N_f = 0, 3 through 4 loops, Sp(2) + 12, SU(4) + 4 and SO(8) through "
            "3 loops (sl(3) and the last three with sampled colours; label totals in HANDOFF 5f).  The chain (K) scalars use closed "
            "factorial weights and are cheap (eight loops at the minimal level in seconds); the P and Q scalars "
-           "use integer diagram-weight tables built once per loop order (0.6 s at 5 loops, ~14 s at 6) and "
-           "then take tenths of a second per label set at 5 loops, 1-2 s at 6",
+           "use the closed weights omega, rho of ref. (5.6), (5.7) in integer tables built once per loop order "
+           "(0.4 s at 5 loops, ~9 s at 6) and then take tenths of a second per label set at 5 loops, "
+           "0.6-1.5 s at 6",
 }
 
 
