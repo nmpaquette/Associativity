@@ -107,7 +107,7 @@ def j_ref(m, t, r, ks):                                         # (4.4), (4.5)
     return tot / (T * (T - 1))
 
 
-def b20_ref(m, t, r, ks):                                       # (5.16), in units u^(m-1)
+def b20_ref(m, t, r, ks):                                       # (5.5), in units u^(m-1)
     tot = Fr(0)
     for sg in permutations(range(m)):
         z = sg.index(0)
@@ -186,7 +186,7 @@ def main():
                 for ks in api.support('b', m, t, r):
                     n += 1
                     w += b20_ref(m, t, r, ks) != -3 * api.kpq(m, t, r, ks)['B']['Q'][0]
-    check("b_{2,0}: short formula (5.16) = -3 x api.kpq Q_0, m = 2..4", n, w)
+    check("b_{2,0}: short formula (5.5) = -3 x api.kpq Q_0, m = 2..4", n, w)
 
     Z = (0, 0)
     vals = [

@@ -17,7 +17,7 @@
 \begin{center}
 {\LARGE\bfseries Closed-form OPE coefficients}\\[5pt]
 {\large A companion reference in the notation of Fern\'andez--Paquette}\\[5pt]
-{\small arXiv:2412.17168 \quad\textbar\quad Reference revision 1, 6 December 2026}
+{\small arXiv:2412.17168 \quad\textbar\quad Reference revision 2, 6 December 2026}
 \end{center}
 
 This document collects the gauge kernel $f$, the corrected canonical
@@ -45,8 +45,10 @@ Corrected $j^{(m)}$ and its boundary & \eqref{fr:j-color}--\eqref{fr:j-boundary}
 Full double-pole tensor $b_\lambda$ & \eqref{frbc:eq:editor-b-tensors} & \pageref{frbc:eq:editor-b-tensors}\\[4pt]
 Single-chain $b^{(m)}$ & \eqref{frbc:eq:editor-N}--\eqref{frbc:eq:editor-b-answer} & \pageref{frbc:sec:editor-single-b}\\[4pt]
 Product $b_{1,p}$, $\Delta_p\ne0$ & \eqref{frbc:eq:ep-Delta}--\eqref{frbc:eq:ep-b1} & \pageref{frbc:eq:ep-b1}\\[4pt]
-Product $b_{1,p}$, $\Delta_p=0$ & \eqref{frbc:eq:ep-transitions}--\eqref{frbc:eq:ep-resonant} & \pageref{frbc:eq:ep-transitions}--\pageref{frbc:eq:ep-resonant}\\[4pt]
-Product $b_{2,p}$; shorter $b_{2,0}$ & \eqref{frbc:eq:ep-b2}; \eqref{frbc:eq:editor-b20} & \pageref{frbc:eq:ep-b2}, \pageref{frbc:eq:editor-b20}\\[4pt]
+Product $b_{1,p}$, $\Delta_p=0$ & \eqref{frbc:eq:ep-force}--\eqref{frbc:eq:ep-resonant} & \pageref{frbc:eq:ep-force}--\pageref{frbc:eq:ep-resonant}\\[4pt]
+Every product $b_{2,p}$ & \eqref{frbc:eq:ep-b2} & \pageref{frbc:eq:ep-b2}\\[4pt]
+Shortest product $b_{2,0}$ & \eqref{frbc:eq:editor-b20} & \pageref{frbc:eq:editor-b20}\\[4pt]
+Two numerical weights for products & \eqref{frbc:eq:product-omega}--\eqref{frbc:eq:product-rho} & \pageref{frbc:eq:product-omega}\\[4pt]
 Marked single-chain $c_s$ & \eqref{frbc:eq:editor-c-answer}--\eqref{frbc:eq:editor-c-weight} & \pageref{frbc:eq:editor-c-answer}\\[4pt]
 All product marks in $c$ & \eqref{frbc:eq:ecp-c1}, \eqref{frbc:eq:ecp-c2-external}, \eqref{frbc:eq:ecp-c2-output} & \pageref{frbc:eq:ecp-c1}--\pageref{frbc:eq:ecp-c2-output}\\[4pt]
 Full differentiated-first-output $c_\lambda$ & \eqref{frbc:eq:ecp-relocation}--\eqref{frbc:eq:ecp-paper} & \pageref{frbc:eq:ecp-relocation}\\[4pt]
@@ -210,8 +212,9 @@ undifferentiated output pairs can be averaged freely. A local
 total derivative remains a local operator; it is not discarded.
 The integer $s$ in $c_{1,p;s},c_{2,p;s}$ is an output position,
 distinct from a third-current mode sometimes called $s$ in the
-associativity derivations. The symbols $e_U$ and $a_{U|V}$ below
-are numerical word weights, distinct from the OPE families $e$ and $a$.
+associativity derivations. The two weights $\omega$ and $\rho$
+in Section~\ref{frbc:sec:product-weights} are explicit rational numbers
+determined by the displayed label orders.
 
 
 \label{fr:conventions-end}
@@ -663,7 +666,7 @@ coefficient is part of this prescription.
 
 % Complete b_lambda,c_lambda finite-formula catalogue.
 % Extracted from the current 35-page editor source, formula sections 1--5.
-% All numbered coefficient definitions are copied exactly, modulo label prefixes.
+% Revision 2 evaluates the insertion sums and groups soft translations exactly.
 % Requires standard amsmath/amssymb; no custom macros or external inputs.
 
 \section{The complete double pole and derivative coefficient}
@@ -826,365 +829,49 @@ factor is then $f^{(0)}=-1$. The terms with $n<m$ contain
 $f^{(n)}f^{(m-n)}$. Retain every $d=1,\ldots,n$ in the
 sum; the adjacent contracted slots are only its $d=1$ part.
 
-\subsection{Every product coefficient in the double pole}
+
+
+% Proposed replacement of Section 5.3 through the regular b1 formula.
+% The exceptional formula follows separately. All sums retain the same ordered
+% scalar representatives as revision 1; this is an exact analytic simplification.
+
+\subsection{The two product coefficients in the double pole}
 \label{frbc:sec:editor-products}
 
-We now give the two product families in the same normalization as
-the paper. Thus \(b_{1,p}\) and \(b_{2,p}\) multiply, respectively,
+The remaining tensor factors are
 \begin{align*}
-&\widehat\lambda_{\mathfrak g,R}^{\,2}
+ b_{1,p}:\quad&\widehat\lambda_{\mathfrak g,R}^{\,2}
  K^{d_1e}K_{ea}^{d_2\cdots d_p}
  K^{d_{p+1}f}K_{fb}^{d_{p+2}\cdots d_m},
- &&1\le p<m,\\
-&\widehat\lambda_{\mathfrak g,R}^{\,2}
+ &&1\leq p<m,\\
+ b_{2,p}:\quad&\widehat\lambda_{\mathfrak g,R}^{\,2}
  K_{ab}^{d_1\cdots d_p}
  K^{d_{p+1}e}K^{d_mf}K_{ef}^{d_{p+2}\cdots d_{m-1}},
- &&0\le p\le m-2.
+ &&0\leq p\leq m-2.
 \end{align*}
-The formulas are finite sums of the established \(f\)'s. The
-additional weights defined below are numerical functions of
-permutations and finite ordered lists. They require neither a
-Lie-algebra specialization nor an inverse color matrix.
+The regular formulas below are explicit sums of two $f$'s;
+the exceptional degree values are treated separately.
+Their only additional permutation weights are one factorial
+weight $\omega$ and one elementary descent weight $\rho$.
+In particular, no intermediate source coefficient or nested sum
+over insertion positions is needed.
 
-Here \(\beta(k)=k^1+k^2\). All inputs and outputs are
-nonnegative integer pairs, and the physical support is
+The physical support remains
 \[
  \sum_{\alpha=1}^{m}k_\alpha=t+r-m(1,1),\qquad
- \beta(t),\beta(r)\ge m.
+ \beta(t),\beta(r)\geq m.
 \]
-Coefficients vanish off this support. A lowered state below
-uses the same support with its own loop order.
+The coefficients vanish off this support. Each $f^{(n)}$ includes
+$u^n$, so the factors $16\pi^2$ below leave the product scalars
+with precisely $u^{m-1}$ after $\widehat\lambda^{\,2}$ is removed.
 
-Each \(f^{(n)}\) includes its physical factor
-\((16\pi^2)^{-n}\), and \(f^{(0)}=-1\) on support. The explicit
-factor \(-48\pi^2\) in the answers converts the coefficient
-obtained by removing \(\lambda_{\mathfrak g,R}^{\,2}\) into the
-coefficient obtained by removing
-\(\widehat\lambda_{\mathfrak g,R}^{\,2}\). Thus the product
-coefficients below have order \((16\pi^2)^{-(m-1)}\).
 
-\subsubsection{The numerical weights}
 
-The labels \(A,B,Z\) stand for \(J_a[t]\), \(J_b[r]\), and
-\(J_c[0]\), respectively. The labels \(1,\ldots,m\) mark the outputs. The labels remain distinct even when two
-output modes coincide. For an ordered list
-\(U=(u_0,\ldots,u_{s-1})\), restrict a word \(W\) to these
-labels and rotate it until \(u_0\) is first. Let \(D_U(W)\)
-count the descents in the positions of \(u_1,\ldots,u_{s-1}\)
-in the resulting list: if $q_a$ is the position of $u_a$,
-then $D_U(W)=\sum_{a=1}^{s-2}\mathbf1_{q_a>q_{a+1}}$.
-Define
-\begin{equation}
- e_U(W)=\frac{(-1)^{D_U(W)}}
- {(s-1)\binom{s-2}{D_U(W)}}.
- \label{frbc:eq:ep-e}
-\end{equation}
-All lists used here have at least two entries; for two entries
-the weight is one. If \(U,V\) are disjoint lists which together
-contain every letter of \(W\), put
-\begin{equation}
- R_{U|V}(W)=\frac{(-1)^{|U|+|V|-2}}3\,e_U(W)e_V(W).
- \label{frbc:eq:ep-R}
-\end{equation}
-Set this weight to zero if the letter sets do not match.
-The factor \(1/3\) is the coefficient of each pairing in the
-polarized quartic anomaly identity. The sign includes the
-empty-chain convention \(K_{ab}^{\varnothing}=-K_{ab}\).
-
-For each \(n=1,\ldots,m\), choose two different positions
-\(r_0,s_0\in\{0,\ldots,n\}\) and a permutation
-\(\pi\in S_m\). Fill the positions other than \(r_0,s_0\)
-in the list \(D_0,\ldots,D_n\), in order, with
-\(\pi(1),\ldots,\pi(n-1)\). Put
-\[
- Y=(\pi(n),\ldots,\pi(m)),\qquad
- \ell_{r_0}=x,\quad \ell_{s_0}=y,\quad
- \ell_h=k_{D_h}\quad(h\ne r_0,s_0).
-\]
-Thus the two mode factors in every term are explicitly
-\[
- \underset{(t,r)}{\overset{(n)}{f}}(\ell_0,\ldots,\ell_n)
- \underset{(y,x)}{\overset{(m-n)}{f}}
- (k_{\pi(n)},\ldots,k_{\pi(m)}),
-\]
-with
-\[
- x+y=(m-n)(1,1)+\sum_{\alpha=n}^{m}k_{\pi(\alpha)}.
-\]
-
-To specify the weight, let \(a=\min(r_0,s_0)\),
-\(b=\max(r_0,s_0)\), and set
-\[
- L=(D_0,\ldots,D_{a-1}),\quad
- H=(D_{b+1},\ldots,D_n),\quad
- M=(D_{b-1},\ldots,D_{a+1}).
-\]
-For subsets \(S\) of the positions of \(L\) and \(T\) of the
-positions of \(H\), form the literal words
-\[
- A_S=\operatorname{rev}(L_S)\,A\,L_{S^c},
- \qquad
- B_T=H_T\,B\,\operatorname{rev}(H_{T^c}).
-\]
-Subsequences retain their original order unless a reversal is
-shown. Define
-\begin{align}
- W_{S,T}
- &=\begin{cases}
- A_S\,Z\,\operatorname{rev}(Y)\,B_T\,M,&r_0<s_0,\\
- A_S\,Y\,Z\,B_T\,M,&r_0>s_0,
- \end{cases}
- \notag\\
- \epsilon_{S,T}
- &=(-1)^{a+1+|S|+|T|+(m-n)\mathbf1_{r_0>s_0}}.
- \label{frbc:eq:ep-word}
-\end{align}
-The two required numerical weights are
-\begin{align}
- r_{U|V}(n,r_0,s_0,\pi)
- &=-\sum_{S\subseteq L,\,T\subseteq H}
-     \epsilon_{S,T}R_{U|V}(W_{S,T}),\label{frbc:eq:ep-r}\\
- a_{U|V}(n,r_0,s_0,\pi)
- &=\operatorname{sgn}(r_0-s_0)
-   \sum_{S\subseteq L,\,T\subseteq H}
-     \epsilon_{S,T}R_{U|V}(W_{S,T}\setminus Z).
- \label{frbc:eq:ep-a}
-\end{align}
-In the first line \(U,V\) include \(Z\); in the second they do
-not. Equations \eqref{frbc:eq:ep-e}--\eqref{frbc:eq:ep-a} are explicit
-finite rational sums, not names for unknown OPE coefficients.
-
-\subsubsection{Every coefficient \(b_{2,p}\)}
-
-Set
-\[
- U_h=(A,1,\ldots,h,Z,h+1,\ldots,p,B),
- \qquad V=(p+1,p+2,\ldots,m).
-\]
-Here \(0\le h\le p\), with empty intervals omitted. Then
-\begin{align}
-&\underset{(t,r)}{\overset{(m)}{b_{2,p}}}
- (k_1,\ldots,k_m)
- \notag\\
-&=-\frac{48\pi^2}{(m-p)(m-p-1)}
- \sum_{n=1}^{m}
- \sum_{\substack{0\le r_0,s_0\le n\\r_0\ne s_0}}
- \sum_{\pi\in S_m}
- \left(\sum_{h=0}^{p}r_{U_h|V}(n,r_0,s_0,\pi)\right)
- \notag\\
-&\quad\times
- \sum_{\substack{x,y\ge0\\
- x+y=(m-n)(1,1)+\sum_{\alpha=n}^{m}k_{\pi(\alpha)}}}
- \underset{(t,r)}{\overset{(n)}{f}}(\ell_0,\ldots,\ell_n)
- \underset{(y,x)}{\overset{(m-n)}{f}}
- (k_{\pi(n)},\ldots,k_{\pi(m)}).
- \label{frbc:eq:ep-b2}
-\end{align}
-This holds for every \(0\le p\le m-2\), without an exceptional
-denominator. The sum over \(h\) is the sum over all insertion
-gaps on the chain joining the two external currents. The
-derivative coefficients cancel telescopically in that sum.
-The denominator counts the ordered choices of endpoints in
-the output-only component. It averages equivalent endpoint
-representations; it is not an additional OPE factorial.
-
-For \(p=0\), the shorter equivalent formula
-\eqref{frbc:eq:editor-b20} is available below.
-
-\subsubsection{The coefficients \(b_{1,p}\) when \(\Delta_p\ne0\)}
-
-For this paragraph use the reversed output lists
-\[
- (i_1,\ldots,i_p)=(p,p-1,\ldots,1),\qquad
- (j_1,\ldots,j_{m-p})=(m,m-1,\ldots,p+1).
-\]
-Write
-\[
- U=(A,i_1,\ldots,i_p),\qquad
- V=(B,j_1,\ldots,j_{m-p}),
-\]
-and let \(U_h\) insert \(Z\) after \(i_h\) in \(U\), with
-\(h=0\) meaning immediately after \(A\). Define \(V_h\)
-similarly, immediately after \(B\) when \(h=0\). Set
-\begin{equation}
- \Delta_p=\beta(t)-\sum_{\alpha=1}^{p}\bigl(\beta(k_\alpha)+2\bigr).
- \label{frbc:eq:ep-Delta}
-\end{equation}
-If \(\Delta_p\ne0\), the answer is
-\begin{align}
-&\underset{(t,r)}{\overset{(m)}{b_{1,p}}}(k_1,\ldots,k_m)
- \notag\\
-&=\frac{48\pi^2(-1)^m}{p(m-p)\Delta_p}
- \sum_{n=1}^{m}
- \sum_{\substack{0\le r_0,s_0\le n\\r_0\ne s_0}}
- \sum_{\pi\in S_m}
- \sum_{\substack{x,y\ge0\\
- x+y=(m-n)(1,1)+\sum_{\alpha=n}^{m}k_{\pi(\alpha)}}}
- \notag\\
-&\quad\times
- \Bigg[
- \sum_{\alpha=1}^{p}
-   \bigl(\beta(k_{i_\alpha})+2\bigr)
-   \sum_{h=0}^{\alpha-1}r_{U_h|V}(n,r_0,s_0,\pi)
- \notag\\
-&\hspace{18mm}
- +\sum_{\alpha=1}^{m-p}
-   \bigl(\beta(k_{j_\alpha})+2\bigr)
-   \sum_{h=0}^{\alpha-1}r_{U|V_h}(n,r_0,s_0,\pi)
- +\beta(x)a_{U|V}(n,r_0,s_0,\pi)
- \Bigg]
- \notag\\
-&\quad\times
- \underset{(t,r)}{\overset{(n)}{f}}(\ell_0,\ldots,\ell_n)
- \underset{(y,x)}{\overset{(m-n)}{f}}
- (k_{\pi(n)},\ldots,k_{\pi(m)}).
- \label{frbc:eq:ep-b1}
-\end{align}
-The two gap-prefix sums determine the relative derivative
-coefficients. The last term is the full gauge-plus-matter
-conformal contact. The conformal identity then fixes the
-remaining double-pole coefficient. The sign \((-1)^m\)
-converts the two external-left chain orientations to the
-orientations of the tensors displayed above. The factor
-\(p(m-p)\) averages the output endpoint choices.
-
-\subsubsection{The finite answer when \(\Delta_p=0\)}
-
-Division by \(\Delta_p\) is not a prescription on its zero
-set. On that set a soft-current associativity equation gives
-the following finite expression. Use the original forward
-lists of output modes
-\[
- \mathbf i=(k_1,\ldots,k_p),\qquad
- \mathbf j=(k_{p+1},\ldots,k_m),\qquad a=|\mathbf i|,\quad b=|\mathbf j|.
-\]
-The lists carry distinct output labels \(I,J\), even when modes
-coincide. Keep \(t,\mathbf i\) fixed. At each state choose
-\(\varepsilon\in\{(1,0),(0,1)\}\) with \(r-\varepsilon\ge0\),
-using a fixed rule, and put \(v=r-\varepsilon\). For a
-concrete prescription, use \(\varepsilon=(1,0)\) when \(r^1>0\),
-and \(\varepsilon=(0,1)\) otherwise.
-
-There are four allowed transitions of the state
-\((r;j_1,\ldots,j_b)\):
-\begin{align}
- S:\;&(r;j_1,\ldots,j_b)\longmapsto
-       (v;j_1,\ldots,j_{b-1},j_b-\varepsilon),
- &&w_S=1;\notag\\
- A:\;&(r;j_1,\ldots,j_b)\longmapsto
-       (\ell_A;j_2,\ldots,j_b),
- &&w_A=-\underset{(\varepsilon,v)}{\overset{(1)}{f}}(\ell_A,j_1),
- \notag\\[-2pt]
- &&&\ell_A=r-(1,1)-j_1;\notag\\
- H:\;&(r;j_1,\ldots,j_b)\longmapsto
-       (\ell_H;j_1,\ldots,j_{b-1}),
- &&w_H=-\underset{(\varepsilon,v)}{\overset{(1)}{f}}(j_b,\ell_H),
- \notag\\[-2pt]
- &&&\ell_H=r-(1,1)-j_b;\notag\\
- M:\;&(r;j_1,\ldots,j_b)\longmapsto
-       (v;j_1,\ldots,j_{b-2},\ell_M),
- &&w_M=-\underset{(\ell_M,\varepsilon)}{\overset{(1)}{f}}(j_{b-1},j_b),
- \notag\\[-2pt]
- &&&\ell_M=j_{b-1}+j_b-\varepsilon+(1,1).
- \label{frbc:eq:ep-transitions}
-\end{align}
-The last three transitions require \(b\ge2\) and lower the loop
-order by one. Every transition retains only physical states.
-All transitions preserve \(\Delta_p=0\) and lower \(\beta(r)\).
-At a new state use its own loop order \(m'=p+|\mathbf j'|\)
-and the same physical support and input-degree bounds with \(m'\).
-Relabel the current output positions consecutively in their current
-order before evaluating its forcing. A transition producing a
-negative mode or another unsupported state contributes zero.
-Distinct transition paths are summed separately even if they reach
-the same state.
-
-For completeness we specify the known forcing at each state.
-In these words \(Z\) labels the soft current with mode
-\(\varepsilon\); the external mode assignments are those of
-the two placements below:
-\[
- (H,h;U,\tau)=(B,v;A,t),\qquad (A,t;B,v).
-\]
-Choose \(0\le n\le m-1\), put \(q=m-1-n\), choose
-\(d\in\{0,\ldots,n\}\), and permute all \(m\) output labels.
-Place the first \(n\) labels in the unmarked slots of
-\(G_0,\ldots,G_n\), in order, with slot \(d\) left for an
-internal mode. Place the remaining labels in
-\(Y_1,\ldots,Y_{q+1}\). Let \(g_h,y_\gamma\) denote their
-assigned modes. Sum over \(\ell,k\ge0\) with
-\[
- \ell+k=\varepsilon+\tau-(1,1),\qquad
- g_d=\sum_{\gamma=1}^{q+1}y_\gamma+q(1,1)-k\ge0.
-\]
-Let \(L=(G_0,\ldots,G_{d-1})\), \(H'=(G_{d+1},\ldots,G_n)\).
-For each subset \(S\) of the positions of \(L\), form
-\[
- H_S=\operatorname{rev}(L_S)\,H\,L_{S^c},
- \quad
- W_{0,S}=H_S\,\operatorname{rev}(Y)\,U\,Z\,\operatorname{rev}(H'),
- \quad
- W_{1,S}=H_S\,\operatorname{rev}(Y)\,Z\,U\,\operatorname{rev}(H').
-\]
-Using the numerical function in \eqref{frbc:eq:ep-e}, set
-\[
- \omega_\eta
- =\frac13\sum_{S\subseteq L}(-1)^{d+|S|}
- e_{(A,\operatorname{rev}I)}(W_{\eta,S})
- e_{(B,Z,\operatorname{rev}J)}(W_{\eta,S}),
- \qquad\eta=0,1.
-\]
-The forcing is the following explicit triple-\(f\) sum:
-\begin{align}
- \mathcal R(t,r;\mathbf i\mid\mathbf j)
- ={}-&\sum_{\text{two placements}}
- \sum_{n=0}^{m-1}\sum_{d=0}^{n}\sum_{\pi\in S_m}
- \sum_{\substack{\ell,k\ge0\\
- \ell+k=\varepsilon+\tau-(1,1)\\g_d\ge0}}
- \underset{(h,\ell)}{\overset{(n)}{f}}(g_0,\ldots,g_n)
- \underset{(k,g_d)}{\overset{(q)}{f}}(y_1,\ldots,y_{q+1})
- \notag\\
- &\quad\times\left[
- \underset{(\varepsilon,\tau)}{\overset{(1)}{f}}(\ell,k)\omega_0
- +\underset{(\varepsilon,\tau)}{\overset{(1)}{f}}(k,\ell)\omega_1
- \right],\qquad q=m-1-n.
- \label{frbc:eq:ep-force}
-\end{align}
-Each factor is evaluated with physical support; unsupported
-terms are zero.
-
-The remaining axion insertion could contribute only when the
-second component has one output. Its $E$-mode would then be
-$\ell=r-(1,1)-j_1$. Resonance implies $\beta(\ell)=0$, so
-this term is either unsupported or proportional to the absent
-field $E[0,0]$. Thus the forcing on resonance is precisely the
-displayed sum of $f$'s.
-
-Let \((r_\alpha;\mathbf j_\alpha)\) be the states along a path
-of the transitions \eqref{frbc:eq:ep-transitions}, with weights
-\(w_\alpha\). Then on resonance
-\begin{equation}
- \underset{(t,r)}{\overset{(m)}{b_{1,p}}}(k_1,\ldots,k_m)
- =
- -\frac{48\pi^2}{p(m-p)}
- \sum_{s=0}^{\beta(r)-p-1}
- \sum_{\substack{\text{physical paths}\\\text{of length }s}}
- \left(\prod_{\alpha=0}^{s-1}w_\alpha\right)
- \mathcal R(t,r_s;\mathbf i\mid\mathbf j_s).
- \label{frbc:eq:ep-resonant}
-\end{equation}
-The empty path contributes the forcing at the initial state.
-At the final state, \(\mathcal R\) uses its own loop order
-\(p+|\mathbf j_s|\). The bound follows because each transition
-lowers \(\beta(r)\), while a physical state has at least
-\(p+1\) outputs in total. Equations
-\eqref{frbc:eq:ep-transitions}--\eqref{frbc:eq:ep-resonant} contain no
-undetermined \(b\) or \(c\).
-
-\subsubsection{The product containing $K_{ab}$}
+\subsubsection{The short formula for the product containing $K_{ab}$}
+\label{frbc:sec:product-b20}
 
 The $p=0$ term in the last line of
-\eqref{frbc:eq:editor-b-tensors} admits a similarly direct expression.
+\eqref{frbc:eq:editor-b-tensors} has a particularly short expression directly in the known $f$'s.
 For $\sigma\in S_m$, rotate the list
 $(\sigma(1),\ldots,\sigma(m))$ until label $1$ is first.
 Let $D^\circ_\sigma$ count reversed adjacent labels among
@@ -1216,6 +903,363 @@ The tensor multiplying this scalar is
 The empty-chain sign in this display is part of the answer.
 At two loops its two empty chains give the positive tensor
 $\widehat\lambda_{\mathfrak g,R}^{\,2}K_{ab}K^{d_1d_2}$.
+
+
+
+\subsubsection{How to read one summand}
+\label{frbc:sec:product-weights}
+
+Choose $n=1,\ldots,m$, two positions $a,a+d$ with
+$1\leq d\leq n$ and $0\leq a\leq n-d$, and a permutation
+$\pi\in S_m$. The first $n-1$ labels enter the outer $f$;
+the remaining $m-n+1$ enter the inner $f$. The labels
+$A,B,Z$ stand for the external currents $J_a[t],J_b[r],J_c[0]$.
+Output labels remain distinct even when their modes coincide.
+For forming the numerical weight, split the permutation into
+four consecutive lists:
+\[
+ \begin{split}
+ L&=(\pi(1),\ldots,\pi(a)),\qquad
+ M=(\pi(a+1),\ldots,\pi(a+d-1)),\\
+ H&=(\pi(a+d),\ldots,\pi(n-1)),\qquad
+ Y=(\pi(n),\ldots,\pi(m)).
+ \end{split}
+\]
+Empty lists are omitted. For subsets $S$ of the positions of $L$
+and $T$ of the positions of $H$, form
+\begin{align*}
+ W_+&=\operatorname{rev}(L_S)\,A\,L_{S^c}\,Z\,
+       \operatorname{rev}(Y)\,H_T\,B\,
+       \operatorname{rev}(H_{T^c})\operatorname{rev}(M),\\
+ W_-&=\operatorname{rev}(L_S)\,A\,L_{S^c}\,
+       \operatorname{rev}(Y)\,Z\,H_T\,B\,
+       \operatorname{rev}(H_{T^c})\operatorname{rev}(M),\\
+ W_0&=W_+\setminus Z=W_-\setminus Z.
+\end{align*}
+Here a subsequence retains its original order, and
+$\operatorname{rev}$ reverses it. These literal lists determine
+only rational numerical weights; they are not new operators.
+
+\paragraph{The two weights.}
+Let $U=(u_0,\ldots,u_{|U|-1})$ and $V$ be the two disjoint ordered lists specified for
+each coefficient below; each has at least two labels. For a word $W$,
+restrict it to $U$ and rotate until its first label $u_0$ is first.
+Let $D_{U,\alpha}(W)$ count how often $u_{j+1}$ occurs before $u_j$
+for $1\le j<\alpha$, and let $D_U(W)=D_{U,|U|-1}(W)$.
+Thus $D_{U,0}=D_{U,1}=0$. Use the same rule for $V$.
+The common factorial weight is
+\begin{equation}
+ \omega_{U|V}(W)
+ =\frac{(-1)^{D_U+D_V}
+         D_U!(|U|-2-D_U)!D_V!(|V|-2-D_V)!}
+        {(|U|-1)!(|V|-1)!}.
+ \label{frbc:eq:product-omega}
+\end{equation}
+Here the descents are those of $W$; the regular formulas use $W=W_0$.
+The same rule applies to the exceptional source below, whose word includes $Z$.
+In each regular summand all following descents are evaluated on its $W_0$.
+For either $W_+$ or $W_-$, restrict to $U\cup\{Z\}$ and
+rotate until $u_0$ is first. Write $Z\prec_\pm u_\alpha$
+when $Z$ then occurs before $u_\alpha$. Set $\rho_U(0)=0$ and
+\begin{equation}
+ \rho_U(\alpha)
+ =2D_{U,\alpha}
+  +\mathbf1_{Z\prec_+u_\alpha}
+  +\mathbf1_{Z\prec_-u_\alpha}
+  -\frac{2\alpha(D_U+1)}{|U|},
+ \qquad 1\leq\alpha\leq |U|-1.
+ \label{frbc:eq:product-rho}
+\end{equation}
+Use the same rule for $V$. All insertion positions are
+accounted for by
+\eqref{frbc:eq:product-rho}.
+
+This reduction follows by counting descents. Before inserting $Z$,
+there are $D_U$ descents. An insertion changes this number to either
+$D_U$ or $D_U+1$; among the first $\alpha$ gaps of $U$, exactly
+$\alpha-1+\mathbf1_{u_\alpha\prec Z}-D_{U,\alpha}$
+give the latter value. Substituting the two corresponding factorial
+weights gives the original weight times
+$D_{U,\alpha}+\mathbf1_{Z\prec u_\alpha}
+-\alpha(D_U+1)/|U|$. Adding the two positions of $Z$ in $W_+,W_-$
+gives \eqref{frbc:eq:product-rho}. This evaluates the full
+sum over those insertion positions.
+
+\paragraph{A three-loop example of the weight.}
+For $m=3$, $n=2$, $a=d=1$, $\pi=(1,3,2)$ and
+$S=T=\varnothing$, the mode factors are simply
+\[
+ f^{(2)}_{(t,r)}(k_1,x,y)\,
+ f^{(1)}_{(y,x)}(k_3,k_2),
+\]
+and
+\[
+ W_0=(A,1,2,3,B),\quad
+ W_+=(A,1,Z,2,3,B),\quad
+ W_-=(A,1,2,3,Z,B).
+\]
+For $b_{2,1}$ the two lists are $U=(A,1,B)$ and $V=(2,3)$.
+Their descents vanish, so
+\[
+ \omega_{U|V}=\frac12,\qquad
+ \rho_U(1)=-\frac23,\qquad
+ \rho_U(2)=\frac23,\qquad
+ \rho_V(1)=-1.
+\]
+The numerical weight $\omega_{U|V}\rho_U(2)$ in
+\eqref{frbc:eq:ep-b2} is therefore $1/3$; the subset sign is
+$(-1)^{a+1}=1$.
+
+\subsubsection{Every coefficient $b_{2,p}$}
+
+For $0\leq p\leq m-2$, use the following lists in the formula:
+\begin{align}
+&U=(A,1,\ldots,p,B),\qquad V=(p+1,\ldots,m),
+\notag\\[3pt]
+&\underset{(t,r)}{\overset{(m)}{b_{2,p}}}(k_1,\ldots,k_m)
+\notag\\
+&=-\frac{16\pi^2(-1)^m}{(m-p)(m-p-1)}
+ \sum_{n=1}^{m}\sum_{d=1}^{n}\sum_{a=0}^{n-d}
+ \sum_{\pi\in S_m}\sum_{S\subseteq L,\,T\subseteq H}
+ (-1)^{a+1+|S|+|T|}\omega_{U|V}(W_0)\rho_U(p+1)
+\notag\\
+&\quad\times
+ \sum_{\substack{x,y\geq0\\
+ x+y=(m-n)(1,1)+\sum_{\alpha=n}^{m}k_{\pi(\alpha)}}}
+ \underset{(t,r)}{\overset{(n)}{f}}
+ \bigl(k_{\pi(1)},\ldots,k_{\pi(a)},x,
+       k_{\pi(a+1)},\ldots,k_{\pi(a+d-1)},y,
+       k_{\pi(a+d)},\ldots,k_{\pi(n-1)}\bigr)
+\notag\\
+&\quad\times
+ \underset{(y,x)}{\overset{(m-n)}{f}}
+ (k_{\pi(n)},\ldots,k_{\pi(m)}).
+ \label{frbc:eq:ep-b2}
+\end{align}
+There is no exceptional denominator in this formula.
+The case $p=0$ also admits the shorter expression
+\eqref{frbc:eq:editor-b20}.
+
+\subsubsection{The coefficients $b_{1,p}$ when $\Delta_p\ne0$}
+
+For this tensor orientation the two lists are
+\[
+ U=(A,p,p-1,\ldots,1),\qquad
+ V=(B,m,m-1,\ldots,p+1).
+\]
+Put
+\begin{equation}
+ \Delta_p=\beta(t)-\sum_{\alpha=1}^{p}
+                  \bigl(\beta(k_\alpha)+2\bigr).
+ \label{frbc:eq:ep-Delta}
+\end{equation}
+For $\Delta_p\ne0$ the answer is
+\begin{align}
+&\underset{(t,r)}{\overset{(m)}{b_{1,p}}}(k_1,\ldots,k_m)
+\notag\\
+&=\frac{16\pi^2}{p(m-p)\Delta_p}
+ \sum_{n=1}^{m}\sum_{d=1}^{n}\sum_{a=0}^{n-d}
+ \sum_{\pi\in S_m}\sum_{S\subseteq L,\,T\subseteq H}
+ (-1)^{a+1+|S|+|T|}\omega_{U|V}(W_0)
+\notag\\
+&\quad\times
+ \sum_{\substack{x,y\geq0\\
+ x+y=(m-n)(1,1)+\sum_{\alpha=n}^{m}k_{\pi(\alpha)}}}
+ \Bigg[
+ \sum_{\alpha=1}^{p}
+  \bigl(\beta(k_{p+1-\alpha})+2\bigr)\rho_U(\alpha)
+\notag\\
+&\hspace{40mm}
+ +\sum_{\alpha=1}^{m-p}
+  \bigl(\beta(k_{m+1-\alpha})+2\bigr)\rho_V(\alpha)
+ +\beta(y)-\beta(x)\Bigg]
+\notag\\
+&\quad\times
+ \underset{(t,r)}{\overset{(n)}{f}}
+ \bigl(k_{\pi(1)},\ldots,k_{\pi(a)},x,
+       k_{\pi(a+1)},\ldots,k_{\pi(a+d-1)},y,
+       k_{\pi(a+d)},\ldots,k_{\pi(n-1)}\bigr)
+\notag\\
+&\quad\times
+ \underset{(y,x)}{\overset{(m-n)}{f}}
+ (k_{\pi(n)},\ldots,k_{\pi(m)}).
+ \label{frbc:eq:ep-b1}
+\end{align}
+The $\beta(y)-\beta(x)$ term is the complete conformal contact.
+The chain-reversal parity cancels the source parity, giving
+the displayed prefactor.
+
+
+
+% Proposed simplification of the exceptional first-product formula.
+% Mathematical draft for parent integration, not a standalone deliverable.
+% Assumes the regular product section defines one unsigned two-word weight
+% omega_{U|V}(W)=e_U(W)e_V(W), and its descent D_U(W).
+% The factor 1/3 is deliberately explicit below.
+
+\subsubsection{The exceptional degree values}
+\label{frbc:sec:product-exception}
+
+When $\Delta_p=0$, the quotient above does not determine a value.
+The following finite expression uses only the known $f$'s.
+Keep $t$ and the forward list
+$\mathbf i=(k_1,\ldots,k_p)$ fixed, and write
+$\mathbf j=(k_{p+1},\ldots,k_m)$.
+We first give its explicit triple-$f$ source, and then a finite sum
+of that source. There are no unknown coefficients on the right-hand side.
+
+\paragraph{The source.}
+At a current state $(r;j_1,\ldots,j_b)$ the loop order is
+$m'=p+b$, and all physical support is checked at this order. Choose $\varepsilon=(1,0)$ if $r^1>0$, and
+$\varepsilon=(0,1)$ otherwise, and put $v=r-\varepsilon$.
+For this source write the current full output list as
+$(k_1,\ldots,k_{m'})=(i_1,\ldots,i_p,j_1,\ldots,j_b)$,
+and use the two target lists
+\[
+ I=(A,p,p-1,\ldots,1),\qquad
+ J=(B,Z,m',m'-1,\ldots,p+1).
+\]
+The letters $A,B,Z$ carry the modes $t,v,\varepsilon$ in the source.
+There are two placements of the external legs:
+\[
+ (C,\mu;D,\nu)=(B,v;A,t),\qquad (A,t;B,v).
+\]
+For $0\le n\le m'-1$, put $q=m'-1-n$, choose
+$d\in\{0,\ldots,n\}$ and $\pi\in S_{m'}$, and set
+\[
+ L=(\pi(1),\ldots,\pi(d)),\quad
+ H=(\pi(d+1),\ldots,\pi(n)),\quad
+ Y=(\pi(n+1),\ldots,\pi(m')).
+\]
+These are lists of labels, with any empty interval omitted.
+For a subset $S$ of the positions of $L$, form the single word
+\[
+ W=\operatorname{rev}(L_S)\,C\,L_{S^c}\,
+       \operatorname{rev}(Y)\,D\,Z\,\operatorname{rev}(H).
+\]
+The internal mode in the outer $f$ is fixed by conservation:
+\[
+ x=\sum_{\alpha=n+1}^{m'}k_{\pi(\alpha)}+q\mathbf1-k.
+\]
+The source is the following direct sum of three $f$'s:
+\begin{align}
+ \mathcal R(t,r;\mathbf i\mid\mathbf j)
+ ={}-&\frac13
+ \sum_{\text{two placements}}
+ \sum_{n=0}^{m'-1}\sum_{d=0}^{n}\sum_{\pi\in S_{m'}}
+ \sum_{S\subseteq L}(-1)^{d+|S|}\,\omega_{I|J}(W)
+ \notag\\
+ &\times\sum_{\substack{\ell,k\ge0\\
+              \ell+k=\varepsilon+\nu-\mathbf1\\x\ge0}}
+ f^{(n)}_{(\mu,\ell)}
+    (k_{\pi(1)},\ldots,k_{\pi(d)},x,
+     k_{\pi(d+1)},\ldots,k_{\pi(n)})
+ \notag\\
+ &\qquad\times f^{(q)}_{(k,x)}
+          (k_{\pi(n+1)},\ldots,k_{\pi(m')})
+ \notag\\
+ &\times
+ \begin{cases}
+ f^{(1)}_{(\varepsilon,t)}(\ell,k)
+       +f^{(1)}_{(\varepsilon,t)}(k,\ell),&D=A,\\[3pt]
+ f^{(1)}_{(\varepsilon,v)}(\ell,k)
+       -\dfrac{D_J(W)+1}{b-D_J(W)}
+          f^{(1)}_{(\varepsilon,v)}(k,\ell),&D=B.
+ \end{cases}
+ \label{frbc:eq:ep-force}
+\end{align}
+In the $D=B$ case, $Z$ immediately follows $B$ in $W$, so
+$0\le D_J(W)\le b-1$: its displayed denominator is nonzero.
+Every $f$ obeys physical support.
+
+This combines the two soft orientations term by term.
+For $D=A$, swapping adjacent $A,Z$ changes neither restricted
+word because they belong to different components. For $D=B$,
+moving $Z$ from immediately after $B$ to immediately before it
+adds one descent after rotation to $B$. The ratio of the two
+Eulerian weights is $-(D_J+1)/(b-D_J)$.
+
+On $\Delta_p=0$, the only possible one-output axion insertion
+has mode $r-\mathbf1-j_1$ of total degree zero. It is either
+unsupported or the absent field $E[0,0]$. Thus this explicit
+triple-$f$ source contains the entire forcing.
+
+\paragraph{A sum with at most $m-p-1$ loop-lowering steps.}
+The unit-weight shifts can be summed explicitly.
+At a state $(r;j_1,\ldots,j_b)$, for
+$0\le h\le\beta(r)-(p+b)$ put
+\[
+ d_h=\min(h,r^1)(1,0)+\max(0,h-r^1)(0,1),\qquad
+ \varepsilon_h=
+ \begin{cases}(1,0),&h<r^1,\\(0,1),&h\ge r^1,\end{cases}
+\]
+\[
+ r_h=r-d_h,\qquad q_h=j_b-d_h,\qquad v_h=r_h-\varepsilon_h.
+\]
+This is the same coordinate-lowering convention used for $f$.
+Omit $h$ when $(r_h;j_1,\ldots,j_{b-1},q_h)$ is unsupported.
+For $b\ge2$, the three possible next states and their weights are
+\begin{align}
+ &(r_h-\mathbf1-j_1;\ j_2,\ldots,j_{b-1},q_h),
+ &&-f^{(1)}_{(\varepsilon_h,v_h)}(r_h-\mathbf1-j_1,j_1),\notag\\
+ &(r-\mathbf1-j_b;\ j_1,\ldots,j_{b-1}),
+ &&-f^{(1)}_{(\varepsilon_h,v_h)}(q_h,r-\mathbf1-j_b),\notag\\
+ &(v_h;\ j_1,\ldots,j_{b-2},j_{b-1}+q_h+\mathbf1-\varepsilon_h),
+ &&-f^{(1)}_{(j_{b-1}+q_h+\mathbf1-\varepsilon_h,\varepsilon_h)}
+                  (j_{b-1},q_h).
+ \label{frbc:eq:ep-transitions}
+\end{align}
+Keep only physical next states. Each step removes one output
+from the second component and lowers the loop order by one.
+Different choices of $h$ and of the displayed transition are
+summed separately, even if their endpoints coincide.
+
+Let $\Gamma_s$ be a path of $s$ such steps with edge weights
+$w_e$, ending at $(r_s;(\mathbf j_s)_1,\ldots,(\mathbf j_s)_{b_s})$.
+The finite answer is
+\begin{align}
+ \underset{(t,r)}{\overset{(m)}{b_{1,p}}}(k_1,\ldots,k_m)
+ ={}&-\frac{48\pi^2}{p(m-p)}
+ \sum_{s=0}^{m-p-1}\sum_{\Gamma_s}
+       \left(\prod_{e\in\Gamma_s}w_e\right)
+ \notag\\
+ &\times\sum_{h=0}^{\beta(r_s)-p-b_s}
+ \mathcal R\bigl(t,r_s-d_h;\mathbf i\mid
+       (\mathbf j_s)_1,\ldots,(\mathbf j_s)_{b_s-1},(\mathbf j_s)_{b_s}-d_h\bigr).
+ \label{frbc:eq:ep-resonant}
+\end{align}
+In the last sum compute $d_h$ from the endpoint $r_s$;
+unsupported terms are zero. The empty path has weight one.
+At every endpoint the source uses its own loop order $p+b_s$.
+The prefactor $p(m-p)$ is that of the original output list.
+
+In particular, for $p=m-1$ there are no transitions at all:
+\[
+ \underset{(t,r)}{\overset{(m)}{b_{1,m-1}}}(k_1,\ldots,k_m)
+ =-\frac{48\pi^2}{m-1}
+ \sum_{h=0}^{\beta(r)-m}
+ \mathcal R(t,r-d_h;k_1,\ldots,k_{m-1}\mid k_m-d_h).
+\]
+Thus the exceptional two-loop coefficient is already an ordinary
+finite sum of the explicit triple-$f$ source.
+
+A nonzero exceptional check with both source-only and
+loop-lowering contributions is
+\[
+ \underset{((2,3),(3,2))}{\overset{(4)}{b_{1,2}}}
+       \bigl(0,(1,0),0,(0,1)\bigr)=\frac{u^3}{600},
+ \qquad u=(16\pi^2)^{-1}.
+\]
+Here $\Delta_2=5-(2+3)=0$. This value includes the conversion
+to the coefficient multiplying $\widehat\lambda_{\mathfrak g,R}^{\,2}$.
+
+% Proof of regrouping: every old path has a unique decomposition
+% S^{h_0} T_1 S^{h_1} ... T_s S^{h_s}, where T is A,H or M.
+% The S weight is one. Move the initial S blocks into the edge label h
+% and the final S block into the terminal h sum. Since each T removes
+% one J output, s <= initial |J|-1. No identity beyond the old finite
+% path sum is used; the transformation is an exact finite regrouping.
+
 
 \subsection{The single-chain derivative coefficients}
 \label{frbc:sec:editor-c}
@@ -1278,6 +1322,8 @@ The derivative-first tensor is reconstructed for all three
 families together in \eqref{frbc:eq:ecp-paper}. Keep each $c_i$
 attached to its indicated position until that relocation.
 
+
+
 \subsection{Every derivative coefficient in the two product families}
 \label{frbc:sec:ecp-products}
 \label{frbc:sec:ecp-complete}
@@ -1307,31 +1353,32 @@ Thus \(s=1,\ldots,m\) is a position in the displayed tensor;
 it is not yet the paper's convention that the first output
 is differentiated. We restore that convention below.
 
-All numerical weights \(r_{U|V}\), \(a_{U|V}\), contracted
-slots \(r_0,s_0\), permutations \(\pi\), and modes
-\(\ell_0,\ldots,\ell_n\) have the explicit definitions
-\eqref{frbc:eq:ep-e}--\eqref{frbc:eq:ep-a}.
-In particular, the right-hand sides below contain known
-\(f^{(n)}f^{(m-n)}\) sums and the already evaluated
-\(b_{1,p},b_{2,p}\). There is no unknown derivative
-coefficient on any right-hand side. The hats and loop factors
-are unchanged: each \(f^{(n)}\) includes
-\((16\pi^2)^{-n}\), while \(c_{1,p;s},c_{2,p;s}\) have order
-\((16\pi^2)^{-(m-1)}\).
 
-\subsubsection{The coefficients \(c_{1,p;s}\)}
+The following formulas reuse only the two explicit numerical weights
+$\omega$ and $\rho$ in \eqref{frbc:eq:product-omega}--\eqref{frbc:eq:product-rho}.
+The lists $L,M,H,Y$ and words $W_0,W_+,W_-$ in each summand are exactly
+those in Section~\ref{frbc:sec:product-weights}; no new insertion lists
+are needed. Every product of $f$'s is written out. The complete contact
+has already reduced to $\beta(y)-\beta(x)$.
+The physical $f^{(n)}$ includes $u^n$; after the displayed
+$\widehat\lambda^{\,2}$ is extracted, each product $c$ has order $u^{m-1}$.
 
-Use precisely the reversed lists already used for
-\(b_{1,p}\):
+
+
+% Proposed replacement for the product-c numerical formulas.
+% Uses the paired contraction notation of simplify_product_f_regular.tex:
+% omega_{U|V}(W_0), rho_U(alpha), a,a+d, L,H,Y, W_+,W_-,W_0.
+% All rho and omega in a summand use that same contraction word.
+% The full tensor definitions and final relocation remain unchanged.
+
+\subsubsection{The coefficients \texorpdfstring{$c_{1,p;s}$}{c1}}
+
+For this family keep the same reversed lists as in $b_{1,p}$:
 \[
  U=(A,p,p-1,\ldots,1),\qquad
  V=(B,m,m-1,\ldots,p+1).
 \]
-For \(0\le h\le p-1\), let \(U_h\) insert \(Z\) after
-the first \(h\) output labels of \(U\); \(U_0\) inserts it
-immediately after \(A\). Define \(V_h\) in the same way for
-\(0\le h\le m-p-1\), starting immediately after \(B\).
-Then, for every \(1\le p<m\) and every \(1\le s\le m\),
+For every $1\le p<m$ and $1\le s\le m$,
 \begin{align}
 &\underset{(t,r)}{\overset{(m)}{c_{1,p;s}}}
  (k_1,\ldots,k_m)
@@ -1339,168 +1386,164 @@ Then, for every \(1\le p<m\) and every \(1\le s\le m\),
 &=\mathbf1_{s\le p}\,
  \underset{(t,r)}{\overset{(m)}{b_{1,p}}}(k_1,\ldots,k_m)
  \notag\\
-&\quad+\frac{48\pi^2(-1)^m}{p(m-p)}
- \sum_{n=1}^{m}
- \sum_{\substack{0\le r_0,s_0\le n\\r_0\ne s_0}}
- \sum_{\pi\in S_m}
- \begin{cases}
- \displaystyle\sum_{h=0}^{p-s}r_{U_h|V}(n,r_0,s_0,\pi),
-       &s\le p,\\[2mm]
- \displaystyle\sum_{h=0}^{m-s}r_{U|V_h}(n,r_0,s_0,\pi),
-       &s>p
- \end{cases}
+&\quad+\frac{16\pi^2}{p(m-p)}
+ \sum_{n=1}^{m}\sum_{d=1}^{n}\sum_{a=0}^{n-d}
+ \sum_{\pi\in S_m}\sum_{S\subseteq L,\,T\subseteq H}
+ (-1)^{a+1+|S|+|T|}\,\omega_{U|V}(W_0)
  \notag\\
-&\qquad\times
+&\quad\times
  \sum_{\substack{x,y\ge0\\
  x+y=(m-n)(1,1)+\sum_{\alpha=n}^{m}k_{\pi(\alpha)}}}
- \underset{(t,r)}{\overset{(n)}{f}}(\ell_0,\ldots,\ell_n)
+ \begin{cases}
+ \rho_U(p-s+1),&s\le p,\\
+ \rho_V(m-s+1),&s>p
+ \end{cases}
+ \notag\\
+&\quad\times
+ \underset{(t,r)}{\overset{(n)}{f}}
+ \bigl(k_{\pi(1)},\ldots,k_{\pi(a)},x,
+       k_{\pi(a+1)},\ldots,k_{\pi(a+d-1)},y,
+       k_{\pi(a+d)},\ldots,k_{\pi(n-1)}\bigr)
+ \notag\\
+&\quad\times
  \underset{(y,x)}{\overset{(m-n)}{f}}
  (k_{\pi(n)},\ldots,k_{\pi(m)}).
  \label{frbc:eq:ecp-c1}
 \end{align}
-The term proportional to \(b_{1,p}\) is present exactly when
-the differentiated output belongs to the component containing
-the first external current. The upper limits \(p-s\) and
-\(m-s\) reflect the reversed lists, rather than a new
-reversal of the differentiated output.
+The $b_{1,p}$ term occurs exactly when the differentiated
+output belongs to the component containing the first external
+current. Its regular or exceptional formula is used as appropriate.
+The displayed $c_{1,p;s}$ formula has no new exceptional denominator.
+The arguments $p-s+1$ and $m-s+1$ are positions in the reversed
+lists $U,V$; the differentiated output itself is not reversed.
 
-Use \eqref{frbc:eq:ep-b1} for \(b_{1,p}\) when
-\(\Delta_p\ne0\), and the explicit finite expression
-\eqref{frbc:eq:ep-resonant} when \(\Delta_p=0\).
-Equation \eqref{frbc:eq:ecp-c1} introduces no further exceptional
-denominator and applies to both cases.
+\subsubsection{The coefficients \texorpdfstring{$c_{2,p;s}$}{c2}}
 
-\subsubsection{The coefficients \(c_{2,p;s}\)}
-
-Here the two lists are in the displayed, unreversed order:
+Here use the original output order:
 \[
- U=(A,1,\ldots,p,B),\qquad V=(p+1,p+2,\ldots,m).
+ U=(A,1,\ldots,p,B),\qquad
+ V=(p+1,p+2,\ldots,m).
 \]
-The insertion lists are
-\begin{align*}
- U_h&=(A,1,\ldots,h,Z,h+1,\ldots,p,B),
- &&0\le h\le p,\\
- V_h&=(p+1,\ldots,p+1+h,Z,p+2+h,\ldots,m),
- &&0\le h\le m-p-2.
-\end{align*}
-An empty interval in a list is omitted. To keep the weights
-of the conformal equation visible, put
+The mode degree of the component containing only outputs is
 \begin{equation}
- w_\alpha=\beta(k_\alpha)+2,\qquad
- W_p=\sum_{\alpha=p+1}^{m}w_\alpha
-      \ge2(m-p)\ge4.
+ W_p=\sum_{\alpha=p+1}^{m}\bigl(\beta(k_\alpha)+2\bigr)
+ \ge2(m-p)\ge4.
  \label{frbc:eq:ecp-positive}
 \end{equation}
-These are just mode degrees; neither is an additional
-coefficient to be determined.
-
-For \(1\le s\le p\), the differentiated output lies on the
-component joining the two external currents. Its coefficient is
+We can eliminate $b_{2,p}$ from all the derivative formulas.
+If the derivative lies on the component joining the two external
+currents, the result is
 \begin{align}
 &\underset{(t,r)}{\overset{(m)}{c_{2,p;s}}}
  (k_1,\ldots,k_m)
  \notag\\
-&=\underset{(t,r)}{\overset{(m)}{b_{2,p}}}(k_1,\ldots,k_m)
- +\frac{48\pi^2}{(m-p)(m-p-1)}
- \sum_{n=1}^{m}
- \sum_{\substack{0\le r_0,s_0\le n\\r_0\ne s_0}}
- \sum_{\pi\in S_m}
+&=\frac{16\pi^2(-1)^m}{(m-p)(m-p-1)}
+ \sum_{n=1}^{m}\sum_{d=1}^{n}\sum_{a=0}^{n-d}
+ \sum_{\pi\in S_m}\sum_{S\subseteq L,\,T\subseteq H}
+ (-1)^{a+1+|S|+|T|}\,\omega_{U|V}(W_0)
  \notag\\
 &\quad\times
- \left(\sum_{h=0}^{s-1}r_{U_h|V}(n,r_0,s_0,\pi)\right)
  \sum_{\substack{x,y\ge0\\
  x+y=(m-n)(1,1)+\sum_{\alpha=n}^{m}k_{\pi(\alpha)}}}
- \underset{(t,r)}{\overset{(n)}{f}}(\ell_0,\ldots,\ell_n)
+\bigl[\rho_U(s)-\rho_U(p+1)\bigr]
+ \notag\\
+&\quad\times
+ \underset{(t,r)}{\overset{(n)}{f}}
+ \bigl(k_{\pi(1)},\ldots,k_{\pi(a)},x,
+       k_{\pi(a+1)},\ldots,k_{\pi(a+d-1)},y,
+       k_{\pi(a+d)},\ldots,k_{\pi(n-1)}\bigr)
+ \notag\\
+&\quad\times
  \underset{(y,x)}{\overset{(m-n)}{f}}
- (k_{\pi(n)},\ldots,k_{\pi(m)}).
+ (k_{\pi(n)},\ldots,k_{\pi(m)}),
+ \qquad 1\le s\le p.
  \label{frbc:eq:ecp-c2-external}
 \end{align}
-For \(p=0\) there are no outputs of this type.
+There are no outputs of this type when $p=0$.
 
-If the differentiated output lies on the component containing
-only outputs, all its coefficients are given by
+For a derivative on the component containing only outputs,
 \begin{align}
 &\underset{(t,r)}{\overset{(m)}{c_{2,p;s}}}
  (k_1,\ldots,k_m)
  \notag\\
-&=\frac{\displaystyle\beta(t)-\sum_{\alpha=1}^{p}w_\alpha}{W_p}
- \underset{(t,r)}{\overset{(m)}{b_{2,p}}}(k_1,\ldots,k_m)
+&=\frac{16\pi^2(-1)^m}{(m-p)(m-p-1)W_p}
+ \sum_{n=1}^{m}\sum_{d=1}^{n}\sum_{a=0}^{n-d}
+ \sum_{\pi\in S_m}\sum_{S\subseteq L,\,T\subseteq H}
+ (-1)^{a+1+|S|+|T|}\,\omega_{U|V}(W_0)
  \notag\\
-&\quad+\frac{48\pi^2}{(m-p)(m-p-1)W_p}
- \sum_{n=1}^{m}
- \sum_{\substack{0\le r_0,s_0\le n\\r_0\ne s_0}}
- \sum_{\pi\in S_m}
+&\quad\times
  \sum_{\substack{x,y\ge0\\
  x+y=(m-n)(1,1)+\sum_{\alpha=n}^{m}k_{\pi(\alpha)}}}
+\Bigg[
+ W_p\rho_V(s-p-1)
+ -\sum_{\alpha=1}^{p}\bigl(\beta(k_\alpha)+2\bigr)\rho_U(\alpha)
  \notag\\
-&\quad\times\Bigg[
- W_p\sum_{h=0}^{s-p-2}r_{U|V_h}(n,r_0,s_0,\pi)
+&\hspace{22mm}
+ -\sum_{\alpha=p+1}^{m}\bigl(\beta(k_\alpha)+2\bigr)
+                  \rho_V(\alpha-p-1)
  \notag\\
-&\hspace{20mm}
- -\sum_{\alpha=1}^{p}w_\alpha
-       \sum_{h=0}^{\alpha-1}r_{U_h|V}(n,r_0,s_0,\pi)
- \notag\\
-&\hspace{20mm}
- -\sum_{\alpha=p+1}^{m}w_\alpha
-       \sum_{h=0}^{\alpha-p-2}r_{U|V_h}(n,r_0,s_0,\pi)
- -\beta(x)a_{U|V}(n,r_0,s_0,\pi)
+&\hspace{22mm}
+ -\left[\beta(t)-\sum_{\alpha=1}^{p}\bigl(\beta(k_\alpha)+2\bigr)\right]
+       \rho_U(p+1)
+ -\bigl(\beta(y)-\beta(x)\bigr)
  \Bigg]
  \notag\\
 &\quad\times
- \underset{(t,r)}{\overset{(n)}{f}}(\ell_0,\ldots,\ell_n)
+ \underset{(t,r)}{\overset{(n)}{f}}
+ \bigl(k_{\pi(1)},\ldots,k_{\pi(a)},x,
+       k_{\pi(a+1)},\ldots,k_{\pi(a+d-1)},y,
+       k_{\pi(a+d)},\ldots,k_{\pi(n-1)}\bigr)
+ \notag\\
+&\quad\times
  \underset{(y,x)}{\overset{(m-n)}{f}}
  (k_{\pi(n)},\ldots,k_{\pi(m)}),
  \qquad p+1\le s\le m.
  \label{frbc:eq:ecp-c2-output}
 \end{align}
-Every sum with upper limit \(-1\) is zero. In particular,
-the first prefix in the square bracket vanishes for
-\(s=p+1\). The remaining terms then give the value at the
-first endpoint of the output-only component explicitly.
-The formula therefore fixes its additive constant as well
-as all differences along that component. It applies without
-exception for \(0\le p\le m-2\), including the two-output
-component at \(p=m-2\).
-
-The \(b_{2,p}\) in both formulas is the explicit sum
-\eqref{frbc:eq:ep-b2}. All mode sums above are componentwise over
-\(x,y\in\mathbb Z_{\ge0}^2\); all other inputs satisfy the
-support conditions of the preceding section. Thus every sum
-is finite. The \(n=m\) terms include the stated tree
-convention \(f^{(0)}=-1\), and must be retained.
+In particular $\rho_V(0)=0$ supplies the first endpoint
+$s=p+1$ directly. The denominator $W_p$ is strictly positive.
+These formulas include $p=0$ and $p=m-2$, and the $n=m$
+terms retain $f^{(0)}=-1$.
 
 \subsubsection{The full conformal contact}
 
-There is no external endpoint on the other component of
-\(Q_p\), so its successive differences leave one common
-additive constant. The degree-weighted equation from global
-conformal covariance is
+The two orientations of the contracted slots have already
+been combined. Their conformal weights give the simple
+difference $\beta(y)-\beta(x)$ in the last line above.
+The full gauge-plus-matter conformal equation is
 \begin{align}
-&\sum_{\alpha=1}^{m}w_\alpha
+&\sum_{\alpha=1}^{m}\bigl(\beta(k_\alpha)+2\bigr)
  \underset{(t,r)}{\overset{(m)}{c_{2,p;\alpha}}}
  (k_1,\ldots,k_m)
- \notag\\*
+ \notag\\
 &=\beta(t)
  \underset{(t,r)}{\overset{(m)}{b_{2,p}}}(k_1,\ldots,k_m)
- -\frac{48\pi^2}{(m-p)(m-p-1)}
- \sum_{n=1}^{m}
- \sum_{\substack{0\le r_0,s_0\le n\\r_0\ne s_0}}
- \sum_{\pi\in S_m}
+ \notag\\
+&\quad-\frac{16\pi^2(-1)^m}{(m-p)(m-p-1)}
+ \sum_{n=1}^{m}\sum_{d=1}^{n}\sum_{a=0}^{n-d}
+ \sum_{\pi\in S_m}\sum_{S\subseteq L,\,T\subseteq H}
+ (-1)^{a+1+|S|+|T|}\,\omega_{U|V}(W_0)
  \notag\\
 &\quad\times
  \sum_{\substack{x,y\ge0\\
  x+y=(m-n)(1,1)+\sum_{\alpha=n}^{m}k_{\pi(\alpha)}}}
- \beta(x)a_{U|V}(n,r_0,s_0,\pi)
- \underset{(t,r)}{\overset{(n)}{f}}(\ell_0,\ldots,\ell_n)
+\bigl(\beta(y)-\beta(x)\bigr)
+ \notag\\
+&\quad\times
+ \underset{(t,r)}{\overset{(n)}{f}}
+ \bigl(k_{\pi(1)},\ldots,k_{\pi(a)},x,
+       k_{\pi(a+1)},\ldots,k_{\pi(a+d-1)},y,
+       k_{\pi(a+d)},\ldots,k_{\pi(n-1)}\bigr)
+ \notag\\
+&\quad\times
  \underset{(y,x)}{\overset{(m-n)}{f}}
  (k_{\pi(n)},\ldots,k_{\pi(m)}).
  \label{frbc:eq:ecp-conformal}
 \end{align}
-The last term is the full gauge-plus-matter normal-product
-contact. It is included in \eqref{frbc:eq:ep-b1} and
-\eqref{frbc:eq:ecp-c2-output}; no extra contact coefficient must
-be supplied. The denominator $W_p$ in the latter is strictly
-positive by \eqref{frbc:eq:ecp-positive}.
+This contact is included in the formulas. No extra coefficient
+or choice of a local total derivative is to be supplied.
+
+
 
 \subsubsection{Restoring the paper's differentiated first output}
 
@@ -1751,8 +1794,12 @@ Every marked coefficient and the first-output relocation \eqref{frbc:eq:ecp-pape
 
 The corrected $i,j$ definitions reproduce the complete axion
 derivation notes dated 30 November 2026. The $b,c$ definitions
-reproduce Sections~1--5 of the current expanded editor draft;
-its Section~9.7 gives the short general-input closure proof and
+give the same coefficients as Sections~1--5 of the expanded editor draft.
+Reference revision~2 evaluates the insertion-position sums,
+pairs the two contraction orientations, and groups the unit-weight
+translations in the exceptional expression. These exact rearrangements
+reduce the auxiliary notation without changing the coefficients.
+The editor draft's Section~9.7 gives the short general-input closure proof and
 Section~10.5 states the precise conditional theorem. The detailed
 analytic compatibility note gives the full proof and its independent
 audit. Every auxiliary definition needed to \emph{evaluate} the

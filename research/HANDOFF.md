@@ -38,8 +38,8 @@ theory and get coefficients at chosen loop order and labels.
   through three loops (total (3,3)); sl(2) with N_f flavours at two and three loops.
 - Through four loops at the minimal level: full-length chains scale with ν = C_A − T(R), every
   other tensor with λ̂², exactly linearly in N_f (matter scans in sl(2), N_f = 0,1,2,3,4,5,8).
-- Chain coefficients: all orders by reference eq. (5.17) (`kpq.c_K`). Earlier: one loop
-  (t²r¹ − t¹r²)/12; a two-loop closed form found by fitting (`api.c`), which equals (5.17); tables at two and three loops in
+- Chain coefficients: all orders by reference eq. (5.14) (`kpq.c_K`). Earlier: one loop
+  (t²r¹ − t¹r²)/12; a two-loop closed form found by fitting (`api.c`), which equals (5.14); tables at two and three loops in
   `data/c_table.json`. Minimal-level pattern for the full-length chains of c_λ at ((m,0),(0,m)):
   −[(m−2)(m+1)/2 + 2p]/(m+1)! (checked against m = 1,2,3,4,5,7 of the analytic note).
 
@@ -259,12 +259,23 @@ the equation index): every coefficient in the paper's notation, with u^m inside 
 and λ̂² extracted from the product scalars. The user maintains it; it is the best current analytic
 statement and is linked from the top of the main README. `research/checks/reference_formulas.py`
 transcribes its formulas independently and compares them with the package: the path sum (2.10)
-for f, i (4.2), j (4.4)–(4.5) with physical f only, the short b₂,₀ formula (5.16) against the Q₀
+for f, i (4.2), j (4.4)–(4.5) with physical f only, the short b₂,₀ formula (5.5) against the Q₀
 scalar at m = 2..4, and all 38 numbers of its Section 6; everything agrees. Conversion:
 reference product scalars (units u^(m−1), multiplying λ̂²) = −3 × the package's P, Q scalars
 (units u^m, multiplying λ²). The remaining Section 5 formulas are what `assoc/kpq.py` implements
 (equation map in its docstring). Not in the package: the path-sum form of f (the code uses the
-equivalent memoised recursion) and (5.16) (the code uses the general (5.10)).
+equivalent memoised recursion) and (5.5) (the code uses the general b₂,ₚ formula).
+
+**Revision 2 (same day).** Sections 5.3 and 5.5 were rewritten: the sums over insertion positions
+of Z are done in closed form, leaving two weights per contraction, ω (5.6, factorials of descent
+counts) and ρ (5.7, descent counts and two position comparisons); the contact is β(y) − β(x); the
+resonant b₁,ₚ path has at most m − p − 1 loop-lowering steps, with the unit-weight translations
+summed. Equation numbers above are revision 2's. `research/checks/reference_products.py`
+transcribes all of it independently of `kpq.py` and compares with `api.kpq` (counts in its output;
+all equal at two, three and four loops, including the PDF's exceptional example
+b₁,₂⁽⁴⁾ = u³/600). `kpq.py` itself still evaluates the revision-1 form (explicit Z-gap forests via
+integer tables). Revision 2 is the "closed form of the P/Q weights" that was listed as open;
+porting it into `kpq._tables` could remove the gap sums and shrink the tables. Not done.
 
 ## 6. Suggested next steps, in order
 

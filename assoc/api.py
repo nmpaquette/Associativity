@@ -68,12 +68,12 @@ STATUS = {
          "for what is proved and what is checked see STATUS['kpq'].  api.b is only the chain scalar of section 3.2 "
          "(right at one loop); api.b_lambda_minimal2 is the universal minimal two-loop tensor",
     "c": "full simple pole c_lambda = c + lam-hat^2 e at any loop order: api.poles, same status as b.  "
-         "The analytic form at every loop order is api.kpq (ref. (5.17)-(5.26)).  api.c is an older closed "
+         "The analytic form at every loop order is api.kpq (ref. (5.14)-(5.23)).  api.c is an older closed "
          "form of the chain part for m = 1, 2 (m = 2 found by fitting); it equals the K scalars of api.kpq "
          "and is kept for comparison; data/c_table.json tabulates m = 2, 3",
     "kpq": "all-order scalars of the complete J J poles on named tensors: nu x single chain K, lambda^2 x the "
-           "chain products P_p, Q_p (assoc/kpq.py; the formulas of ref. section 5: (5.2), (5.4), (5.10), (5.12), "
-           "(5.15), (5.17)-(5.26)).  Finite sums of f (and the corrected j) with rational weights, no Lie algebra.  Equal to the "
+           "chain products P_p, Q_p (assoc/kpq.py; the formulas of ref. section 5: (5.2), (5.4), (5.8), (5.10), "
+           "(5.13), (5.14)-(5.23)).  Finite sums of f (and the corrected j) with rational weights, no Lie algebra.  Equal to the "
            "direct recursion (api.poles) on every operator coefficient in 101 of 101 cases: sl(2) with N_f = 0, 2, "
            "3, 8 at 2 and 3 loops and N_f = 0, 3 at 4 loops, non-minimal labels and resonant P included; sl(3) "
            "with N_f = 0, 3 at 2 loops, at 3 loops and at the minimal 4-loop level; Sp(2) + 12 fundamentals, "

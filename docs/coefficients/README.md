@@ -1,7 +1,7 @@
 # Closed-form OPE coefficients
 
 **Companion formula reference for Fernández–Paquette, [arXiv:2412.17168](https://arxiv.org/abs/2412.17168).**  
-Reference revision 1 — 6 December 2026.
+Reference revision 2 — 6 December 2026.
 
 This reference collects the gauge kernel $f$, the corrected canonical $i,j$, all tensor families of the total $b_\lambda,c_\lambda$, and the remaining known coefficients expressed through $f$. It retains the paper's component modes, ordered color tensors, invariant forms, pole factors, and hatted axion coupling. Every auxiliary sum and boundary prescription needed to evaluate the formulas is included.
 
@@ -25,15 +25,26 @@ Equation and page numbers below refer to the companion PDF, not the paper. A con
 | Corrected $j^{(m)}$ and degree-one boundary | (4.3)–(4.5) | 9 |
 | Full tensor decomposition of $b_\lambda^{(m)}$ | (5.2) | 10 |
 | Single-chain scalar $b^{(m)}$ | (5.3)–(5.4) | 11 |
-| Product word weights and ordered-list operations | (5.5)–(5.9) | 12–13 |
-| $b_{1,p}^{(m)}$ when $\Delta_p\ne0$ | (5.11)–(5.12) | 14 |
-| $b_{1,p}^{(m)}$ when $\Delta_p=0$ | (5.13)–(5.15) | 15–16 |
-| $b_{2,p}^{(m)}$; shorter $b_{2,0}^{(m)}$ formula | (5.10); (5.16) | 13; 16 |
-| Every derivative mark of the single-chain $c_s^{(m)}$ | (5.17)–(5.18) | 17 |
-| Product tensors and all $c_{1,p;s}^{(m)},c_{2,p;s}^{(m)}$ | (5.19)–(5.24) | 17–20 |
-| Full $c_\lambda^{(m)}$ with the first output differentiated | (5.25)–(5.26) | 20 |
+| Short direct formula for $b_{2,0}^{(m)}$ | (5.5) | 12 |
+| Two numerical weights $\omega,\rho$ and a worked three-loop summand | (5.6)–(5.7) | 13 |
+| Every $b_{2,p}^{(m)}$ | (5.8) | 14 |
+| $b_{1,p}^{(m)}$ when $\Delta_p\ne0$ | (5.9)–(5.10) | 14 |
+| $b_{1,p}^{(m)}$ when $\Delta_p=0$ | (5.11)–(5.13) | 15–16 |
+| Every derivative mark of the single-chain $c_s^{(m)}$ | (5.14)–(5.15) | 17 |
+| Product tensors and all $c_{1,p;s}^{(m)},c_{2,p;s}^{(m)}$ | (5.16)–(5.21) | 17–20 |
+| Full $c_\lambda^{(m)}$ with the first output differentiated | (5.22)–(5.23) | 20 |
 | Evaluation order and scalar/tensor checks | Section 6 | 21–22 |
 | Mathematical scope and paper concordance | Section 7 | 22–23 |
+
+## What changed in revision 2
+
+Section 5.3 now begins with the short $b_{2,0}$ formula. The regular product coefficients are direct sums of $f^{(n)}f^{(m-n)}$ with only two shared rational weights: $\omega$ is a factorial expression in descent counts, and $\rho$ consists of descent counts and two position comparisons. A worked three-loop term shows how to read them.
+
+The insertion-position sums have been evaluated exactly. The separate $e_U,R_{U|V},r_{U|V},a_{U|V}$ definitions and inserted lists $U_h,V_h$ have been eliminated. Pairing the two contraction orientations also reduces the full conformal contact to the explicit factor $\beta(y)-\beta(x)$ in the direct sum. Every outer and inner $f$ argument is displayed.
+
+Section 5.5 uses these same two weights. All $c_{2,p;s}$ are direct $ff$ sums; no substitution of a separate $b_{2,p}$ expression is needed. The $c_{1,p;s}$ formula retains the evaluated $b_{1,p}$ where required, so it continues to apply on the exceptional locus.
+
+For exceptional $b_{1,p}$, the unit-weight translations have been summed explicitly. The remaining path has at most $m-p-1$ steps, each lowering the loop order. When $m-p=1$, there is no remaining path. The two soft orientations of its source also combine into one word and the common factorial weight. This is an exact rearrangement of the established answer; the zero of $\Delta_p$ is still treated by its explicit finite prescription.
 
 ## Essential conventions
 
@@ -78,15 +89,15 @@ Each shifted physical kernel is zero if a physical mode has a negative component
 
 The reference gives the **collected** $b_\lambda,c_\lambda$ and includes their single-chain and both product tensor families. It does not assign a unique value to the original diagrammatic $b/d$ or $c/e$ split, and it does not infer $d=e=0$.
 
-For $c$, the temporary label $s$ marks which output is differentiated; it is not the mode of a third input current. Retain that mark until the final relocation in (5.25)–(5.26), which restores the paper's differentiated-first-output convention. The conformal contact is included. Local total derivatives are retained.
+For $c$, the temporary label $s$ marks which output is differentiated; it is not the mode of a third input current. Retain that mark until the final relocation in (5.22)–(5.23), which restores the paper's differentiated-first-output convention. The conformal contact is included. Local total derivatives are retained.
 
 ## How the finite evaluation works
 
 1. Check the modes and support. Use $f^{(0)}=-1$ on support and the factorial one-loop kernel in (2.4)–(2.5).
 2. For $m\ge1$, evaluate (2.10): every path has exactly $m-1$ transitions and ends at a one-loop kernel, so each term contains exactly $m$ one-loop factors. This is a finite unrolling of the physical gauge recurrence. It does not require the separate Wigner-symbol phase conventions.
 3. Evaluate the corrected $i,j$ and the remaining coefficient families from $f$ using Sections 3–4.
-4. Evaluate the single-chain $b$ and both product families. Use the explicit finite exceptional path when $\Delta_p=0$.
-5. Evaluate every marked $c$ coefficient, including the full conformal contact, and perform the final derivative relocation once.
+4. Evaluate the single-chain $b$ and both product families. The regular products use the two weights in (5.6)–(5.7). When $\Delta_p=0$, use the finite expression with at most $m-p-1$ loop-lowering steps in (5.13).
+5. Evaluate every marked $c$ coefficient using the same two weights, including the full conformal contact, and perform the final derivative relocation once.
 6. Assemble the displayed color tensors and external OPE factors, then collect the output normal products.
 
 The corrected $i,j$ enter the associativity identities underlying the $b,c$ derivation. Their contributions have already been reduced to the known $f$ kernels in the final evaluation formulas. No linear system for unknown $b$ or $c$ remains to be solved at evaluation time.
@@ -98,6 +109,15 @@ The reference uses the paper's simple gauge algebras and self-dual matter repres
 Section 6 provides tree signs, one-loop checks, all-order scalar checks, a complete two-loop tensor example, and a nonminimal two-loop check. The checks include the hatted coupling, product tensor structures, and the multiplicity from relocating derivative marks.
 
 For this reference, the finite all-loop $f$ expression was checked in exact arithmetic on 215 supported cases at $m=1,2,3,4$, using both coordinate lowering orders: **430 exact agreements** with the established scalar evaluator. These checks validate transcription, signs, and normalization; they are not a new proof of the all-order known-sector input identities. The compiled reference was checked for resolved cross-references, embedded fonts, page bounds, and readable equations on all pages.
+
+Revision 2 was additionally checked against the original exact evaluators: 212 regular-$b$ comparisons, 32 final marked-$c$ comparisons, 104 exceptional-source comparisons, and 104 regrouped-path comparisons passed. The insertion-prefix identity was proved by descent counting and independently verified on all anchored permutations for list lengths 2 through 7. A nonzero exceptional example included in the PDF is
+
+$$
+ \underset{((2,3),(3,2))}{\overset{(4)}{b_{1,2}}}\bigl(0,(1,0),0,(0,1)\bigr)
+ =\frac{u^3}{600}.
+$$
+
+This check includes a nonzero contribution from a loop-lowering step. The scope and hatted normalization are unchanged.
 
 ## Build and maintenance
 
@@ -129,11 +149,13 @@ from the reference and nothing else does:
 | $a^*,d^*,e^*,h^*$, (3.11)–(3.14) | inside `Theory.ope` (`assoc/matter.py`) |
 | $i^{(m)}$, (4.2) | `api.i` |
 | $j^{(m)}$, (4.4)–(4.5) | `api.j` |
-| $b$, $b_{1,p}$, $b_{2,p}$, (5.4), (5.10)–(5.15) | `api.kpq(...)['B']`: `'K'`, `'P'[p]`, `'Q'[p]` |
-| $c_s$, $c_{1,p;s}$, $c_{2,p;s}$ at the relocated modes $\mathbf k^{[s]}$, i.e. the terms of (5.26) | `api.kpq(...)['C']`: `'K'[s]`, `'P'[p][s]`, `'Q'[p][s]` |
+| $b$, $b_{1,p}$, $b_{2,p}$, (5.4), (5.8)–(5.13) | `api.kpq(...)['B']`: `'K'`, `'P'[p]`, `'Q'[p]` |
+| $c_s$, $c_{1,p;s}$, $c_{2,p;s}$ at the relocated modes $\mathbf k^{[s]}$, i.e. the terms of (5.23) | `api.kpq(...)['C']`: `'K'[s]`, `'P'[p][s]`, `'Q'[p][s]` |
 | $b_\lambda$, $c_\lambda$ contracted with a chosen theory's tensors | `Theory.poles`, `Theory.ope` |
 
-`research/checks/reference_formulas.py` transcribes (2.10), (4.2), (4.4)–(4.5) and (5.16)
+`research/checks/reference_formulas.py` transcribes (2.10), (4.2), (4.4)–(4.5) and (5.5)
 independently of the package and compares them with it, together with every number in Section 6.
+`research/checks/reference_products.py` does the same for the product formulas (5.6)–(5.13) and
+(5.17)–(5.20), at two to four loops.
 `research/checks/sufficiency.py` checks the complete $JJJ$ Jacobi identity with the Section 5
 values in the engine (levels in the main README).

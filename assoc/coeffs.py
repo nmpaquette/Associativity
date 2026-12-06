@@ -219,7 +219,7 @@ def c_chain(m: int, p: int, t: Pair, r: Pair, ks: tuple[Pair, ...]) -> Fraction:
 
     m = 1 (paper):  c_1 = (t2 r1 - t1 r2)/12.
 
-    Superseded by the all-order formula, reference eq. (5.17) (assoc.kpq.c_K), which it equals.
+    Superseded by the all-order formula, reference eq. (5.14) (assoc.kpq.c_K), which it equals.
 
     m = 2: a closed form FOUND BY FITTING the engine's exact solution (covariant scheme) and
     confirmed on label totals not used in the fit (research/checks/fit_c_two_loop.py; 1084 points):

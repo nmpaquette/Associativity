@@ -20,15 +20,19 @@ known f (and, at one place, the corrected j) with rational weights; no Lie algeb
     coefficients(m, t, r, ks)  ->  {'B': {'K', 'P': {p}, 'Q': {p}}, 'C': {'K': {i}, 'P': {p: {i}}, 'Q': {p: {i}}}}
 
 The formulas are Section 5 of the formula reference (docs/coefficients/): tensor decomposition
-(5.2), single chain b (5.4), word weights (5.5)-(5.9), b_{2,p} (5.10), b_{1,p} (5.12) and, on
-resonance Delta_p = 0, (5.13)-(5.15), chain c (5.17)-(5.18), product c (5.19)-(5.24), relocation
-(5.25)-(5.26).  Units: the reference's scalars contain u^m (chain) or u^(m-1) (products, which
+(5.2), single chain b (5.4), b_{2,p} (5.8), b_{1,p} (5.10) and, on resonance Delta_p = 0,
+(5.11)-(5.13), chain c (5.14)-(5.15), product c (5.16)-(5.21), relocation (5.22)-(5.23) (numbers
+of reference revision 2).  For the products this module evaluates the equivalent earlier form of
+the same coefficients: explicit sums over the positions of the inserted current Z, and unit-weight
+soft translations in the resonant path.  Revision 2 sums those in closed form (weights omega (5.6)
+and rho (5.7)); research/checks/reference_products.py transcribes the revision-2 formulas
+independently and finds them equal to this module.  Units: the reference's scalars contain u^m (chain) or u^(m-1) (products, which
 multiply lam-hat^2); here everything is in units u^m and the products multiply lam^2, so
 
     b_K = u^-m b,   p_p = -(1/3) u^-(m-1) b_{1,p},   q_p = -(1/3) u^-(m-1) b_{2,p},
 
 likewise for c; c_K[i], c_P[p][i], c_Q[p][i] are the reference's c_i, c_{1,p;i}, c_{2,p;i} evaluated
-at the relocated labels k^[i], i.e. the terms of (5.26).  (Original source:
+at the relocated labels k^[i], i.e. the terms of (5.23).  (Original source:
 'research/analytic work/bc_all_orders_scalar_solution_source.zip', re-implemented here on
 assoc.fcoeff.f and assoc.coeffs.bj_covariant.)
 Status: equals the direct recursion of assoc/determine.py on every operator coefficient at the
