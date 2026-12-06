@@ -191,9 +191,12 @@ reconstruction, then exact verification against every equation).
 
 ## Known limitations
 
-- `api.poles` and `api.kpq` return the unique candidate for the full b and c: it is a necessary condition from a
-  subset of the Jacobi identities. Full associativity has been confirmed with the engine only at
-  the levels listed above.
+- `api.poles` and `api.kpq` return the unique candidate for the full b and c: it is derived from a
+  subset of the Jacobi identities. That it satisfies the complete J J J Jacobi identity (every
+  component, every order) has been checked with the engine, not proved: sl(2) with N_f = 0 through
+  five loops, sl(2) with N_f = 3, 8 and sl(3) with N_f = 0, 3 through four loops, Sp(2) + 12,
+  SU(4) + 4 and SO(8) through three loops, at the label totals listed in `research/HANDOFF.md`
+  section 5f (`research/checks/sufficiency.py`). Beyond those levels it is open.
 - The sl(3) runs sample colour components rather than using all of them.
 - The transformation law of the axion towers E, F under the fibre SL(2) is assumed linear.
 - Pure Python: f and the scalar coefficients are fast; large associativity solves take minutes.

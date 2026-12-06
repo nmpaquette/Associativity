@@ -72,7 +72,11 @@ STATUS = {
            "3, 8 at 2 and 3 loops and N_f = 0, 3 at 4 loops, non-minimal labels and resonant P included; sl(3) "
            "with N_f = 0, 3 at 2 loops, at 3 loops and at the minimal 4-loop level; Sp(2) + 12 fundamentals, "
            "SU(4) + 4 flavours and SO(8) at 2 loops (sampled colours).  A unique candidate from necessary "
-           "conditions, like api.poles: not a proof of all Jacobi identities.  The chain (K) scalars use closed "
+           "conditions, like api.poles: not a proof of all Jacobi identities.  Checked sufficient where "
+           "tested (research/checks/sufficiency.py): with these values the complete J J J Jacobi identity "
+           "holds, every component and every order, in sl(2) with N_f = 0 through 5 loops, sl(2) with "
+           "N_f = 3, 8 and sl(3) with N_f = 0, 3 through 4 loops, Sp(2) + 12, SU(4) + 4 and SO(8) through "
+           "3 loops (sl(3) and the last three with sampled colours; label totals in HANDOFF 5f).  The chain (K) scalars use closed "
            "factorial weights and are cheap (eight loops at the minimal level in seconds); the P and Q scalars "
            "use integer diagram-weight tables built once per loop order (0.6 s at 5 loops, ~14 s at 6) and "
            "then take tenths of a second per label set at 5 loops, 1-2 s at 6",

@@ -1,0 +1,48 @@
+Theory(SU(2), nf = 0; axion with lambda^2 = 8; C_A - T(R) = 4); J J J through 2 loops
+  total (4, 4): 1134 triples; non-zero Jacobi coefficients by order: none  [8s]
+  total (4, 5): 1539 triples; non-zero Jacobi coefficients by order: none  [20s]
+  total (5, 5): 2106 triples; non-zero Jacobi coefficients by order: none  [47s]
+PASS
+Theory(SU(2), nf = 0; axion with lambda^2 = 8; C_A - T(R) = 4); J J J through 3 loops
+  total (3, 3): 513 triples; non-zero Jacobi coefficients by order: none  [1s]
+  total (3, 4): 756 triples; non-zero Jacobi coefficients by order: none  [4s]
+  total (4, 4): 1134 triples; non-zero Jacobi coefficients by order: none  [15s]
+  total (4, 5): 1539 triples; non-zero Jacobi coefficients by order: none  [45s]
+  total (5, 5): 2106 triples; non-zero Jacobi coefficients by order: none  [143s]
+PASS
+Theory(SU(2), nf = 0; axion with lambda^2 = 8; C_A - T(R) = 4); J J J through 3 loops; CONTROL: K sector x 11/10
+  total (4, 5): 1539 triples; non-zero Jacobi coefficients by order: {3: 77499}  [48s]
+FAIL (77499 non-zero coefficients)
+Theory(SU(2), nf = 0; axion with lambda^2 = 8; C_A - T(R) = 4); J J J through 3 loops; CONTROL: P sector x 11/10
+  total (4, 5): 1539 triples; non-zero Jacobi coefficients by order: {3: 70621}  [47s]
+FAIL (70621 non-zero coefficients)
+Theory(SU(2), nf = 0; axion with lambda^2 = 8; C_A - T(R) = 4); J J J through 3 loops; CONTROL: Q sector x 11/10
+  total (4, 5): 1539 triples; non-zero Jacobi coefficients by order: {3: 69197}  [47s]
+FAIL (69197 non-zero coefficients)
+Theory(SU(2), nf = 0; axion with lambda^2 = 8; C_A - T(R) = 4); J J J through 4 loops
+  total (4, 4): 1134 triples; non-zero Jacobi coefficients by order: none  [17s]
+  total (4, 5): 1539 triples; non-zero Jacobi coefficients by order: none  [51s]
+  total (5, 5): 2106 triples; non-zero Jacobi coefficients by order: none  [186s]
+PASS
+Theory(SU(2), nf = 0; axion with lambda^2 = 8; C_A - T(R) = 4); J J J through 4 loops; CONTROL: K sector x 11/10
+  total (5, 5): 2106 triples; non-zero Jacobi coefficients by order: {4: 81462}  [193s]
+FAIL (81462 non-zero coefficients)
+Theory(SU(2), nf = 0; axion with lambda^2 = 8; C_A - T(R) = 4); J J J through 4 loops; CONTROL: P sector x 11/10
+  total (5, 5): 2106 triples; non-zero Jacobi coefficients by order: {4: 76444}  [196s]
+FAIL (76444 non-zero coefficients)
+Theory(SU(2), nf = 0; axion with lambda^2 = 8; C_A - T(R) = 4); J J J through 4 loops; CONTROL: Q sector x 11/10
+  total (5, 5): 2106 triples; non-zero Jacobi coefficients by order: {4: 81512}  [205s]
+FAIL (81512 non-zero coefficients)
+Theory(SU(2), nf = 0; axion with lambda^2 = 8; C_A - T(R) = 4); J J J through 5 loops
+  total (5, 5): 2106 triples; non-zero Jacobi coefficients by order: none  [219s]
+  total (5, 6): 2808 triples; non-zero Jacobi coefficients by order: none  [620s]
+PASS
+Theory(SU(2), nf = 0; axion with lambda^2 = 8; C_A - T(R) = 4); J J J through 3 loops
+  total (5, 6): 2808 triples; non-zero Jacobi coefficients by order: none  [393s]
+  total (6, 6): 3753 triples; non-zero Jacobi coefficients by order: none  [1096s]
+PASS
+Theory(SU(2), nf = 0; axion with lambda^2 = 8; C_A - T(R) = 4); J J J through 4 loops
+  total (5, 6): 2808 triples; non-zero Jacobi coefficients by order: none  [627s]
+  total (6, 6): 3753 triples; non-zero Jacobi coefficients by order: none  [2494s]
+PASS
+DONE

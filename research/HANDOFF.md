@@ -107,8 +107,9 @@ To do:
 
 ## 4. Broader open work
 
-- **Proof status.** `api.poles` and the analytic formulas are necessary conditions. Full Jacobi
-  is confirmed only at the levels in §1. Higher loops, higher labels, N ≥ 4 are open.
+- **Proof status.** `api.poles` and the analytic formulas are necessary conditions. That they are
+  also sufficient for J J J is checked, not proved, at the levels of §5f (through five loops in
+  sl(2)). Higher loops and labels are open; so is a proof.
 - **g, h, k, l** beyond low order are tested only indirectly (consistency of the b, c solves).
 - **Closed forms.** c at two loops is fitted, not derived; three loops and up are computed, not
   closed-form (the new all-orders note may settle this — benchmark it first).
@@ -206,6 +207,43 @@ once (185 MB) then 0.7-2 s per label set (not practical before). What is left at
 split between the resonant soft path and filling the diagram vectors for the m relocated label
 sets of the simple pole (these are permutations of one vector; not exploited). Tables could be
 cached on disk; not done. A closed form of the weights (as found for the chain) is not known.
+
+## 5f. Sufficiency check (2026-12-05)
+
+`research/checks/sufficiency.py` puts the K/P/Q values of b and c into the OPE table at every
+order 2..m (`Theory._det.P(m + 1)`) and evaluates the complete J J J Jacobi identity, all
+components (p, q), all orders <= m, for every label triple t + r + s = T (one ordering,
+t <= r <= s; `--all-orderings` for the rest). The formulas were derived from the (1,1) and (1,2)
+components with one unit label, so everything else here is a test. b and c enter no other Jacobi
+triple. Result: no non-zero coefficient anywhere.
+
+| Theory | loops | label totals T | colours |
+|---|---|---|---|
+| SU(2), axion only | 2 | (2,2) (2,3) (3,3) (4,4) (4,5) (5,5) | all |
+| | 3 | (3,3) (3,4) (4,4) (4,5) (5,5) (5,6) (6,6) | all |
+| | 4 | (4,4) (4,5) (5,5) (5,6) (6,6) | all |
+| | 5 | (5,5) (5,6) | all |
+| SU(2), N_f = 3 (+ axion) | 2, 3 | (3,3) (4,4) (4,5) | all |
+| | 4 | (4,4) (4,5) (5,5) | all |
+| SU(2), N_f = 8 (no axion) | 2, 3 | (3,3) (4,4) (4,5) | all |
+| | 4 | (4,4) (4,5) (5,5) | all |
+| SU(3), axion only | 2 | (3,3) (3,4) (4,4) | 40 sampled per label triple |
+| | 3 | (3,3) (3,4) (4,4) (4,5) | 40 sampled |
+| | 4 | (4,4) (4,5) | 20 sampled |
+| SU(3), N_f = 3 (+ axion) | 2, 3 | (3,3) (3,4) (4,4) | 40 sampled |
+| | 4 | (4,4) (4,5) | 20 sampled |
+| Sp(2) + 12, SU(4) + 4, SO(8) | 2, 3 | (3,3) (3,4) | 12 sampled |
+
+Negative controls (`--break K|P|Q` scales one sector of the order-m formula by 11/10): 7,000 to
+81,000 non-zero coefficients, all at order m, in SU(2) (N_f = 0, 3, 8) at three and four loops,
+SU(3) at three loops, and the P sector of the three other families. The K control passes in
+SU(3) with N_f = 3, as it must: C_A - T(R) = 0 there, so the K sector is absent. (The control
+has to patch `kpq._coefficients`, which `operators` calls; patching `coefficients` does nothing.)
+
+Limits: sampled colours outside SU(2); one label ordering; the top label totals at four and
+five loops are the first one or two levels where the order-m poles appear. Not a proof. Logs:
+`research/engine/log_sufficiency_*.txt`. Longest runs: SU(3) N_f = 3, four loops, (4,5): 55 min;
+SU(2) four loops (6,6): 42 min.
 
 ## 6. Suggested next steps, in order
 
