@@ -141,16 +141,27 @@ Worked examples, each run as `PYTHONPATH=. python examples/NAME.py` from the rep
 
 ## Conventions
 
-- **Units.** Every value is a rational number in units of u^m, u = 1/(16π²):
-  paper value = returned value × (16π²)^(−m). `api.to_float(value, m)` converts.
-- **Labels.** t = (t¹, t²) with non-negative integers; `ks` is a tuple of such pairs.
-  For f, the first subscript is the label of J̃ and the second that of J.
-- **Colour tensors.** K^{d₁…dₙ}_{ab} is the chain of paper eq. (3.14), with K^d_{ab} = −f_ab^d and
-  the empty chain −K_ab; tree level is the m = 0 member of every family, with f⁽⁰⁾ = −1.
-  The chain products P_p, Q_p are defined under [Quick start](#quick-start) (paper eq. (3.16)).
-- **λ̂.** λ̂² = −λ²/(48π²), with Tr_adj X⁴ − Tr_R X⁴ = λ² (tr_fund X²)².
-- The table at the top of `assoc/api.py` lists, for each coefficient, the colour tensor,
-  the operator and the power of ħ it multiplies.
+**Units.** Every returned value is an exact rational with the loop factor removed. With
+u = 1/(16π²) and m the loop order:
+
+| Returned value | Paper's value |
+|---|---|
+| any coefficient, except the line below | value × uᵐ  (`api.to_float(value, m)`) |
+| a scalar on P_p or Q_p: the P and Q entries of `api.kpq`, shown as `lam^2 * (value)` by `terms` | b₁,ₚ, b₂,ₚ, c₁,ₚ;ₛ, c₂,ₚ;ₛ = value × (−3 uᵐ⁻¹) |
+
+The second line is there because the code writes these terms as λ² × value × uᵐ, while the paper
+writes them as λ̂² × scalar, with λ̂² = −λ²u/3. The two are the same operator coefficient. Here λ²
+is defined by Tr_adj X⁴ − Tr_R X⁴ = λ² (tr_fund X²)², paper eq. (2.10).
+
+**Labels.** t = (t¹, t²) with non-negative integers; `ks` is a tuple of such pairs. For f, the
+first subscript is the label of J̃ and the second that of J.
+
+**Colour tensors.** K^{d₁…dₙ}_{ab} is the chain of paper eq. (3.14), with K^d_{ab} = −f_ab^d and
+the empty chain −K_ab. The chain products P_p, Q_p are defined under [Quick start](#quick-start).
+Tree level is the m = 0 member of every family, with f⁽⁰⁾ = −1.
+
+**Everything else.** The table at the top of `assoc/api.py` lists, for each coefficient, the
+colour tensor, the operator and the power of ħ it multiplies.
 
 ## Status of the coefficients
 
