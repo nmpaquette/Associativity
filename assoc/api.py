@@ -72,9 +72,8 @@ STATUS = {
     "kpq": "ref. section 5: the complete double pole b and simple pole c of J J at any loop order, for any "
            "simple gauge algebra and anomaly-free matter content, as scalars multiplying nu = C_A - T(R) on "
            "the chain K and lambda^2 on the chain products P_p, Q_p.  Finite sums of f with rational weights; "
-           "no Lie algebra enters.  The reference (section 7) states a conditional theorem: given the "
-           "identities of f, of the matter coefficients and of i, j, these poles satisfy associativity for "
-           "every label of the third current; its derivation is not in this repository.  Checked here in "
+           "no Lie algebra enters.  Derived in Appendix B.6 of the paper.  The scalars are ordered "
+           "representatives (only the collected operators are unique).  Checked here in "
            "three ways.  (1) research/checks/reference_formulas.py and reference_products.py transcribe the "
            "reference's formulas independently and agree with this code through four loops.  (2) The values "
            "equal the direct recursion 'poles' on every operator coefficient compared (tests/test_kpq.py; "
@@ -167,7 +166,7 @@ def l(m: int, t: Pair, r: Pair, ks) -> Fraction:
 _DET = {}
 
 
-def kpq(m: int, t: Pair, r: Pair, ks, lower_first: int = 0) -> dict:
+def kpq(m: int, t: Pair, r: Pair, ks) -> dict:
     """Every scalar of the complete J J poles at (m, t, r, k_1..k_m) on the named tensors K, P_p, Q_p:
 
         {'B': {'K': b_K, 'P': {p: p_p}, 'Q': {p: q_p}},                     double pole
@@ -177,7 +176,7 @@ def kpq(m: int, t: Pair, r: Pair, ks, lower_first: int = 0) -> dict:
     conventions are in assoc/kpq.py, the status in STATUS['kpq'].  Valid for any simple gauge algebra
     and anomaly-free matter content; assoc.theory.Theory assembles the operators."""
     from .kpq import coefficients
-    return coefficients(m, t, r, ks, lower_first)
+    return coefficients(m, t, r, ks)
 
 
 def poles(algebra, m: int, t: Pair, r: Pair, a: int, e: int, nf: int = 0, lam_sq=None) -> dict:

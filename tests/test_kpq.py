@@ -40,7 +40,7 @@ def test_kpq_values():
 
 def test_kpq_chain_against_reference():
     """The K sector as evaluated (closed factorial weights, one pass: _chain_core) against a direct
-    transcription of reference eqs. (5.4), (5.14)-(5.15), research/checks/reference_formulas.py."""
+    transcription of reference eqs. (5.4), (5.10)-(5.11), research/checks/reference_formulas.py."""
     import reference_formulas as ref
     pts = 0
     for m, t, r in ((2, (3, 1), (2, 3)), (3, (3, 1), (1, 3)), (3, (3, 2), (1, 3)), (4, (4, 1), (0, 4))):
@@ -56,14 +56,14 @@ def test_kpq_chain_against_reference():
 
 
 def test_kpq_products_against_reference():
-    """The P, Q sectors as evaluated (paired contractions, integer weight tables) against a direct
-    transcription of reference eqs. (5.6)-(5.21), research/checks/reference_products.py; includes
-    exceptional (Delta_p = 0) P scalars.  The full comparison is that script itself."""
+    """The P, Q sectors as evaluated (products of two j's; paired contractions with integer weight
+    tables) against a direct transcription of reference eqs. (5.6)-(5.17),
+    research/checks/reference_products.py.  The full comparison is that script itself."""
     import random
     import reference_products as ref
     rnd = random.Random(7)
     assert kpq._tables(3)[0][(kpq._q_forest(3, 1), 0, 2)][0] == 3 * 2 * 1 * 3      # 3 (|U|-1)! (|V|-1)! |U|
-    n = exc = 0
+    n = 0
     for m, t, r, k in ((2, (2, 2), (3, 1), 4), (2, (2, 1), (1, 2), 2), (3, (3, 1), (2, 3), 3), (3, (2, 2), (2, 2), 2)):
         allks = list(compositions((t[0] + r[0] - m, t[1] + r[1] - m), m))
         for ks in rnd.sample(allks, min(k, len(allks))):
@@ -72,7 +72,6 @@ def test_kpq_products_against_reference():
                 assert ref.b2(m, p, t, r, ks) == -3 * got['B']['Q'][p], (m, t, r, ks, p)
             for p in range(1, m):
                 assert ref.b1(m, p, t, r, ks) == -3 * got['B']['P'][p], (m, t, r, ks, p)
-                exc += ref.delta(p, t, ks) == 0
             for s in range(1, m + 1):
                 rel = ref.relocate(ks, s)
                 for p in range(1, m):
@@ -80,23 +79,10 @@ def test_kpq_products_against_reference():
                 for p in range(m - 1):
                     assert ref.c2(m, p, s, t, r, rel) == -3 * got['C']['Q'][p][s], (m, t, r, ks, p, s)
             n += 1
-    assert exc > 0
-    Zr = (0, 0)
-    assert -3 * api.kpq(4, (2, 3), (3, 2), (Zr, (1, 0), Zr, (0, 1)))['B']['P'][2] == Fr(1, 600)
-    print(f"ok test_kpq_products_against_reference ({n} label sets, {exc} exceptional P scalars; the quoted b_(1,2)^(4) = 1/600)")
-
-
-def test_kpq_resonant_soft_choice():
-    """At resonant P the soft-path value is used; it must not depend on the lowering direction."""
-    res = tot = 0
-    for m, t, r in ((2, (2, 1), (1, 2)), (2, (3, 1), (2, 3)), (3, (3, 1), (1, 3)), (3, (2, 2), (2, 2))):
-        for ks in compositions((t[0] + r[0] - m, t[1] + r[1] - m), m):
-            assert kpq.coefficients(m, t, r, ks, 0) == kpq.coefficients(m, t, r, ks, 1)
-            for p in range(1, m):
-                tot += 1
-                res += kpq._p_direct(m, t, r, ks, kpq._p_forest(m, p)) is None
-    assert res > 0
-    print(f"ok test_kpq_resonant_soft_choice ({res} resonant of {tot} P scalars)")
+    Zr, E1, E2 = (0, 0), (1, 0), (0, 1)
+    t, r = (4, 0), (0, 4)                                            # the example below reference eq. (5.9)
+    assert -3 * (api.kpq(3, t, r, (Zr, E1, E2))['B']['P'][1] - api.kpq(3, t, r, (Zr, E2, E1))['B']['P'][1]) == Fr(-1, 2)
+    print(f"ok test_kpq_products_against_reference ({n} label sets)")
 
 
 def test_kpq_equals_recursion():

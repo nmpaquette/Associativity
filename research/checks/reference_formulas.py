@@ -130,7 +130,7 @@ def b20_ref(m, t, r, ks):                                       # (5.5), in unit
     return tot / (m * (m - 1) ** 2)
 
 
-def chain_ref(m, t, r, ks):                                     # (5.3)-(5.4) and (5.14)-(5.15)
+def chain_ref(m, t, r, ks):                                     # (5.3)-(5.4) and (5.10)-(5.11)
     """Single-chain b and the marked c_1..c_m, in units u^m: returns (b, [c_1, ..., c_m])."""
     b, c = Fr(0), [Fr(0)] * m
     for n in range(1, m + 1):
@@ -163,7 +163,7 @@ def chain_ref(m, t, r, ks):                                     # (5.3)-(5.4) an
                             v = wb
                         elif h > L:
                             continue
-                        else:                                            # (5.15)
+                        else:                                            # (5.11)
                             br = 1 + (pos[h] < d) - 2 * (pos[L] < d) + 2 * sum(desc[h - 1:])
                             v = Fr(sign * factorial(N) * factorial(L - N), factorial(L + 2)) * (
                                 2 * (L - h + 1) * (N + 1) - (L + 2) * br)
@@ -171,7 +171,7 @@ def chain_ref(m, t, r, ks):                                     # (5.3)-(5.4) an
     return b, c
 
 
-def relocate(ks, s):                                            # k^[s] of (5.22)
+def relocate(ks, s):                                            # k^[s] of (5.18)
     return ks[1:s] + (ks[0],) + ks[s:]
 
 
@@ -246,7 +246,7 @@ def main():
                     n += 1 + m
                     w += chain_ref(m, t, r, ks)[0] != got['B']['K']
                     w += sum(chain_ref(m, t, r, relocate(ks, s))[1][s - 1] != got['C']['K'][s] for s in range(1, m + 1))
-    check("single chain: b (5.4) and marked c_s (5.14)-(5.15) = api.kpq K, m = 1..4", n, w)
+    check("single chain: b (5.4) and marked c_s (5.10)-(5.11) = api.kpq K, m = 1..4", n, w)
 
     Z = (0, 0)
     vals = [

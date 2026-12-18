@@ -24,7 +24,7 @@ A term is a dict
                colour is 'd' (adjoint index), 'i' (matter index) or None
 
 Tensors:  K^{d_1..d_n}_{ab} = the chain of paper eq. (3.14);  J^{d_1..d_n}_b = K^{d_1 e} K^{d_2..d_n}_{eb};
-P_p, Q_p = the chain products of assoc/kpq.py;  G = the mixed gauge/matter chain of paper eq. (3.15).
+P_p, Q_p = the chain products of assoc/kpq.py;  G = the mixed gauge/matter chain given below paper eq. (3.15).
 Sums over output labels are over ORDERED label lists: every term returned is to be added as it
 stands, with no symmetry factor.
 """

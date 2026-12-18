@@ -14,15 +14,15 @@ The quick regression tests are in `tests/`; logs of the long runs are in `resear
 
 | Script | What it does |
 |---|---|
-| `reference_formulas.py` | transcribes the reference's formulas independently of the package and compares: f path sum (2.10), i (4.2), j (4.4)–(4.5), single-chain b (5.4) and c_s (5.14)–(5.15), short b₂,₀ (5.5), and every number of Section 6 |
-| `reference_products.py` | the same for the product families: the weights ω (5.6) and ρ (5.7), b₂,ₚ (5.8), b₁,ₚ (5.10) and its Δ_p = 0 case (5.11)–(5.13), c₁,ₚ;ₛ and c₂,ₚ;ₛ (5.16)–(5.21); optional argument: highest loop order (default 4) |
+| `reference_formulas.py` | transcribes the reference's formulas independently of the package and compares: f path sum (2.10), i (4.2), j (4.4)–(4.5), single-chain b (5.4) and c_s (5.10)–(5.11), short b₂,₀ (5.5), and every number of Section 6 |
+| `reference_products.py` | the same for the product families: the weights ω (5.6) and ρ (5.7), b₂,ₚ (5.8), b₁,ₚ (5.9), c₁,ₚ;ₛ and c₂,ₚ;ₛ (5.13)–(5.16); optional argument: highest loop order (default 4) |
 
 ## Associativity of the complete J J poles
 
 | Script | What it does |
 |---|---|
 | `sufficiency.py` | puts the K, P, Q values of b, c into the OPE table and evaluates the complete J J J Jacobi identity, all components and all orders; `--break K\|P\|Q` is the negative control |
-| `consistency_scan.py` | identities behind the formulas at chosen loop orders and labels: chain Ward identity, P sector at and away from Δ_p = 0, operator skew-symmetry, fibre-SL(2) covariance, formula = recursion |
+| `consistency_scan.py` | identities behind the formulas at chosen loop orders and labels: chain Ward identity, operator skew-symmetry, fibre-SL(2) covariance, formula = recursion |
 | `determine_validate.py` | the direct recursion (`assoc/determine.py`) against exact solutions of the complete J J J + covariance systems |
 | `validate_family.py`, `validate_family_two_loop.py` | Sp, SO and SU(N ≥ 4): one-loop associativity on sampled colours; two-loop compatibility with controls that fail for anomalous matter content |
 

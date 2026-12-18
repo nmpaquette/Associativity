@@ -40,13 +40,13 @@ the chain products P_p and Q_p, multiplying λ². The code reaches them by three
    Jacobi identity at given label totals together with fibre-SL(2) covariance, and solve exactly.
    Slow, but it assumes nothing about the form of the answer.
 
-### What the reference proves
+### Where the formulas come from
 
-Section 7 of the reference states a conditional theorem: given the identities of the known
-sectors (those of f, of the matter coefficients and of i, j), the collected b_λ, c_λ satisfy the
-associativity equations for every label of the third current, and are unique once the known
-sectors and the one-loop normalisation are fixed. Not all of those input identities are proved at
-every loop order. The derivation is in longer notes that are not in this repository.
+They are derived in Appendix B.6 of the paper, which also explains why the collected b_λ, c_λ are
+unique once the other coefficients and the one-loop normalisation are fixed. The reference writes
+the same formulas with every sum and weight explicit. The scalars it lists are ordered
+representatives: individual values can be redistributed among output orderings, and only the
+operators, after the commuting outputs are collected, are unique.
 
 ### What the code checks
 
@@ -59,13 +59,12 @@ package, and compare.
 | f path sum (2.10) | 1–3 | 159 | equal |
 | i (4.2) | 0–2 | 236 | equal |
 | j (4.4)–(4.5) | 0–2 | 511 | equal |
-| single-chain b (5.4) and c_s (5.14)–(5.15) | 1–4 | 1,060 | equal |
+| single-chain b (5.4) and c_s (5.10)–(5.11) | 1–4 | 1,060 | equal |
 | short b₂,₀ (5.5) | 2–4 | 329 | equal |
 | b₂,ₚ (5.8) | 2–4 | 1,383 | equal |
-| b₁,ₚ, Δ_p ≠ 0 (5.10) | 2–4 | 1,120 | equal |
-| b₁,ₚ, Δ_p = 0 (5.11)–(5.13) | 2–4 | 263 (114 non-zero) | equal |
-| c₁,ₚ;ₛ and c₂,ₚ;ₛ (5.16)–(5.21) | 2–4 | 7,948 | equal |
-| every number quoted in Section 6, and b₁,₂⁽⁴⁾ = u³/600 | | 39 | equal |
+| b₁,ₚ (5.9) | 2–4 | 1,383 | equal |
+| c₁,ₚ;ₛ and c₂,ₚ;ₛ (5.13)–(5.16) | 2–4 | 7,948 | equal |
+| every number quoted in Section 6, and the example below (5.9) | | 39 | equal |
 
 **Formulas = direct recursion**, operator coefficient by operator coefficient: 379 coefficients
 through three loops in sl(2) with N_f = 0, 2, 3, 8 and in sl(3) (`tests/test_kpq.py`), and 378
@@ -105,8 +104,7 @@ four and five loops the label totals are the first one or two levels where the o
 appear. It is strong evidence, not a proof.
 
 **Identities behind the derivation** (`consistency_scan.py`): the chain Ward identity at general
-labels (27 of 27 cases, two to six loops), the P sector at and away from Δ_p = 0 with both
-lowering directions (27 of 27, two to six loops), and operator skew-symmetry and fibre-SL(2)
+labels (27 of 27 cases, two to six loops), and operator skew-symmetry and fibre-SL(2)
 covariance of the assembled poles (80 of 80: sl(2) and sl(3) through five loops, Sp(2) and SO(8)
 at three).
 
@@ -132,8 +130,8 @@ colour pairs.
 
 ## Open
 
-- **A proof at all orders** that does not rest on unproved known-sector identities. In code,
-  sufficiency is tested only at the levels in the table above.
+- **Sufficiency beyond the tested levels.** In code, the complete J J J Jacobi identity is tested
+  only at the levels in the table above.
 - **g, h₁, h₂, k, l beyond one loop** are tested only indirectly, through the J J J identities in
   which they appear.
 - **The split of b_λ into b and d, and of c_λ into c and e.** Only the totals are determined. A

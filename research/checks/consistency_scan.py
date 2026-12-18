@@ -1,23 +1,20 @@
 """Higher-loop scan of compatibility identities behind the K, P, Q formulas.
 
-The K, P, Q scalars of assoc/kpq.py are determined by a subset of the associativity equations.
-Their derivation relies on identities that are not all proved at every loop order (see
-docs/status.md).  This script tests them, and two operator-level necessary conditions, exactly, at
-chosen loop orders and labels:
+The K, P, Q scalars of assoc/kpq.py are determined by a subset of the associativity equations
+(paper, Appendix B.6).  This script tests, exactly and at chosen loop orders and labels, an
+identity used along the way and three operator-level necessary conditions:
 
   ward    chain conformal (Ward) identity at general labels:
               sum_i (beta(k_i) + 2) gamma_i - beta(t) b_K = a_K^conf
           a_K^conf is built here as the quadratic-trace analogue of the product contact; the same
           construction's sources reproduce b_K and every gamma_i (checked first), which fixes its
           normalisation.
-  soft    P sector: the resonant Ward numerator vanishes; off resonance the soft-path value equals
-          the Ward quotient; both soft lowering choices agree.
   skew    operator skew-symmetry of the assembled poles:  B_ba(r,t) = B_ab(t,r),
           C_ba(r,t) = -C_ab(t,r) + d B_ab(t,r)          (all three tensor families together)
   cov     fibre-SL(2) covariance of the assembled poles under D+ and D-.
   rec     formula = direct recursion (assoc/determine.py) at the given level.
 
-    PYTHONPATH=. python3 research/checks/consistency_scan.py ward:3:3,1:1,3 soft:4:4,1:0,4 skew:sl:2:3:3:3,1:1,3 ...
+    PYTHONPATH=. python3 research/checks/consistency_scan.py ward:3:3,1:1,3 skew:sl:2:3:3:3,1:1,3 ...
     (theory fields for skew/cov/rec:  family:N:nf:m:t:r[:pairs])
 """
 import random
@@ -135,23 +132,6 @@ def ward(m, t, r, check_sources=True):
     return f"{n} label sets, contact non-zero in {nz}"
 
 
-# --------------------------------------------------------------------- P sector
-def soft(m, t, r):
-    tot = res = 0
-    for ks in compositions((t[0] + r[0] - m, t[1] + r[1] - m), m):
-        for p in range(1, m):
-            direct = kpq._p_direct(m, t, r, ks, kpq._p_forest(m, p))      # raises if a resonant numerator is non-zero
-            paths = [kpq._p_word(t, r, ks[:p], ks[p:], first) / (p * (m - p)) for first in (0, 1)]
-            assert paths[0] == paths[1], ("soft choices differ", m, p, t, r, ks, paths)
-            tot += 1
-            if direct is None:
-                res += 1
-            else:
-                assert Fr((-1) ** m, p * (m - p)) * direct == paths[0], ("soft path != Ward quotient", m, p, t, r, ks)
-        assert kpq.coefficients(m, t, r, ks, 0) == kpq.coefficients(m, t, r, ks, 1)
-    return f"{tot} P scalars, {res} resonant"
-
-
 # ------------------------------------------------------------- operator level
 def _theory(fam, N, nf):
     from assoc.theory import Theory
@@ -241,8 +221,8 @@ def run(case):
     f = case.split(':')
     t0 = time.time()
     try:
-        if f[0] in ('ward', 'soft'):
-            msg = {'ward': ward, 'soft': soft}[f[0]](int(f[1]), _lab(f[2]), _lab(f[3]))
+        if f[0] == 'ward':
+            msg = ward(int(f[1]), _lab(f[2]), _lab(f[3]))
         else:
             T = _theory(f[1], f[2], f[3])
             msg = {'skew': skew, 'cov': cov, 'rec': rec}[f[0]](T, int(f[4]), _lab(f[5]), _lab(f[6]),

@@ -1,8 +1,7 @@
 """Sufficiency test of the all-order b, c formulas (assoc/kpq.py): complete J J J Jacobi identities.
 
-The K, P, Q scalars were obtained from necessary conditions: the (1,1) and (1,2) components of
-J_a[t] J_b[v] J_c[eps] with eps a unit label, the Jt-only part at top order (assoc/determine.py),
-plus Ward and soft identities.  Here the formula values are put into the full OPE table and EVERY
+The K, P, Q scalars are derived from a subset of the associativity equations (paper, Appendix
+B.6; assoc/determine.py solves a similar subset numerically).  Here the formula values are put into the full OPE table and EVERY
 component (p, q) of the Jacobi identity of three J's is evaluated, at every order <= m, for general
 labels t + r + s = T (no unit label required).  J J J is the only family of triples in which b, c
 enter (Jt-only terms have regular OPE with Jt, E, F and matter fields act on them trivially).
@@ -37,8 +36,8 @@ rnd = random.Random(ns.seed)
 
 if ns.brk:
     orig = kpq._coefficients                      # the function kpq.operators calls
-    def broken(n, t, r, ks, lower_first):
-        res = orig(n, t, r, ks, lower_first)
+    def broken(n, t, r, ks):
+        res = orig(n, t, r, ks)
         if n != m:
             return res
         scale = lambda x: {k: scale(v) for k, v in x.items()} if isinstance(x, dict) else x * Fr(11, 10)

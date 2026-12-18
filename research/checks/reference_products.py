@@ -1,11 +1,12 @@
-"""Section 5.3 and 5.5 of the formula reference (revision 2) against the package.
+"""Sections 5.3 and 5.5 of the formula reference against the package.
 
 The product scalars b_{1,p}, b_{2,p}, c_{1,p;s}, c_{2,p;s} are transcribed here from the reference
-(docs/coefficients/closed_form_coefficients_reference.pdf) with its two weights omega (5.6) and
-rho (5.7), independently of assoc/kpq.py, and compared with api.kpq:
+(docs/coefficients/closed_form_coefficients_reference.pdf), independently of assoc/kpq.py, and
+compared with api.kpq:
 
-    regular      b_{2,p} (5.8), b_{1,p} (5.10), c_{1,p;s} (5.17), c_{2,p;s} (5.19), (5.20)
-    exceptional  b_{1,p} at Delta_p = 0: source (5.11), transitions (5.12), sum (5.13)
+    b_{2,p} (5.8)          from f f sums with the two weights omega (5.6) and rho (5.7)
+    b_{1,p} (5.9)          a product of two j's
+    c_{1,p;s} (5.13)       c_{2,p;s} (5.15), (5.16)
 
 Units: a reference product scalar X (order u^(m-1), multiplying lam-hat^2) is -3 times the
 package's scalar; the package's C entries are the reference's c at the relocated labels k^[s].
@@ -17,10 +18,11 @@ import time
 from fractions import Fraction as Fr
 from functools import lru_cache
 from itertools import combinations, permutations
-from math import factorial
+from math import comb, factorial
 
 from assoc import api
 from assoc.fcoeff import f as _f
+from reference_formulas import j_ref
 
 E1, E2, ONE = (1, 0), (0, 1), (1, 1)
 add = lambda x, y: (x[0] + y[0], x[1] + y[1])
@@ -152,23 +154,24 @@ def b2(m, p, t, r, ks):                                         # (5.8)
     return -Fr((-1) ** m, (m - p) * (m - p - 1)) * regular(m, t, r, ks, U, V, lambda w0, wU, wV: (wU[p + 1], 0))
 
 
-def delta(p, t, ks):                                            # (5.9)
-    return beta(t) - sum(beta(k) + 2 for k in ks[:p])
+def b1(m, p, t, r, ks):                                         # (5.9)
+    head, tail = ks[:p], ks[p:]
+    total = add(msum(head), mul(p, ONE))                        # l + v
+    tot = Fr(0)
+    for l0 in range(min(t[0], total[0]) + 1):
+        for l1 in range(min(t[1], total[1]) + 1):
+            l = (l0, l1)
+            v = sub(total, l)
+            tl, rv = sub(t, l), sub(r, v)
+            if not ok(rv) or beta(v) == 0 or beta(tl) == 0:      # there is no E[0,0]
+                continue
+            w = Fr(comb(t[0], l[0]) * comb(t[1], l[1]), comb(beta(t), beta(l))) \
+                * Fr(comb(r[0], v[0]) * comb(r[1], v[1]), comb(beta(r), beta(v)))
+            tot += w * j_ref(p - 1, v, l, head) * j_ref(m - p - 1, tl, rv, tail)
+    return tot
 
 
-def b1(m, p, t, r, ks):
-    D = delta(p, t, ks)
-    if D == 0:
-        return b1_exceptional(m, p, t, r, ks)
-    U, V = lists1(m, p)                                         # (5.10)
-    def bracket(w0, wU, wV):
-        c0 = sum((beta(ks[p - al]) + 2) * wU[al] for al in range(1, p + 1))
-        c0 += sum((beta(ks[m - al]) + 2) * wV[al] for al in range(1, m - p + 1))
-        return c0, w0
-    return regular(m, t, r, ks, U, V, bracket) / (p * (m - p) * D)
-
-
-def c1(m, p, s, t, r, ks):                                      # (5.17)
+def c1(m, p, s, t, r, ks):                                      # (5.13)
     U, V = lists1(m, p)
     pick = (lambda w0, wU, wV: (wU[p - s + 1], 0)) if s <= p else (lambda w0, wU, wV: (wV[m - s + 1], 0))
     return (b1(m, p, t, r, ks) if s <= p else 0) + regular(m, t, r, ks, U, V, pick) / (p * (m - p))
@@ -177,9 +180,9 @@ def c1(m, p, s, t, r, ks):                                      # (5.17)
 def c2(m, p, s, t, r, ks):
     U, V = lists2(m, p)
     pre = Fr((-1) ** m, (m - p) * (m - p - 1))
-    if s <= p:                                                  # (5.19)
+    if s <= p:                                                  # (5.15)
         return pre * regular(m, t, r, ks, U, V, lambda w0, wU, wV: (wU[s] - wU[p + 1], 0))
-    w = [beta(k) + 2 for k in ks]                               # (5.20)
+    w = [beta(k) + 2 for k in ks]                               # (5.16)
     Wp = sum(w[p:])
     def bracket(w0, wU, wV):
         c0 = Wp * (wV[s - p - 1] if s - p - 1 else 0)
@@ -188,121 +191,6 @@ def c2(m, p, s, t, r, ks):
         c0 -= (beta(t) - sum(w[:p])) * wU[p + 1]
         return c0, -w0
     return pre / Wp * regular(m, t, r, ks, U, V, bracket)
-
-
-# ------------------------------------------------------------------ exceptional b_{1,p}
-def lowering(r):
-    return E1 if r[0] > 0 else E2
-
-
-@lru_cache(None)
-def source_weights(mp, p):
-    """(placement, n, d, pi, signed omega, signed omega * (D_J + 1)/(b - D_J)) for the source (5.11)"""
-    b = mp - p
-    I = (A,) + tuple(range(p, 0, -1))
-    J = (B, Z) + tuple(range(mp, p, -1))
-    out = []
-    for C, D in ((B, A), (A, B)):
-        for n in range(mp):
-            for d in range(n + 1):
-                for pi in permutations(range(1, mp + 1)):
-                    L, H, Y = list(pi[:d]), list(pi[d:n]), list(pi[n:])
-                    w0 = w1 = Fr(0)
-                    for LS, LSc in subsets(L):
-                        W = LS[::-1] + [C] + LSc + Y[::-1] + [D, Z] + H[::-1]
-                        om = (-1) ** (d + len(LS)) * omega(W, I, J)
-                        w0 += om
-                        if D == B:
-                            DJ = descents(W, J)
-                            w1 += om * Fr(DJ + 1, b - DJ)
-                    if w0 or w1:
-                        out.append((D, n, d, pi, w0, w1))
-    return out
-
-
-@lru_cache(None)
-def source(t, r, imodes, jmodes):                               # (5.11)
-    p, b = len(imodes), len(jmodes)
-    mp = p + b
-    ks = imodes + jmodes
-    eps = lowering(r)
-    v = sub(r, eps)
-    if not ok(v, *ks):
-        return Fr(0)
-    kk = lambda seq: tuple(ks[i - 1] for i in seq)
-    tot = Fr(0)
-    for D, n, d, pi, w0, w1 in source_weights(mp, p):
-        mu, nu = (v, t) if D == A else (t, v)
-        q = mp - 1 - n
-        inner = kk(pi[n:])
-        base = add(msum(inner), mul(q, ONE))
-        for l, k in pairs(sub(add(eps, nu), ONE)) if ok(sub(add(eps, nu), ONE)) else ():
-            x = sub(base, k)
-            if not ok(x):
-                continue
-            g = f(n, mu, l, kk(pi[:d]) + (x,) + kk(pi[d:n]))
-            if not g:
-                continue
-            g *= f(q, k, x, inner)
-            if not g:
-                continue
-            if D == A:
-                tot += w0 * g * (f(1, eps, t, (l, k)) + f(1, eps, t, (k, l)))
-            else:
-                tot += g * (w0 * f(1, eps, v, (l, k)) - w1 * f(1, eps, v, (k, l)))
-    return -tot / 3
-
-
-def shifts(p, r, jmodes):
-    """(h, d_h, eps_h, r_h, q_h) of (5.12) at the state (r; j)"""
-    for h in range(beta(r) - (p + len(jmodes)) + 1):
-        d = add(mul(min(h, r[0]), E1), mul(max(0, h - r[0]), E2))
-        eps = E1 if h < r[0] else E2
-        q = sub(jmodes[-1], d)
-        if ok(q):
-            yield d, eps, sub(r, d), q
-
-
-def physical(p, r, jmodes):
-    return ok(r, *jmodes) and beta(r) >= p + len(jmodes)
-
-
-@lru_cache(None)
-def path_sum(t, r, imodes, jmodes):
-    """sum over paths from (r; j) of (product of edge weights) * terminal source sum, (5.12)-(5.13)"""
-    p, b = len(imodes), len(jmodes)
-    tot = Fr(0)
-    for d, eps, rh, q in shifts(p, r, jmodes):
-        tot += source(t, rh, imodes, jmodes[:-1] + (q,))
-    if b >= 2:
-        for d, eps, rh, q in shifts(p, r, jmodes):
-            vh = sub(rh, eps)
-            if not ok(vh):
-                continue
-            j1, jb, jp = jmodes[0], jmodes[-1], jmodes[-2]
-            l = sub(sub(rh, ONE), j1)
-            nxt = (l, jmodes[1:-1] + (q,))
-            if physical(p, *nxt):
-                w = -f(1, eps, vh, (l, j1))
-                if w:
-                    tot += w * path_sum(t, nxt[0], imodes, nxt[1])
-            l = sub(sub(r, ONE), jb)
-            nxt = (l, jmodes[:-1])
-            if physical(p, *nxt):
-                w = -f(1, eps, vh, (q, l))
-                if w:
-                    tot += w * path_sum(t, nxt[0], imodes, nxt[1])
-            l = sub(add(add(jp, q), ONE), eps)
-            nxt = (vh, jmodes[:-2] + (l,))
-            if ok(l) and physical(p, *nxt):
-                w = -f(1, l, eps, (jp, q))
-                if w:
-                    tot += w * path_sum(t, nxt[0], imodes, nxt[1])
-    return tot
-
-
-def b1_exceptional(m, p, t, r, ks):                             # (5.13)
-    return -Fr(3, p * (m - p)) * path_sum(t, r, ks[:p], ks[p:])
 
 
 # ------------------------------------------------------------------ comparison
@@ -316,9 +204,8 @@ def main():
     levels = {2: [(2, 2), (2, 3), (3, 3), (3, 4), (4, 4)], 3: [(3, 3), (3, 4), (4, 4), (4, 5)], 4: [(4, 4), (4, 5)], 5: [(5, 5)]}
     bad = 0
     for m in range(2, max_m + 1):
-        count = {'b2': 0, 'b1 regular': 0, 'b1 exceptional': 0, 'c1': 0, 'c2': 0}
+        count = {'b2': 0, 'b1': 0, 'c1': 0, 'c2': 0}
         wrong = dict.fromkeys(count, 0)
-        nonzero_exc = 0
         for T in levels[m]:
             for t, r in api.compositions(T, 2):
                 if beta(t) < m or beta(r) < m:
@@ -329,11 +216,8 @@ def main():
                         count['b2'] += 1
                         wrong['b2'] += b2(m, p, t, r, ks) != -3 * got['B']['Q'][p]
                     for p in range(1, m):
-                        key = 'b1 exceptional' if delta(p, t, ks) == 0 else 'b1 regular'
-                        v = b1(m, p, t, r, ks)
-                        count[key] += 1
-                        wrong[key] += v != -3 * got['B']['P'][p]
-                        nonzero_exc += key == 'b1 exceptional' and v != 0
+                        count['b1'] += 1
+                        wrong['b1'] += b1(m, p, t, r, ks) != -3 * got['B']['P'][p]
                     for s in range(1, m + 1):
                         rel = relocate(ks, s)
                         for p in range(1, m):
@@ -344,16 +228,13 @@ def main():
                             wrong['c2'] += c2(m, p, s, t, r, rel) != -3 * got['C']['Q'][p][s]
             print(f"  m = {m}, total {T} done  [{time.time()-t0:.0f}s]", flush=True)
         for key in count:
-            extra = f" ({nonzero_exc} non-zero)" if key == 'b1 exceptional' else ''
-            print(f"m = {m}  {key}: {count[key]} comparisons{extra}, "
+            print(f"m = {m}  {key}: {count[key]} comparisons, "
                   f"{'all equal' if not wrong[key] else str(wrong[key]) + ' DIFFER'}", flush=True)
             bad += wrong[key]
     Zr = (0, 0)
-    v = b1(4, 2, (2, 3), (3, 2), (Zr, E1, Zr, E2))
-    okv = v == Fr(1, 600) and delta(2, (2, 3), (Zr, E1, Zr, E2)) == 0
-    print(f"b_(1,2)^(4)_((2,3),(3,2))(0,(1,0),0,(0,1)) = {v} u^3 (reference: 1/600); "
-          f"package -3 x P_2 = {-3 * api.kpq(4, (2, 3), (3, 2), (Zr, E1, Zr, E2))['B']['P'][2]}")
-    bad += not okv
+    v = b1(3, 1, (4, 0), (0, 4), (Zr, E1, E2)) - b1(3, 1, (4, 0), (0, 4), (Zr, E2, E1))
+    print(f"b_(1,1)^(3)_((4,0),(0,4)): (0,(1,0),(0,1)) minus (0,(0,1),(1,0)) = {v} u^2 (reference: -1/2)")
+    bad += v != Fr(-1, 2)
     wex = weights(3, (A, 1, B), (2, 3))
     ex = [(w0, wU) for n, d, a, pi, w0, wU, wV in wex if (n, d, a, pi) == (2, 1, 1, (1, 3, 2))]
     print(f"three-loop example: omega = {omega([A,1,2,3,B], (A,1,B), (2,3))}, rho_U(1), rho_U(2), rho_V(1) = "

@@ -11,8 +11,8 @@ notation, in the **[formula reference](docs/coefficients/closed_form_coefficient
 ([guide and index](docs/coefficients/README.md), [LaTeX source](docs/coefficients/closed_form_coefficients_reference.tex)):
 the gauge kernel f, the axion coefficients i and j, the other coefficients built from f, and every
 tensor family of the complete double and simple poles b_λ, c_λ of J J at any loop order.
-[How the code maps to it](docs/coefficients/README.md#in-the-code). The code implements exactly
-these formulas; where arXiv v2 differs (i, j, b and c), the reference is the current version.
+[How the code maps to it](docs/coefficients/README.md#in-the-code). These are the formulas of the
+paper, written with every sum and boundary case explicit; the code implements exactly them.
 
 **How far it has been checked** is in [docs/status.md](docs/status.md).
 
@@ -200,11 +200,8 @@ Jacobi identities as linear equations and `assoc.linsolve.solve_sparse` solves t
 
 ## Known limitations
 
-- **Status of the all-order b and c.** The formula reference (its Section 7) states a conditional
-  theorem: given the known-sector identities (those of f, of the matter coefficients and of i, j,
-  not all of which are proved at every loop order), the collected b_λ, c_λ satisfy the
-  associativity equations for every third-current label. The derivation is in longer notes that
-  are not in this repository. Independently of that, the code derives the same values from a
+- **How far the all-order b and c are tested.** The formulas are derived in Appendix B.6 of the
+  paper. Independently of that derivation, the code obtains the same values numerically from a
   subset of the Jacobi identities (`api.poles`) and checks the complete J J J Jacobi identity
   (every component, every order) with the engine: sl(2) with N_f = 0 through five loops, sl(2)
   with N_f = 3, 8 and sl(3) with N_f = 0, 3 through four loops, Sp(2) + 12, SU(4) + 4 and SO(8)

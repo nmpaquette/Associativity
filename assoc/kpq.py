@@ -16,16 +16,18 @@ labels (there is no 1/m!); nu = C_A - T(R); lam^2 = lambda_{g,R}^2 is the anomal
   Q_p     = K_ab^{d_1..d_p}  K^{d_{p+1} e} K^{d_m f} K_{ef}^{d_{p+2}..d_{m-1}}.
 
 These are the paper's b + lam-hat^2 d and c + lam-hat^2 e.  Every scalar is a finite sum of
-products of the kernel f with rational weights; no Lie algebra enters.
+products of the kernel f with rational weights; no Lie algebra enters.  The scalars are ordered
+representatives: only the operators, after the commuting outputs are collected, are unique.
 
     coefficients(m, t, r, ks)  ->  {'B': {'K', 'P': {p}, 'Q': {p}}, 'C': {'K': {i}, 'P': {p: {i}}, 'Q': {p: {i}}}}
 
 The formulas are Section 5 of the formula reference (docs/coefficients/):
 
-    tensor decomposition (5.2)            single chain: b (5.4), c (5.14)-(5.15)
-    product weights omega, rho (5.6)-(5.7)
-    b_{2,p} (5.8)     b_{1,p} (5.10), and (5.11)-(5.13) when Delta_p = 0
-    product c (5.16)-(5.21)               moving the derivative to the first output (5.22)-(5.23)
+    tensor decomposition (5.2)            single chain: b (5.4), c (5.10)-(5.11)
+    b_{1,p} (5.9): a product of two j's   b_{2,p} (5.8), with the weights omega, rho (5.6)-(5.7)
+    product c (5.12)-(5.17)               moving the derivative to the first output (5.18)-(5.19)
+
+They are the formulas of Appendix B.6 of the paper, where they are derived.
 
 Units.  The reference's scalars contain u^m (chain) or u^(m-1) (products, which there multiply
 lam-hat^2).  Here everything is in units u^m and the products multiply lam^2, so
@@ -33,7 +35,7 @@ lam-hat^2).  Here everything is in units u^m and the products multiply lam^2, so
     b_K = u^-m b,    p_p = -(1/3) u^-(m-1) b_{1,p},    q_p = -(1/3) u^-(m-1) b_{2,p},
 
 and likewise for c: c_K[i], c_P[p][i], c_Q[p][i] are the reference's c_i, c_{1,p;i}, c_{2,p;i}
-evaluated at the relocated labels k^[i], i.e. the terms of (5.23).
+evaluated at the relocated labels k^[i], i.e. the terms of (5.19).
 
 How it is organised.  A "contraction" is one term f^(n) f^(m-n) with two labels of the outer f
 summed over.  Its weight in each scalar depends only on the order of the labels, not on their
@@ -58,7 +60,7 @@ from operator import mul
 from .coeffs import beta_j_coefficient
 from .fcoeff import f as _f
 
-A, B, Z, SOFT = 0, 1, 2, -1
+A, B, Z = 0, 1, 2
 ONE = (1, 1)
 ZERO = Fraction(0)
 
@@ -98,7 +100,7 @@ def _j(m, t, r, ks):
 # ---------------------------------------------------------------- single chain K
 # The chain scalars are sums over "windows": a run of L consecutive outputs of the chain that is
 # fed, in some order, partly into the outer f (d - 1 of them) and partly into the inner f.  The
-# weight of each ordering is a closed factorial expression, reference eqs. (5.4) and (5.15).
+# weight of each ordering is a closed factorial expression, reference eqs. (5.4) and (5.11).
 # b_K and all m derivative marks are accumulated in one pass, and orderings that give the same
 # lists of labels are merged before any f is evaluated.
 @lru_cache(None)
@@ -417,195 +419,34 @@ def _gaps(m, t, r, ks, forest, comp):
     return tuple(out)
 
 
-def _p_direct(m, t, r, ks, forest):
-    """P scalar from the conformal equation, reference eq. (5.10); None on resonance (Delta_p = 0),
-    where the equation does not determine it and _p_word is used instead"""
-    den = sum(t)
-    num = -_contact(m, t, r, ks, forest)
-    for comp, (left, right, middle) in enumerate(forest):
-        prefix = ZERO
-        for lab, rho in zip(middle + (right,), _gaps(m, t, r, ks, forest, comp)):
-            prefix += rho
-            w = sum(ks[lab - 3]) + 2
-            num -= w * prefix
-            if comp == 0:
-                den -= w
-    if den:
-        return num / den
-    if num:
-        raise ValueError(f"non-zero resonant numerator at {(m, t, r, ks)}: the formulas are inconsistent here")
-    return None
-
-
-# ------------------------------------------------- resonant P: soft-current paths
-#
-# When Delta_p = 0 the P scalar comes from the associativity equation with a third current of
-# unit label ("soft" current), reference eqs. (5.11)-(5.13): a source built from three f's
-# (_forcing), summed along a finite set of paths that lower the second input label (_transitions).
-@lru_cache(None)
-def _comb_word(order, word):
-    if len(order) != len(word) or set(order) != set(word):
-        return 0
-    sign, cur = 1, tuple(word)
-    for x in reversed(order[1:]):
-        if cur[0] == x:
-            cur = cur[1:]
-        elif cur[-1] == x:
-            sign, cur = -sign, cur[:-1]
-        else:
-            return 0
-    return sign if cur == order[:1] else 0
-
-
-@lru_cache(None)
-def _j_word(emode, cur, imodes):
-    p = len(imodes)
-    if p < 1 or min(emode + cur) < 0 or emode == (0, 0):
-        return ZERO
-    target = tuple(reversed(range(p)))
-    ans = ZERO
-    for order in permutations(range(p)):
-        w = _comb_word(order, target)
-        if w:
-            ans += w * _j(p - 1, emode, cur, tuple(imodes[i] for i in order))
-    return ans
-
-
-@lru_cache(None)
-def _soft_word_weight(m, n, marked, assignment, placement, side, p):
-    ti = (A,) + tuple(reversed(range(3, p + 3)))
-    tj = (B, Z) + tuple(reversed(range(p + 3, m + 3)))
-    outer = [None] * (n + 1)
-    for slot, tag in zip((i for i in range(n + 1) if i != marked), assignment[:n]):
-        outer[slot] = tag
-    left, right = tuple(outer[:marked]), tuple(outer[marked + 1:])
-    inner = assignment[n:]
-    hard, other = (B, A) if placement == 0 else (A, B)
-    ans = ZERO
-    for mask in range(1 << len(left)):
-        sel = tuple(x for i, x in enumerate(left) if mask >> i & 1)
-        rest = tuple(x for i, x in enumerate(left) if not mask >> i & 1)
-        pair = (other, Z) if side == 0 else (Z, other)
-        word = tuple(reversed(sel)) + (hard,) + rest + tuple(reversed(inner)) + pair + tuple(reversed(right))
-        ans += (-1) ** (marked + len(sel)) * _cyclic(word, ti) * _cyclic(word, tj) / 3
-    return ans
-
-
-@lru_cache(None)
-def _soft_weights(m, q, marked, placement, p):
-    """the output-label assignments with a non-zero soft word weight, with both weights (label independent)"""
-    out = []
-    for assignment in permutations(range(3, m + 3)):
-        wl = _soft_word_weight(m, q, marked, assignment, placement, 0, p)
-        wr = _soft_word_weight(m, q, marked, assignment, placement, 1, p)
-        if wl or wr:
-            out.append((assignment, wl, wr))
-    return tuple(out)
-
-
-@lru_cache(None)
-def _forcing(t, r, eps, imodes, jmodes):
-    m, p = len(imodes) + len(jmodes), len(imodes)
-    modes = imodes + jmodes
-    v = _sub(r, eps)
-    ans = ZERO
-    for placement, hard, inner in ((0, v, t), (1, t, v)):          # gauge - matter wheel: triple-f sum
-        split_total = _sub(_add(eps, inner), ONE)
-        if min(split_total) < 0:
-            continue
-        for q in range(m):
-            s = m - 1 - q
-            for marked in range(q + 1):
-                for assignment, wl, wr in _soft_weights(m, q, marked, placement, p):
-                    g = [None] * (q + 1)
-                    for slot, tag in zip((i for i in range(q + 1) if i != marked), assignment[:q]):
-                        g[slot] = modes[tag - 3]
-                    inner_modes = tuple(modes[tag - 3] for tag in assignment[q:])
-                    inner_total = _add(_msum(inner_modes), (s, s))
-                    for ell, k in _pairs(split_total):
-                        gm = _sub(inner_total, k)
-                        if min(gm) < 0:
-                            continue
-                        g[marked] = gm
-                        fq = _f(q, hard, ell, tuple(g))
-                        if not fq:
-                            continue
-                        fs = _f(s, k, gm, inner_modes)
-                        if not fs:
-                            continue
-                        ans -= fq * fs * (_f(1, eps, inner, (ell, k)) * wl + _f(1, eps, inner, (k, ell)) * wr)
-    if len(jmodes) == 1:                                            # axion: the h_1 j insertion
-        k = jmodes[0]
-        ell = _sub(_sub(r, ONE), k)
-        if min(ell) >= 0:
-            fac = -_f(1, eps, v, (ell, k)) + (sum(k) + 1) * _f(1, eps, v, (k, ell))
-            ans += -fac * _j_word(ell, t, imodes) / 3
-    return ans
-
-
-def _soft_supported(t, r, imodes, jmodes):
-    m = len(imodes) + len(jmodes)
-    return (bool(imodes) and bool(jmodes) and min(t + r) >= 0 and min(sum(t), sum(r)) >= m
-            and all(min(k) >= 0 for k in imodes + jmodes) and _msum(imodes + jmodes) == _sub(_add(t, r), (m, m)))
-
-
-def _lowering(r, first):
-    return (1, 0) if (first if r[first] else 1 - first) == 0 else (0, 1)
-
-
-def _transitions(t, r, imodes, jmodes, first):
-    eps = _lowering(r, first)
-    v = _sub(r, eps)
-    head = jmodes[-1]
-    edges = [(v, jmodes[:-1] + (_sub(head, eps),), Fraction(1))]
-    if len(jmodes) >= 2:
-        anchor = jmodes[0]
-        la, lh = _sub(_sub(r, ONE), anchor), _sub(_sub(r, ONE), head)
-        if min(la) >= 0:
-            edges.append((la, jmodes[1:], -_f(1, eps, v, (la, anchor))))
-        if min(lh) >= 0:
-            edges.append((lh, jmodes[:-1], -_f(1, eps, v, (head, lh))))
-        pen = jmodes[-2]
-        merged = _add(_sub(_add(pen, head), eps), ONE)
-        if min(merged) >= 0:
-            edges.append((v, jmodes[:-2] + (merged,), -_f(1, merged, eps, (pen, head))))
-    return tuple((rr, jj, w) for rr, jj, w in edges if w and _soft_supported(t, rr, imodes, jj))
-
-
-@lru_cache(None)
-def _p_word(t, r, imodes, jmodes, first=0):
-    """P scalar from the finite soft-current path sum.  On resonance this is reference eq. (5.13):
-    _forcing is the source (5.11) and _transitions are the steps (5.12), with the unit-weight
-    translation kept as a step of its own and equal states merged level by level.  The sum is
-    also valid off resonance, where the axion term of _forcing contributes
-    (research/checks/consistency_scan.py compares the two there)."""
-    if not _soft_supported(t, r, imodes, jmodes):
-        return ZERO
-    level = {(r, jmodes): Fraction(1)}
-    ans = ZERO
-    for _ in range(sum(r) - len(imodes)):
-        nxt = {}
-        for (rr, jj), c in level.items():
-            ans += c * _forcing(t, rr, _lowering(rr, first), imodes, jj)
-            for r2, j2, w in _transitions(t, rr, imodes, jj, first):
-                nxt[(r2, j2)] = nxt.get((r2, j2), ZERO) + c * w
-        level = {k: v for k, v in nxt.items() if v}
-        if not level:
-            break
-    assert not level, "soft path did not terminate within the stated bound"
-    return ans
-
-
 # ------------------------------------------------------------- products: public
-def p_P(m, p, t, r, ks, lower_first=0):
-    """p_p^(m)_{(t,r)}(k_1..k_m): double-pole scalar of lam^2 P_p, 1 <= p < m."""
+def p_P(m, p, t, r, ks):
+    """p_p^(m)_{(t,r)}(k_1..k_m): double-pole scalar of lam^2 P_p, 1 <= p < m.
+
+    Reference eq. (5.9): a product of two j's, one for each chain of P_p, summed over the ways
+    l + v = k_1 + .. + k_p + p(1,1) of sharing the labels of the two currents between them,
+
+        b_{1,p} = u sum_{l <= t, v <= r}  C(t1,l1) C(t2,l2)/C(|t|,|l|)  C(r1,v1) C(r2,v2)/C(|r|,|v|)
+                    j^(p-1)_{(v,l)}(k_1..k_p)  j^(m-p-1)_{(t-l,r-v)}(k_{p+1}..k_m),
+
+    and p_p = -b_{1,p}/3 in the units of this module."""
     ks = tuple(ks)
     if not supported(m, t, r, ks):
         return ZERO
-    val = _p_direct(m, t, r, ks, _p_forest(m, p))
-    if val is not None:
-        return Fraction((-1) ** m, p * (m - p)) * val
-    return _p_word(t, r, ks[:p], ks[p:], lower_first) / (p * (m - p))
+    head, tail = ks[:p], ks[p:]
+    T, R = sum(t), sum(r)
+    ans = ZERO
+    for l, v in _pairs(_add(_msum(head), (p, p))):
+        if l[0] > t[0] or l[1] > t[1] or v[0] > r[0] or v[1] > r[1]:
+            continue
+        first = _j(p - 1, v, l, head)
+        if not first:
+            continue
+        second = _j(m - p - 1, _sub(t, l), _sub(r, v), tail)
+        if second:
+            ans += Fraction(comb(t[0], l[0]) * comb(t[1], l[1]) * comb(r[0], v[0]) * comb(r[1], v[1]),
+                            comb(T, sum(l)) * comb(R, sum(v))) * first * second
+    return -ans / 3
 
 
 def q_Q(m, p, t, r, ks):
@@ -616,12 +457,11 @@ def q_Q(m, p, t, r, ks):
     return sum(_gaps(m, t, r, ks, _q_forest(m, p), 0), ZERO) / ((m - p) * (m - p - 1))
 
 
-def _p_marked(m, p, t, r, ks, mark, first):
+def _p_marked(m, p, t, r, ks, mark):
+    """c_{1,p;mark} of reference eq. (5.13): the double-pole scalar when the derivative is on the
+    chain of the first current, plus the insertion sums along that chain up to the marked output"""
     forest = _p_forest(m, p)
-    regular = _p_direct(m, t, r, ks, forest)
-    if regular is None:
-        comps = [tuple(ks[tag - 3] for tag in (right,) + tuple(reversed(middle))) for _, right, middle in forest]
-        regular = (-1) ** m * _p_word(t, r, comps[0], comps[1], first)
+    regular = (-1) ** m * p * (m - p) * p_P(m, p, t, r, ks)
     for comp, (left, right, middle) in enumerate(forest):
         val = regular if comp == 0 else ZERO
         for lab, rho in zip(middle + (right,), _gaps(m, t, r, ks, forest, comp)):
@@ -654,12 +494,12 @@ def _q_marked(m, p, t, r, ks, mark):
     return ans[mark + 2] / ((m - p) * (m - p - 1))
 
 
-def c_P(m, p, t, r, ks, i, lower_first=0):
+def c_P(m, p, t, r, ks, i):
     """c_P^(m)[p][i]: simple-pole scalar of lam^2 P_p^{D[i]}; k_1 is the dJt label."""
     ks = tuple(ks)
     if not supported(m, t, r, ks):
         return ZERO
-    return _p_marked(m, p, t, r, _relocate(ks, i), i, lower_first)
+    return _p_marked(m, p, t, r, _relocate(ks, i), i)
 
 
 def c_Q(m, p, t, r, ks, i):
@@ -670,35 +510,31 @@ def c_Q(m, p, t, r, ks, i):
     return _q_marked(m, p, t, r, _relocate(ks, i), i)
 
 
-def coefficients(m, t, r, ks, lower_first=0):
+def coefficients(m, t, r, ks):
     """All scalars of both poles at (m, t, r, k_1..k_m); see the module docstring.
 
-    For 'C', k_1 is the label of the differentiated Jt.  lower_first (0 or 1) selects the soft
-    lowering direction used at resonant P; the result does not depend on it if the theory is
-    consistent."""
+    For 'C', k_1 is the label of the differentiated Jt."""
     t, r, ks = tuple(t), tuple(r), tuple(tuple(k) for k in ks)
     if m < 1 or len(ks) != m:
         raise ValueError("m >= 1 and exactly m output labels are required")
-    if lower_first not in (0, 1):
-        raise ValueError("lower_first must be 0 or 1")
-    return _coefficients(m, t, r, ks, lower_first)
+    return _coefficients(m, t, r, ks)
 
 
 @lru_cache(None)
-def _coefficients(m, t, r, ks, lower_first):
+def _coefficients(m, t, r, ks):
     R = range(1, m + 1)
     return {
         'B': {'K': b_K(m, t, r, ks),
-              'P': {p: p_P(m, p, t, r, ks, lower_first) for p in range(1, m)},
+              'P': {p: p_P(m, p, t, r, ks) for p in range(1, m)},
               'Q': {p: q_Q(m, p, t, r, ks) for p in range(m - 1)}},
         'C': {'K': {i: c_K(m, t, r, ks, i) for i in R},
-              'P': {p: {i: c_P(m, p, t, r, ks, i, lower_first) for i in R} for p in range(1, m)},
+              'P': {p: {i: c_P(m, p, t, r, ks, i) for i in R} for p in range(1, m)},
               'Q': {p: {i: c_Q(m, p, t, r, ks, i) for i in R} for p in range(m - 1)}},
     }
 
 
 # ------------------------------------------------------- assembly for a given algebra
-def operators(g, nu, lam_sq, m, t, r, a, b, lower_first=0):
+def operators(g, nu, lam_sq, m, t, r, a, b):
     """The Jt-only poles of J_a[t] J_b[r] at m loops as operators, from the scalars above and the
     K, P, Q tensors of the LieAlgebra g:  {1: simple pole, 2: double pole}, each
     {monomial: Fraction} with monomial = sorted tuple of (('Jt', d, k), number of derivatives)
@@ -719,7 +555,7 @@ def operators(g, nu, lam_sq, m, t, r, a, b, lower_first=0):
         return out
     Bo, Co = out[2], out[1]
     for ks in compositions((t[0] + r[0] - m, t[1] + r[1] - m), m):
-        s = _coefficients(m, t, r, ks, lower_first)
+        s = _coefficients(m, t, r, ks)
         letters = [[(('Jt', d, ks[i]), 0) for d in range(g.dim)] for i in range(m)]
         dletters = [(('Jt', d, ks[0]), 1) for d in range(g.dim)]
         for pref, name, p, ten in fam:

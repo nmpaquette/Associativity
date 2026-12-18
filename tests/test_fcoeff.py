@@ -58,7 +58,7 @@ def test_recursion_order_independent():
 
 
 def assoc_3_16(m, r, t, s, ks):
-    """lhs - rhs of eq. (3.16) of the paper (associativity of Jt J J), subscripts as written there."""
+    """lhs - rhs of eq. (3.18) of the paper (associativity of Jt J J), subscripts as written there."""
     ks = tuple(ks)
     val = F(m, r, add(t, s), ks)
     val -= F(m, add(t, r), s, ks)
@@ -83,7 +83,7 @@ def test_associativity_3_16():
             for ks in compositions(sub(add(add(r, t), s), (m, m)), m + 1):
                 assert assoc_3_16(m, r, t, s, ks) == 0, (m, r, t, s, ks)
                 count += 1
-    print(f"  eq. (3.16) verified on {count} instances")
+    print(f"  eq. (3.18) verified on {count} instances")
 
 
 def test_one_loop_sum_rule():

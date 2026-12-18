@@ -10,24 +10,24 @@
 \setlength{\emergencystretch}{2em}
 \numberwithin{equation}{section}
 % Self-contained source: compile with pdfLaTeX twice.
-% Formula definitions use the physical modes and normalization of 2412.17168v2.
+% Formula definitions use the physical modes and normalization of arXiv:2412.17168.
 % Keep displayed formulas together; no global allowdisplaybreaks.
 
 \begin{document}
 \begin{center}
 {\LARGE\bfseries Closed-form OPE coefficients}\\[5pt]
 {\large A companion reference in the notation of Fern\'andez--Paquette}\\[5pt]
-{\small arXiv:2412.17168 \quad\textbar\quad Reference revision 2, 6 December 2026}
+{\small arXiv:2412.17168 \quad\textbar\quad Reference revision 3, 17 December 2026}
 \end{center}
 
-This document collects the gauge kernel $f$, the corrected canonical
-$i,j$, every tensor family of the total $b_\lambda,c_\lambda$, and
-the remaining known coefficients expressed in $f$. All finite sums,
+This document collects the OPE coefficients of the paper in a form
+meant for direct evaluation: the gauge kernel $f$, the coefficients
+expressed in $f$ (including the axion coefficients $i,j$), and every
+tensor family of the complete $b_\lambda,c_\lambda$. All finite sums,
 ordered-list operations, boundary cases and numerical weights needed
 for evaluation are given here. The physical normalization of the paper
-is retained throughout. The all-order compatibility result for $b,c$
-is conditional on the known-sector identities stated in
-Section~\ref{fr:scope}; this reference does not reprove those inputs.
+is retained throughout. The derivations are in the paper;
+Section~\ref{fr:scope} lists where.
 
 \subsection*{Formula index}
 \small
@@ -40,12 +40,11 @@ Gauge tree and one loop & \eqref{frk:f-tree}, \eqref{frk:seed}--\eqref{frk:f-one
 Gauge kernel $f^{(m)}$, all $m$ & \eqref{frk:f-path-labels}--\eqref{frk:f-path} & \pageref{frk:f-path-labels}--\pageref{frk:f-path}\\[4pt]
 $a,g,h_1,h_2,k,l$ & \eqref{frk:a}--\eqref{frk:l} & \pageref{frk:a}\\[4pt]
 Ordinary matter $a^*,d^*,e^*,h^*$ & \eqref{frk:astar}--\eqref{frk:hstar} & \pageref{frk:astar}\\[4pt]
-Corrected $i^{(m)}$ & \eqref{fr:i-color}--\eqref{fr:i} & \pageref{fr:i-section}\\[4pt]
-Corrected $j^{(m)}$ and its boundary & \eqref{fr:j-color}--\eqref{fr:j-boundary} & \pageref{fr:j-section}\\[4pt]
+Axion coefficient $i^{(m)}$ & \eqref{fr:i-color}--\eqref{fr:i} & \pageref{fr:i-section}\\[4pt]
+Axion coefficient $j^{(m)}$ and its boundary & \eqref{fr:j-color}--\eqref{fr:j-boundary} & \pageref{fr:j-section}\\[4pt]
 Full double-pole tensor $b_\lambda$ & \eqref{frbc:eq:editor-b-tensors} & \pageref{frbc:eq:editor-b-tensors}\\[4pt]
 Single-chain $b^{(m)}$ & \eqref{frbc:eq:editor-N}--\eqref{frbc:eq:editor-b-answer} & \pageref{frbc:sec:editor-single-b}\\[4pt]
-Product $b_{1,p}$, $\Delta_p\ne0$ & \eqref{frbc:eq:ep-Delta}--\eqref{frbc:eq:ep-b1} & \pageref{frbc:eq:ep-b1}\\[4pt]
-Product $b_{1,p}$, $\Delta_p=0$ & \eqref{frbc:eq:ep-force}--\eqref{frbc:eq:ep-resonant} & \pageref{frbc:eq:ep-force}--\pageref{frbc:eq:ep-resonant}\\[4pt]
+Every product $b_{1,p}$ & \eqref{frbc:eq:ep-b1} & \pageref{frbc:eq:ep-b1}\\[4pt]
 Every product $b_{2,p}$ & \eqref{frbc:eq:ep-b2} & \pageref{frbc:eq:ep-b2}\\[4pt]
 Shortest product $b_{2,0}$ & \eqref{frbc:eq:editor-b20} & \pageref{frbc:eq:editor-b20}\\[4pt]
 Two numerical weights for products & \eqref{frbc:eq:product-omega}--\eqref{frbc:eq:product-rho} & \pageref{frbc:eq:product-omega}\\[4pt]
@@ -53,7 +52,7 @@ Marked single-chain $c_s$ & \eqref{frbc:eq:editor-c-answer}--\eqref{frbc:eq:edit
 All product marks in $c$ & \eqref{frbc:eq:ecp-c1}, \eqref{frbc:eq:ecp-c2-external}, \eqref{frbc:eq:ecp-c2-output} & \pageref{frbc:eq:ecp-c1}--\pageref{frbc:eq:ecp-c2-output}\\[4pt]
 Full differentiated-first-output $c_\lambda$ & \eqref{frbc:eq:ecp-relocation}--\eqref{frbc:eq:ecp-paper} & \pageref{frbc:eq:ecp-relocation}\\[4pt]
 Evaluation order and checks & Section~\ref{fr:checks} & \pageref{fr:checks}--\pageref{fr:checks-end}\\[4pt]
-Scope and paper concordance & Section~\ref{fr:scope} & \pageref{fr:scope}--\pageref{fr:scope-end}\\
+Scope and concordance with the paper & Section~\ref{fr:scope} & \pageref{fr:scope}--\pageref{fr:scope-end}\\
 \bottomrule
 \end{tabular}
 \normalsize
@@ -222,8 +221,6 @@ determined by the displayed label orders.
 
 \clearpage
 
-% Standalone formula-reference fragment. Standard amsmath/amssymb/mathtools.
-% No custom macros or external references. Labels use frk:.
 
 \section{The gauge kernel \texorpdfstring{$f$}{f}}
 \label{frk:f}
@@ -358,9 +355,9 @@ For orientation, the first four zero-output axis values are
  =-\frac12,-\frac16,-\frac1{24},-\frac1{120}
  \qquad (m=1,2,3,4).
 \]
-This evaluation form is obtained from the corrected recurrence preceding
-(3.43) and its summed form (3.44); the one-loop formula is (3.41)--(3.42).
-Its use here retains the stated known-sector all-order hypotheses.
+This evaluation form unrolls the recursion of the paper's Section~3.5
+(the display preceding its equation (3.45), and the summed form (3.46));
+the one-loop formula is the paper's (3.43)--(3.44).
 
 \section{The other coefficients expressed in \texorpdfstring{$f$}{f}}
 \label{frk:ancillary}
@@ -439,8 +436,7 @@ For $F[t]J_b[r]$, the double-pole and derivative coefficients are
  \label{frk:l}
 \end{align}
 The derivative in the $l$ term acts on the first output. Since
-$\beta(t+\mathbf1)=\beta(t)+2\geq2$, this denominator has no
-exceptional physical modes.
+$\beta(t+\mathbf1)=\beta(t)+2\geq2$, this denominator never vanishes.
 
 \subsection{The ordinary-matter coefficients}
 \label{frk:matter}
@@ -516,22 +512,20 @@ $M_i[k_1]\widetilde M_j[k_2]\widetilde J_{d_3}[k_3]\cdots$;
 the permutation is inside the scalar and its chain. In particular no
 additional permutation sign is appended to \eqref{frk:astar}.
 
-\paragraph{Source and scope.}
-Equations \eqref{frk:a}--\eqref{frk:hstar} are the known-sector
-constructions of v2, Section~3.2 (printed pp.~30--33), with the
-permutation ellipses made explicit; \eqref{frk:estar} is v2 equation (3.13).
-Their full gauge, axion and matter identities are among the stated
-inputs of the joint compatibility result. This reference does not
-infer the matter identities from the numerical formula for $f$ alone.
+\paragraph{Source.}
+Equations \eqref{frk:a}--\eqref{frk:hstar} are the formulas of the
+paper's Section~3.2 with the permutation ellipses made explicit;
+\eqref{frk:estar} is the paper's equation (3.13).
 
 
 \clearpage
 
-\section{The corrected axion coefficients \texorpdfstring{$i$ and $j$}{i and j}}
+\section{The axion coefficients \texorpdfstring{$i$ and $j$}{i and j}}
 \label{fr:ij}
 
-These are the canonical fibre-covariant coefficients in the
-paper's ordinary modes. Both have support
+These are the coefficients $i$ and $j$ of the paper's Section~3.2
+(derived in its Appendices B.4 and B.3), in the paper's ordinary
+modes. Both are compatible with the fibre $SL(2)$ and have support
 \[
  \sum_{a=1}^{m+1}k_a=t+r-(m+1)\mathbf1.
 \]
@@ -664,10 +658,6 @@ coefficient is part of this prescription.
 
 \clearpage
 
-% Complete b_lambda,c_lambda finite-formula catalogue.
-% Extracted from the current 35-page editor source, formula sections 1--5.
-% Revision 2 evaluates the insertion sums and groups soft translations exactly.
-% Requires standard amsmath/amssymb; no custom macros or external inputs.
 
 \section{The complete double pole and derivative coefficient}
 \label{frbc:section}
@@ -675,14 +665,11 @@ coefficient is part of this prescription.
 The following formulas determine the collected tensors
 $b_\lambda^{(m)},c_\lambda^{(m)}$ at every positive loop order
 $m$, in terms of the physical gauge kernels $f^{(n)}$.
-They use the corrected known-sector data and the trace convention
-specified below. They do not assign separate diagrammatic
-coefficients to the original $b,d$ or $c,e$ contributions.
-The all-order compatibility statement is relative to the stated
-known-sector identities of the accompanying reference.
+They use the trace convention specified below and do not assign
+separate diagrammatic coefficients to the original $b,d$ or $c,e$
+contributions. They are derived in the paper's Appendix~B.6.
 
-For evaluation, first form the three double-pole families, choosing
-the finite exceptional expression when $\Delta_p=0$. Then evaluate
+For evaluation, first form the three double-pole families. Then evaluate
 the marked derivative coefficients and use the final relocation
 formula to put the derivative on the first output. Every weight
 and finite sum needed for these operations is defined in this section.
@@ -831,9 +818,6 @@ sum; the adjacent contracted slots are only its $d=1$ part.
 
 
 
-% Proposed replacement of Section 5.3 through the regular b1 formula.
-% The exceptional formula follows separately. All sums retain the same ordered
-% scalar representatives as revision 1; this is an exact analytic simplification.
 
 \subsection{The two product coefficients in the double pole}
 \label{frbc:sec:editor-products}
@@ -849,12 +833,11 @@ The remaining tensor factors are
  K^{d_{p+1}e}K^{d_mf}K_{ef}^{d_{p+2}\cdots d_{m-1}},
  &&0\leq p\leq m-2.
 \end{align*}
-The regular formulas below are explicit sums of two $f$'s;
-the exceptional degree values are treated separately.
-Their only additional permutation weights are one factorial
-weight $\omega$ and one elementary descent weight $\rho$.
-In particular, no intermediate source coefficient or nested sum
-over insertion positions is needed.
+The first family is a product of two $j$'s, one for each chain.
+The second family, and the derivative coefficients of both, are
+explicit sums of two $f$'s whose only additional permutation weights
+are one factorial weight $\omega$ and one elementary descent weight
+$\rho$. No nested sum over insertion positions is needed.
 
 The physical support remains
 \[
@@ -955,9 +938,8 @@ The common factorial weight is
         {(|U|-1)!(|V|-1)!}.
  \label{frbc:eq:product-omega}
 \end{equation}
-Here the descents are those of $W$; the regular formulas use $W=W_0$.
-The same rule applies to the exceptional source below, whose word includes $Z$.
-In each regular summand all following descents are evaluated on its $W_0$.
+Here the descents are those of $W$; the formulas below use $W=W_0$,
+and in each summand all following descents are evaluated on its $W_0$.
 For either $W_+$ or $W_-$, restrict to $U\cup\{Z\}$ and
 rotate until $u_0$ is first. Write $Z\prec_\pm u_\alpha$
 when $Z$ then occurs before $u_\alpha$. Set $\rho_U(0)=0$ and
@@ -1036,229 +1018,52 @@ For $0\leq p\leq m-2$, use the following lists in the formula:
  (k_{\pi(n)},\ldots,k_{\pi(m)}).
  \label{frbc:eq:ep-b2}
 \end{align}
-There is no exceptional denominator in this formula.
 The case $p=0$ also admits the shorter expression
 \eqref{frbc:eq:editor-b20}.
 
-\subsubsection{The coefficients $b_{1,p}$ when $\Delta_p\ne0$}
+\subsubsection{Every coefficient $b_{1,p}$}
+\label{frbc:sec:product-b1}
 
-For this tensor orientation the two lists are
-\[
- U=(A,p,p-1,\ldots,1),\qquad
- V=(B,m,m-1,\ldots,p+1).
-\]
-Put
-\begin{equation}
- \Delta_p=\beta(t)-\sum_{\alpha=1}^{p}
-                  \bigl(\beta(k_\alpha)+2\bigr).
- \label{frbc:eq:ep-Delta}
-\end{equation}
-For $\Delta_p\ne0$ the answer is
+Here the two external currents lie on different chains: the first
+chain carries $J_a[t]$ and the outputs $k_1,\ldots,k_p$, the second
+$J_b[r]$ and the outputs $k_{p+1},\ldots,k_m$. Each chain contributes
+one coefficient $j$ of \eqref{fr:j}, and the modes of the two currents
+are shared between them. For $1\leq p<m$,
 \begin{align}
 &\underset{(t,r)}{\overset{(m)}{b_{1,p}}}(k_1,\ldots,k_m)
 \notag\\
-&=\frac{16\pi^2}{p(m-p)\Delta_p}
- \sum_{n=1}^{m}\sum_{d=1}^{n}\sum_{a=0}^{n-d}
- \sum_{\pi\in S_m}\sum_{S\subseteq L,\,T\subseteq H}
- (-1)^{a+1+|S|+|T|}\omega_{U|V}(W_0)
-\notag\\
-&\quad\times
- \sum_{\substack{x,y\geq0\\
- x+y=(m-n)(1,1)+\sum_{\alpha=n}^{m}k_{\pi(\alpha)}}}
- \Bigg[
- \sum_{\alpha=1}^{p}
-  \bigl(\beta(k_{p+1-\alpha})+2\bigr)\rho_U(\alpha)
-\notag\\
-&\hspace{40mm}
- +\sum_{\alpha=1}^{m-p}
-  \bigl(\beta(k_{m+1-\alpha})+2\bigr)\rho_V(\alpha)
- +\beta(y)-\beta(x)\Bigg]
-\notag\\
-&\quad\times
- \underset{(t,r)}{\overset{(n)}{f}}
- \bigl(k_{\pi(1)},\ldots,k_{\pi(a)},x,
-       k_{\pi(a+1)},\ldots,k_{\pi(a+d-1)},y,
-       k_{\pi(a+d)},\ldots,k_{\pi(n-1)}\bigr)
-\notag\\
-&\quad\times
- \underset{(y,x)}{\overset{(m-n)}{f}}
- (k_{\pi(n)},\ldots,k_{\pi(m)}).
+&\doteq\frac{1}{16\pi^2}
+ \sum_{\substack{0\leq\ell\leq t,\;0\leq v\leq r\\[1pt]
+ \ell+v=p(1,1)+\sum_{\alpha=1}^{p}k_\alpha}}
+ \frac{\binom{t^1}{\ell^1}\binom{t^2}{\ell^2}}{\binom{\beta(t)}{\beta(\ell)}}\,
+ \frac{\binom{r^1}{v^1}\binom{r^2}{v^2}}{\binom{\beta(r)}{\beta(v)}}\;
+ \underset{(v,\ell)}{\overset{(p-1)}{j}}(k_1,\ldots,k_p)\;
+ \underset{(t-\ell,\,r-v)}{\overset{(m-p-1)}{j}}(k_{p+1},\ldots,k_m).
  \label{frbc:eq:ep-b1}
 \end{align}
-The $\beta(y)-\beta(x)$ term is the complete conformal contact.
-The chain-reversal parity cancels the source parity, giving
-the displayed prefactor.
+The inequalities hold componentwise. The first subscript of each $j$
+is the mode of its $E$, so a $j$ whose first subscript is $(0,0)$ is
+zero; the tree values $j^{(0)}$ and the boundary rule
+\eqref{fr:j-boundary} are included. Each $j^{(n)}$ contains $u^n$, so
+the right-hand side has order $u^{m-1}$. No denominator can vanish and
+there are no special cases. When $t^2=r^1=0$ only one term of the sum
+survives.
 
+The symbol $\doteq$ has the meaning of
+\eqref{frbc:eq:editor-b-tensors}: the display is one ordered
+representative of the coefficient of this tensor. The derivative
+coefficients $c_{1,p;s}$ in \eqref{frbc:eq:ecp-c1} are written for this
+same representative.
 
-
-% Proposed simplification of the exceptional first-product formula.
-% Mathematical draft for parent integration, not a standalone deliverable.
-% Assumes the regular product section defines one unsigned two-word weight
-% omega_{U|V}(W)=e_U(W)e_V(W), and its descent D_U(W).
-% The factor 1/3 is deliberately explicit below.
-
-\subsubsection{The exceptional degree values}
-\label{frbc:sec:product-exception}
-
-When $\Delta_p=0$, the quotient above does not determine a value.
-The following finite expression uses only the known $f$'s.
-Keep $t$ and the forward list
-$\mathbf i=(k_1,\ldots,k_p)$ fixed, and write
-$\mathbf j=(k_{p+1},\ldots,k_m)$.
-We first give its explicit triple-$f$ source, and then a finite sum
-of that source. There are no unknown coefficients on the right-hand side.
-
-\paragraph{The source.}
-At a current state $(r;j_1,\ldots,j_b)$ the loop order is
-$m'=p+b$, and all physical support is checked at this order. Choose $\varepsilon=(1,0)$ if $r^1>0$, and
-$\varepsilon=(0,1)$ otherwise, and put $v=r-\varepsilon$.
-For this source write the current full output list as
-$(k_1,\ldots,k_{m'})=(i_1,\ldots,i_p,j_1,\ldots,j_b)$,
-and use the two target lists
+For example, at $m=3$, $p=1$, $t=(4,0)$, $r=(0,4)$,
 \[
- I=(A,p,p-1,\ldots,1),\qquad
- J=(B,Z,m',m'-1,\ldots,p+1).
-\]
-The letters $A,B,Z$ carry the modes $t,v,\varepsilon$ in the source.
-There are two placements of the external legs:
-\[
- (C,\mu;D,\nu)=(B,v;A,t),\qquad (A,t;B,v).
-\]
-For $0\le n\le m'-1$, put $q=m'-1-n$, choose
-$d\in\{0,\ldots,n\}$ and $\pi\in S_{m'}$, and set
-\[
- L=(\pi(1),\ldots,\pi(d)),\quad
- H=(\pi(d+1),\ldots,\pi(n)),\quad
- Y=(\pi(n+1),\ldots,\pi(m')).
-\]
-These are lists of labels, with any empty interval omitted.
-For a subset $S$ of the positions of $L$, form the single word
-\[
- W=\operatorname{rev}(L_S)\,C\,L_{S^c}\,
-       \operatorname{rev}(Y)\,D\,Z\,\operatorname{rev}(H).
-\]
-The internal mode in the outer $f$ is fixed by conservation:
-\[
- x=\sum_{\alpha=n+1}^{m'}k_{\pi(\alpha)}+q\mathbf1-k.
-\]
-The source is the following direct sum of three $f$'s:
-\begin{align}
- \mathcal R(t,r;\mathbf i\mid\mathbf j)
- ={}-&\frac13
- \sum_{\text{two placements}}
- \sum_{n=0}^{m'-1}\sum_{d=0}^{n}\sum_{\pi\in S_{m'}}
- \sum_{S\subseteq L}(-1)^{d+|S|}\,\omega_{I|J}(W)
- \notag\\
- &\times\sum_{\substack{\ell,k\ge0\\
-              \ell+k=\varepsilon+\nu-\mathbf1\\x\ge0}}
- f^{(n)}_{(\mu,\ell)}
-    (k_{\pi(1)},\ldots,k_{\pi(d)},x,
-     k_{\pi(d+1)},\ldots,k_{\pi(n)})
- \notag\\
- &\qquad\times f^{(q)}_{(k,x)}
-          (k_{\pi(n+1)},\ldots,k_{\pi(m')})
- \notag\\
- &\times
- \begin{cases}
- f^{(1)}_{(\varepsilon,t)}(\ell,k)
-       +f^{(1)}_{(\varepsilon,t)}(k,\ell),&D=A,\\[3pt]
- f^{(1)}_{(\varepsilon,v)}(\ell,k)
-       -\dfrac{D_J(W)+1}{b-D_J(W)}
-          f^{(1)}_{(\varepsilon,v)}(k,\ell),&D=B.
- \end{cases}
- \label{frbc:eq:ep-force}
-\end{align}
-In the $D=B$ case, $Z$ immediately follows $B$ in $W$, so
-$0\le D_J(W)\le b-1$: its displayed denominator is nonzero.
-Every $f$ obeys physical support.
-
-This combines the two soft orientations term by term.
-For $D=A$, swapping adjacent $A,Z$ changes neither restricted
-word because they belong to different components. For $D=B$,
-moving $Z$ from immediately after $B$ to immediately before it
-adds one descent after rotation to $B$. The ratio of the two
-Eulerian weights is $-(D_J+1)/(b-D_J)$.
-
-On $\Delta_p=0$, the only possible one-output axion insertion
-has mode $r-\mathbf1-j_1$ of total degree zero. It is either
-unsupported or the absent field $E[0,0]$. Thus this explicit
-triple-$f$ source contains the entire forcing.
-
-\paragraph{A sum with at most $m-p-1$ loop-lowering steps.}
-The unit-weight shifts can be summed explicitly.
-At a state $(r;j_1,\ldots,j_b)$, for
-$0\le h\le\beta(r)-(p+b)$ put
-\[
- d_h=\min(h,r^1)(1,0)+\max(0,h-r^1)(0,1),\qquad
- \varepsilon_h=
- \begin{cases}(1,0),&h<r^1,\\(0,1),&h\ge r^1,\end{cases}
-\]
-\[
- r_h=r-d_h,\qquad q_h=j_b-d_h,\qquad v_h=r_h-\varepsilon_h.
-\]
-This is the same coordinate-lowering convention used for $f$.
-Omit $h$ when $(r_h;j_1,\ldots,j_{b-1},q_h)$ is unsupported.
-For $b\ge2$, the three possible next states and their weights are
-\begin{align}
- &(r_h-\mathbf1-j_1;\ j_2,\ldots,j_{b-1},q_h),
- &&-f^{(1)}_{(\varepsilon_h,v_h)}(r_h-\mathbf1-j_1,j_1),\notag\\
- &(r-\mathbf1-j_b;\ j_1,\ldots,j_{b-1}),
- &&-f^{(1)}_{(\varepsilon_h,v_h)}(q_h,r-\mathbf1-j_b),\notag\\
- &(v_h;\ j_1,\ldots,j_{b-2},j_{b-1}+q_h+\mathbf1-\varepsilon_h),
- &&-f^{(1)}_{(j_{b-1}+q_h+\mathbf1-\varepsilon_h,\varepsilon_h)}
-                  (j_{b-1},q_h).
- \label{frbc:eq:ep-transitions}
-\end{align}
-Keep only physical next states. Each step removes one output
-from the second component and lowers the loop order by one.
-Different choices of $h$ and of the displayed transition are
-summed separately, even if their endpoints coincide.
-
-Let $\Gamma_s$ be a path of $s$ such steps with edge weights
-$w_e$, ending at $(r_s;(\mathbf j_s)_1,\ldots,(\mathbf j_s)_{b_s})$.
-The finite answer is
-\begin{align}
- \underset{(t,r)}{\overset{(m)}{b_{1,p}}}(k_1,\ldots,k_m)
- ={}&-\frac{48\pi^2}{p(m-p)}
- \sum_{s=0}^{m-p-1}\sum_{\Gamma_s}
-       \left(\prod_{e\in\Gamma_s}w_e\right)
- \notag\\
- &\times\sum_{h=0}^{\beta(r_s)-p-b_s}
- \mathcal R\bigl(t,r_s-d_h;\mathbf i\mid
-       (\mathbf j_s)_1,\ldots,(\mathbf j_s)_{b_s-1},(\mathbf j_s)_{b_s}-d_h\bigr).
- \label{frbc:eq:ep-resonant}
-\end{align}
-In the last sum compute $d_h$ from the endpoint $r_s$;
-unsupported terms are zero. The empty path has weight one.
-At every endpoint the source uses its own loop order $p+b_s$.
-The prefactor $p(m-p)$ is that of the original output list.
-
-In particular, for $p=m-1$ there are no transitions at all:
-\[
- \underset{(t,r)}{\overset{(m)}{b_{1,m-1}}}(k_1,\ldots,k_m)
- =-\frac{48\pi^2}{m-1}
- \sum_{h=0}^{\beta(r)-m}
- \mathcal R(t,r-d_h;k_1,\ldots,k_{m-1}\mid k_m-d_h).
-\]
-Thus the exceptional two-loop coefficient is already an ordinary
-finite sum of the explicit triple-$f$ source.
-
-A nonzero exceptional check with both source-only and
-loop-lowering contributions is
-\[
- \underset{((2,3),(3,2))}{\overset{(4)}{b_{1,2}}}
-       \bigl(0,(1,0),0,(0,1)\bigr)=\frac{u^3}{600},
+ \underset{((4,0),(0,4))}{\overset{(3)}{b_{1,1}}}
+       \bigl(0,(1,0),(0,1)\bigr)
+ -\underset{((4,0),(0,4))}{\overset{(3)}{b_{1,1}}}
+       \bigl(0,(0,1),(1,0)\bigr)=-\frac{u^2}{2},
  \qquad u=(16\pi^2)^{-1}.
 \]
-Here $\Delta_2=5-(2+3)=0$. This value includes the conversion
-to the coefficient multiplying $\widehat\lambda_{\mathfrak g,R}^{\,2}$.
 
-% Proof of regrouping: every old path has a unique decomposition
-% S^{h_0} T_1 S^{h_1} ... T_s S^{h_s}, where T is A,H or M.
-% The S weight is one. Move the initial S blocks into the edge label h
-% and the final S block into the terminal h sum. Since each T removes
-% one J output, s <= initial |J|-1. No identity beyond the old finite
-% path sum is used; the transformation is an exact finite regrouping.
 
 
 \subsection{The single-chain derivative coefficients}
@@ -1365,11 +1170,6 @@ $\widehat\lambda^{\,2}$ is extracted, each product $c$ has order $u^{m-1}$.
 
 
 
-% Proposed replacement for the product-c numerical formulas.
-% Uses the paired contraction notation of simplify_product_f_regular.tex:
-% omega_{U|V}(W_0), rho_U(alpha), a,a+d, L,H,Y, W_+,W_-,W_0.
-% All rho and omega in a summand use that same contraction word.
-% The full tensor definitions and final relocation remain unchanged.
 
 \subsubsection{The coefficients \texorpdfstring{$c_{1,p;s}$}{c1}}
 
@@ -1412,8 +1212,7 @@ For every $1\le p<m$ and $1\le s\le m$,
 \end{align}
 The $b_{1,p}$ term occurs exactly when the differentiated
 output belongs to the component containing the first external
-current. Its regular or exceptional formula is used as appropriate.
-The displayed $c_{1,p;s}$ formula has no new exceptional denominator.
+current; it is the representative \eqref{frbc:eq:ep-b1}.
 The arguments $p-s+1$ and $m-s+1$ are positions in the reversed
 lists $U,V$; the differentiated output itself is not reversed.
 
@@ -1604,15 +1403,14 @@ been displayed explicitly.
       $f^{(0)}=-1$ on its support and use the physical one-loop
       kernel for the finite all-order $f$ expression. Each physical
       $f^{(n)}$ includes $u^n$.
-\item Evaluate the corrected $i,j$ using
+\item Evaluate $i,j$ using
       \eqref{fr:i}, \eqref{fr:j} and the boundary rule
       \eqref{fr:j-boundary}. The other known coefficients are
       direct ordered insertion sums in $f$.
 \item For the double pole, compute the single chain
       \eqref{frbc:eq:editor-b-answer} and both product families.
-      Use \eqref{frbc:eq:ep-b1} for $\Delta_p\ne0$ and
-      \eqref{frbc:eq:ep-resonant} for $\Delta_p=0$; use
-      \eqref{frbc:eq:ep-b2} for the second product family.
+      Use \eqref{frbc:eq:ep-b1} for the first product family and
+      \eqref{frbc:eq:ep-b2} for the second.
       Combine them with \eqref{frbc:eq:editor-b-tensors}.
 \item For the derivative pole, evaluate all marked scalars in
       \eqref{frbc:eq:editor-c-answer}, \eqref{frbc:eq:ecp-c1},
@@ -1626,10 +1424,8 @@ been displayed explicitly.
       derivative labels have been assembled together.
 \end{enumerate}
 
-These are finite formulas in the known kernels. The corrected
-$i,j$ enter the associativity identities that justify the
-$b,c$ source boundaries; the final finite $b,c$ sums have
-already expressed their numerical ingredients in $f$.
+These are finite formulas in the kernel $f$ (the $j$'s in
+\eqref{frbc:eq:ep-b1} are themselves three $f$'s each).
 No linear system for an unknown $b$ or $c$ is part of evaluation.
 
 \subsection{Short scalar checks}
@@ -1729,82 +1525,67 @@ respectively, are
 
 \label{fr:checks-end}
 
-\section{Scope and source concordance}
+\section{Scope and concordance with the paper}
 \label{fr:scope}
 
-This reference uses the simple gauge algebras and self-dual matter
+This reference uses the simple gauge algebras and real matter
 representations of the paper, in its fixed generator, invariant-form
-and trace conventions. The anomaly condition is
+and trace conventions. The anomaly condition is the paper's
+equation (2.10),
 \[
  \operatorname{Tr}_{\rm adj}(X^4)-\operatorname{Tr}_R(X^4)
  =\lambda_{\mathfrak g,R}^{\,2}
        \bigl(\operatorname{Tr}_{\rm fun}(X^2)\bigr)^2.
 \]
-The all-order $b,c$ compatibility theorem takes as input the full
-gauge/$f$ identities, their one-current normal-product consequences,
-the specified ordinary-matter module and preservation identities,
-and the corrected $i,j$ identities. Relative to those inputs, the
-collected answer satisfies the full zero-current, conformal and
-three-current equations for every physical third-current mode.
-The exceptional path has the required exchange and fibre covariance,
-and its value is independent of the permitted lowering choice.
-Uniqueness concerns the collected OPE with the known sectors and
-one-loop normalization fixed. Ordered arrays can retain coordinate
-redundancies.
+It makes no mathematical claim beyond the paper. Every coefficient
+here is derived there; this document writes the same coefficients
+with all list operations, boundary cases and numerical weights
+explicit, so that they can be evaluated directly. Only the collected
+$b_\lambda=b+\widehat\lambda^{\,2}d$ and
+$c_\lambda=c+\widehat\lambda^{\,2}e$ are determined; no separate
+values are assigned to the diagrammatic $b,d$ or $c,e$. Ordered
+coefficient arrays can retain redundancies that cancel once the
+commuting outputs are collected, which is the meaning of $\doteq$.
+The self-dual gravity algebra of the paper's Sections~2.6--2.7 is
+outside the scope of this reference.
 
-Where an all-order known-sector identity remains conjectural, this
-is a conditional theorem. The present reference collects explicit
-evaluation formulas and does not supply a new proof of those input
-identities. It does not fix the original diagrammatic $b/d$ or $c/e$
-split and makes no assertion $d=e=0$. The separate SDGR calculation
-is outside its scope.
-
-The baseline is V.~E.~Fern\'andez and N.~M.~Paquette,
+The paper is V.~E.~Fern\'andez and N.~M.~Paquette,
 \emph{Associativity is enough: an all-orders 2d chiral algebra for
 4d form factors},
-\href{https://arxiv.org/abs/2412.17168}{arXiv:2412.17168}, version~2.
-The following table makes the relation to that notation explicit.
-Page numbers are the printed footer numbers in v2; PDF viewer
-page numbers are two greater. Formula numbers in this reference
-are independent of the paper's numbering.
+\href{https://arxiv.org/abs/2412.17168}{arXiv:2412.17168}.
+The following table relates this reference to it. Formula numbers
+in this reference are independent of the paper's numbering.
 
 \begin{center}
 \small
 \begin{tabular}{@{}p{0.24\linewidth}p{0.30\linewidth}p{0.39\linewidth}@{}}
 \toprule
-Material & v2 source & Reference convention\\
+Material & In the paper & In this reference\\
 \midrule
-Modes and external factors & (2.8), (2.22); (3.14)--(3.15) &
-Same modes, poles, color chains and hatted coupling.\\[4pt]
-Gauge kernel $f$ & (3.40)--(3.44), pp.~39--40 &
-Physical one-loop factorial kernel and finite unrolling of the gauge recursion.\\[4pt]
-Other known coefficients & Section~3.2, pp.~30--33 &
-Ordered insertion sums in $f$, with all list operations explicit.\\[4pt]
-Corrected $i$ & Main unnumbered display p.~31; B.4 &
-Canonical projected component formula \eqref{fr:i}.\\[4pt]
-Corrected $j$ & Main unnumbered display p.~32; B.3 &
-Three physical $f$ evaluations \eqref{fr:j}, with \eqref{fr:j-boundary}.\\[4pt]
-Complete $b_\lambda$ & Replaces the main $b$ block, pp.~30--31, and B.6 &
-Single chain and both products; exceptional degree values included.\\[4pt]
-Complete $c_\lambda$ & Completes the result discussed in B.6.6, pp.~73--74 &
-Every marked coefficient and the first-output relocation \eqref{frbc:eq:ecp-paper}.\\
+Modes and external factors & (2.8), Section~2.5; (3.14)--(3.15) &
+Same modes, poles, color chains and hatted coupling; Section~\ref{fr:conventions}.\\[4pt]
+Gauge kernel $f$ & One loop: (3.43)--(3.44). Recursion: Section~3.5, (3.46) &
+The same one-loop kernel \eqref{frk:f-one}, and the recursion unrolled into the finite sum \eqref{frk:f-path}.\\[4pt]
+$a,g,h_1,h_2,k,l$ and matter & Section~3.2 &
+Ordered insertion sums in $f$, with all list operations explicit; \eqref{frk:a}--\eqref{frk:hstar}.\\[4pt]
+$i$ & Section~3.2; Appendix~B.4 &
+\eqref{fr:i}.\\[4pt]
+$j$ & Section~3.2; Appendix~B.3, with the boundary case (B.13) &
+\eqref{fr:j}, with \eqref{fr:j-boundary}.\\[4pt]
+Tensor decomposition of $b_\lambda$, $c_\lambda$ & (3.16), (3.17) &
+\eqref{frbc:eq:editor-b-tensors}.\\[4pt]
+Single-chain $b$ and $c_i$ & (B.50)--(B.52) &
+\eqref{frbc:eq:editor-N}--\eqref{frbc:eq:editor-b-answer} and \eqref{frbc:eq:editor-c-answer}--\eqref{frbc:eq:editor-c-weight}.\\[4pt]
+$b_{1,p}$ & (B.60) &
+\eqref{frbc:eq:ep-b1}.\\[4pt]
+$b_{2,p}$, $c_{1,p;s}$, $c_{2,p;s}$ & (B.61)--(B.69), in terms of traces &
+The traces evaluated, with the two weights \eqref{frbc:eq:product-omega}--\eqref{frbc:eq:product-rho}:
+\eqref{frbc:eq:ep-b2}, \eqref{frbc:eq:ecp-c1}, \eqref{frbc:eq:ecp-c2-external}, \eqref{frbc:eq:ecp-c2-output}.\\[4pt]
+Derivative on the first output & (B.70) &
+\eqref{frbc:eq:ecp-relocation}--\eqref{frbc:eq:ecp-paper}.\\
 \bottomrule
 \end{tabular}
 \end{center}
-
-The corrected $i,j$ definitions reproduce the complete axion
-derivation notes dated 30 November 2026. The $b,c$ definitions
-give the same coefficients as Sections~1--5 of the expanded editor draft.
-Reference revision~2 evaluates the insertion-position sums,
-pairs the two contraction orientations, and groups the unit-weight
-translations in the exceptional expression. These exact rearrangements
-reduce the auxiliary notation without changing the coefficients.
-The editor draft's Section~9.7 gives the short general-input closure proof and
-Section~10.5 states the precise conditional theorem. The detailed
-analytic compatibility note gives the full proof and its independent
-audit. Every auxiliary definition needed to \emph{evaluate} the
-coefficients is included in this reference; those longer notes are
-needed only for the derivations.
 
 
 \label{fr:scope-end}
