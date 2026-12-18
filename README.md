@@ -210,7 +210,6 @@ Jacobi identities as linear equations and `assoc.linsolve.solve_sparse` solves t
 - Only the collected b_λ = b + λ̂²d and c_λ = c + λ̂²e are determined; no separate values are
   assigned to the diagrammatic b, d or c, e.
 - The sl(3) runs sample colour components rather than using all of them.
-- The transformation law of the axion towers E, F under the fibre SL(2) is assumed linear.
 - Pure Python: f and the scalar coefficients are fast; large associativity solves take minutes.
 - `api.kpq`: the chain (K) scalars are cheap at any practical loop order. The product (P, Q) scalars
   build a table of diagram weights once per loop order and process (0.4 s at five loops, about 9 s

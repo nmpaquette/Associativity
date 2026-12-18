@@ -373,8 +373,10 @@ class Paper:
 # ---------------------------------------------------------------------------------------
 # Fibre SL(2) ("Lorentz") covariance.
 #
-# The towers transform linearly: with X[t1,t2] the coefficient of v1^t1 v2^t2 (no factorials,
-# as fixed by the tree OPEs (2.12)-(2.15)), the raising and lowering generators act by
+# This is the sl(2)_+ flavour symmetry of paper section 2.5: every tower X[t1,t2], the axion
+# towers E and F included, is a representation of highest weight (t1 + t2)/2.  With X[t1,t2] the
+# coefficient of v1^t1 v2^t2 (no factorials, as fixed by the tree OPEs (2.12)-(2.15)), the
+# raising and lowering generators act by
 #     D+ X[t1,t2] = t2 X[t1+1,t2-1],      D- X[t1,t2] = t1 X[t1-1,t2+1]
 # on every tower, as derivations of normal-ordered products commuting with d/dz.
 # Covariance of the OPE means   D [g h]_q = [Dg h]_q + [g Dh]_q   for all generators g, h.
