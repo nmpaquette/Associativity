@@ -154,20 +154,28 @@ Worked examples, each run as `PYTHONPATH=. python examples/NAME.py` from the rep
 
 ## Status of the coefficients
 
-Equation numbers are those of the formula reference. `python -m assoc status` prints the same
-information, and [docs/status.md](docs/status.md) has the details and the open questions.
+The "Reference" column gives equation numbers of the formula reference, the "Paper" column those of
+the paper. `python -m assoc status` prints the status of each coefficient, and
+[docs/status.md](docs/status.md) has the details and the open questions.
 
-| Coefficient | OPE | Formula | Code |
-|---|---|---|---|
-| f | J̃ J | (2.5), (2.10) | `api.f` |
-| a | J J → J J̃ᵐ | (3.2) | `api.a` |
-| g, h₁, h₂ | J J → E J̃ᵐ | (3.3)–(3.5) | `api.g`, `api.h1`, `api.h2` |
-| k, l | F J | (3.6), (3.7) | `api.k`, `api.l` |
-| a∗, d∗, e∗, h∗ | matter | (3.11)–(3.14) | inside `Theory.ope` |
-| i | J J → F J̃ᵐ | (4.2) | `api.i` |
-| j | E J | (4.4)–(4.5) | `api.j` |
-| b_λ, c_λ on the tensors K, P_p, Q_p | J J → J̃ᵐ, double and simple pole | Section 5 | `api.kpq` (scalars), `Theory.poles` (operators) |
-| the same poles, component by component | | direct recursion from associativity | `api.poles` |
+| Coefficient | OPE | Reference | Paper | Code |
+|---|---|---|---|---|
+| f | J̃ J | (2.5), (2.10) | (3.44), (3.46) | `api.f` |
+| a | J J → J J̃ᵐ | (3.2) | Section 3.2 | `api.a` |
+| g, h₁, h₂ | J J → E J̃ᵐ | (3.3)–(3.5) | Section 3.2 | `api.g`, `api.h1`, `api.h2` |
+| k, l | F J | (3.6), (3.7) | Section 3.2 | `api.k`, `api.l` |
+| a∗, d∗, e∗, h∗ | matter | (3.11)–(3.14) | Section 3.2, (3.13) | inside `Theory.ope` |
+| i | J J → F J̃ᵐ | (4.2) | Section 3.2, App. B.4 | `api.i` |
+| j | E J | (4.4)–(4.5) | Section 3.2, App. B.3 | `api.j` |
+| b_λ, c_λ: decomposition on K, P_p, Q_p | J J → J̃ᵐ, double and simple pole | (5.2) | (3.16), (3.17) | `Theory.poles` (operators) |
+| b on the chain K | double pole | (5.3)–(5.4) | (B.50)–(B.51) | `api.kpq(...)['B']['K']` |
+| b₁,ₚ on P_p | double pole | (5.9) | (B.60) | `api.kpq(...)['B']['P'][p]` |
+| b₂,ₚ on Q_p | double pole | (5.8); p = 0 also (5.5) | (B.65) | `api.kpq(...)['B']['Q'][p]` |
+| c_s on the chain K | simple pole | (5.10)–(5.11) | (B.50)–(B.52) | `api.kpq(...)['C']['K'][s]` |
+| c₁,ₚ;ₛ on P_p | simple pole | (5.13) | (B.64) | `api.kpq(...)['C']['P'][p][s]` |
+| c₂,ₚ;ₛ on Q_p | simple pole | (5.15)–(5.16) | (B.66)–(B.69) | `api.kpq(...)['C']['Q'][p][s]` |
+| c_λ with the derivative on the first output | simple pole | (5.18)–(5.19) | (B.70) | `Theory.poles` |
+| the same poles, component by component | | direct recursion from associativity | | `api.poles` |
 
 b_λ = b + λ̂²d and c_λ = c + λ̂²e are the complete J̃-only poles; only these totals are determined.
 
