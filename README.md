@@ -93,8 +93,15 @@ api.kpq(2, (1, 1), (1, 1), ((0, 0), (0, 0)))
 T.poles(2, (1, 1), (1, 1), 'E12', 'E21')      # the same, contracted with T's tensors, as operators
 ```
 
-K (the chain of paper eq. (3.14)) multiplies ν; the chain products P_p and Q_p multiply λ². Definitions
-and index conventions are at the top of `assoc/kpq.py`. `Theory` uses these formulas by default
+K (the chain of paper eq. (3.14)) multiplies ν; the chain products P_p and Q_p multiply λ². They are
+the two tensor structures in paper eq. (3.16), reference eq. (5.2): for m outputs,
+
+    P_p = K^{d₁e} K_{ea}^{d₂…d_p} · K^{d_{p+1}f} K_{fb}^{d_{p+2}…d_m}             p = 1, …, m−1
+    Q_p = K_{ab}^{d₁…d_p} · K^{d_{p+1}e} K^{d_m f} K_{ef}^{d_{p+2}…d_{m−1}}       p = 0, …, m−2
+
+In P_p the two currents a and b sit on different chains, with p outputs on the first; in Q_p they
+sit on the same chain with p outputs, and the remaining outputs form a closed chain. The same
+definitions, with the index conventions for the simple pole, are at the top of `assoc/kpq.py`. `Theory` uses these formulas by default
 (`route='formula'`); `route='recursion'` uses the direct recursion instead, which is slower and
 agrees wherever compared.
 
@@ -140,6 +147,7 @@ Worked examples, each run as `PYTHONPATH=. python examples/NAME.py` from the rep
   For f, the first subscript is the label of J̃ and the second that of J.
 - **Colour tensors.** K^{d₁…dₙ}_{ab} is the chain of paper eq. (3.14), with K^d_{ab} = −f_ab^d and
   the empty chain −K_ab; tree level is the m = 0 member of every family, with f⁽⁰⁾ = −1.
+  The chain products P_p, Q_p are defined under [Quick start](#quick-start) (paper eq. (3.16)).
 - **λ̂.** λ̂² = −λ²/(48π²), with Tr_adj X⁴ − Tr_R X⁴ = λ² (tr_fund X²)².
 - The table at the top of `assoc/api.py` lists, for each coefficient, the colour tensor,
   the operator and the power of ħ it multiplies.
