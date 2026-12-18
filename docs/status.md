@@ -64,7 +64,7 @@ package, and compare.
 | b₂,ₚ (5.8) | 2–4 | 1,383 | equal |
 | b₁,ₚ (5.9) | 2–4 | 1,383 | equal |
 | c₁,ₚ;ₛ and c₂,ₚ;ₛ (5.13)–(5.16) | 2–4 | 7,948 | equal |
-| every number quoted in Section 6, and the example below (5.9) | | 39 | equal |
+| every number quoted in Section 6, and the paper's example (B.59), quoted below (5.9) | | 39 | equal |
 
 **Formulas = direct recursion**, operator coefficient by operator coefficient: 379 coefficients
 through three loops in sl(2) with N_f = 0, 2, 3, 8 and in sl(3) (`tests/test_kpq.py`), and 378

@@ -80,7 +80,7 @@ def test_kpq_products_against_reference():
                     assert ref.c2(m, p, s, t, r, rel) == -3 * got['C']['Q'][p][s], (m, t, r, ks, p, s)
             n += 1
     Zr, E1, E2 = (0, 0), (1, 0), (0, 1)
-    t, r = (4, 0), (0, 4)                                            # the example below reference eq. (5.9)
+    t, r = (4, 0), (0, 4)                                            # paper eq. (B.59), quoted below reference eq. (5.9)
     assert -3 * (api.kpq(3, t, r, (Zr, E1, E2))['B']['P'][1] - api.kpq(3, t, r, (Zr, E2, E1))['B']['P'][1]) == Fr(-1, 2)
     print(f"ok test_kpq_products_against_reference ({n} label sets)")
 

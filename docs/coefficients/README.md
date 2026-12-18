@@ -105,7 +105,7 @@ The reference uses the paper's simple gauge algebras and real matter representat
 
 Section 6 provides tree signs, one-loop checks, all-order scalar checks, a complete two-loop tensor example, and a nonminimal two-loop check. The checks include the hatted coupling, product tensor structures, and the multiplicity from relocating derivative marks.
 
-The formulas as printed in the PDF are transcribed and compared, in exact arithmetic, with the code of this repository (see [In the code](#in-the-code) and [`docs/status.md`](../status.md)): $f$ on 159 label sets, $i$ on 236, $j$ on 511, the single-chain $b,c_s$ on 1,060, $b_{2,p}$ and $b_{1,p}$ on 1,383 each, and the product $c$ on 7,948, through four loops. An example of (5.9) included in the PDF is
+The formulas as printed in the PDF are transcribed and compared, in exact arithmetic, with the code of this repository (see [In the code](#in-the-code) and [`docs/status.md`](../status.md)): $f$ on 159 label sets, $i$ on 236, $j$ on 511, the single-chain $b,c_s$ on 1,060, $b_{2,p}$ and $b_{1,p}$ on 1,383 each, and the product $c$ on 7,948, through four loops. An example of (5.9) included in the PDF, which is the paper's (B.59), is
 
 $$
  \underset{((4,0),(0,4))}{\overset{(3)}{b_{1,1}}}\bigl(0,(1,0),(0,1)\bigr)
