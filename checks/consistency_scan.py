@@ -14,7 +14,7 @@ identity used along the way and three operator-level necessary conditions:
   cov     fibre-SL(2) covariance of the assembled poles under D+ and D-.
   rec     formula = direct recursion (assoc/determine.py) at the given level.
 
-    PYTHONPATH=. python3 research/checks/consistency_scan.py ward:3:3,1:1,3 skew:sl:2:3:3:3,1:1,3 ...
+    PYTHONPATH=. python3 checks/consistency_scan.py ward:3:3,1:1,3 skew:sl:2:3:3:3,1:1,3 ...
     (theory fields for skew/cov/rec:  family:N:nf:m:t:r[:pairs])
 """
 import random

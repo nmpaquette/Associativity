@@ -6,7 +6,7 @@ is the closed form.  Imposed: every J J J identity whose labels sum to one of TO
 fibre-SL(2) covariance of the J J OPE.  Nothing is assumed about J[0].  The system is solved
 exactly and the remaining freedom is reported.
 
-    PYTHONPATH=. python3 research/checks/two_loop_solve.py [su2|sl3] [sample] [ifixed] [jfree]
+    PYTHONPATH=. python3 checks/two_loop_solve.py [su2|sl3] [sample] [ifixed] [jfree]
 
 ifixed   keep i at its closed form (reference eq. (4.2)) instead of solving for it
 jfree    also leave j unknown, adding the E J J identities and covariance of E J

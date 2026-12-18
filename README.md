@@ -174,8 +174,8 @@ b_λ = b + λ̂²d and c_λ = c + λ̂²e are the complete J̃-only poles; only 
 | `assoc/algebra.py`, `assoc/linsolve.py` | Lie-algebra data; exact linear solving |
 | `tests/` | regression suite |
 | `examples/` | short runnable examples |
-| `research/checks/` | the scripts behind the checks in `docs/status.md`; see `research/checks/README.md` |
-| `research/engine/` | logs of the long validation runs |
+| `checks/` | the scripts behind the checks in `docs/status.md`; see `checks/README.md` |
+| `checks/logs/` | logs of the long validation runs |
 
 ## Tests
 
@@ -196,7 +196,7 @@ algebra through order ħ^N with chosen coefficients left unknown (`mode={'i': 'f
 two-loop and higher b, c are unknown unless supplied); `Paper.equations(triples)` returns the
 Jacobi identities as linear equations and `assoc.linsolve.solve_sparse` solves them exactly
 (modular elimination, rational reconstruction, then exact verification against every equation).
-`research/checks/two_loop_solve.py` is the worked example.
+`checks/two_loop_solve.py` is the worked example.
 
 ## Known limitations
 

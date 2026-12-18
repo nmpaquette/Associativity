@@ -186,7 +186,7 @@ class Paper:
             # b^(n) (pole 2) and c^(n) (pole 1, derivative on the first Jt): the complete poles
             if n == 1 and self.N > 1:
                 # one loop: b = (t2 r1 - t1 r2)/6 and c = b/2 on the chain K (checked by
-                # research/checks/engine_one_loop.py); zero if a label is 0
+                # checks/engine_one_loop.py); zero if a label is 0
                 if t != (0, 0) and r != (0, 0):
                     b1 = Fraction(t[1] * r[0] - t[0] * r[1], 6)
                     c1 = b1 / 2

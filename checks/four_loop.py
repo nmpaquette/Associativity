@@ -7,7 +7,7 @@ Stages (each solved with all J J J identities at its label totals + covariance o
   four loops  at (4,4)
 Lower orders are cached in <dir>.  This is the first time f, a, i, j, g, h, k, l enter at four loops.
 
-    PYTHONPATH=. python3 research/checks/four_loop.py <dir> [su2|sl2]
+    PYTHONPATH=. python3 checks/four_loop.py <dir> [su2|sl2]
 """
 import os, pickle, sys, time
 from assoc.algebra import su2_eps, sl

@@ -6,7 +6,7 @@ from math import factorial
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-sys.path.insert(0, os.path.join(ROOT, 'research', 'checks'))       # the independent transcriptions
+sys.path.insert(0, os.path.join(ROOT, 'checks'))       # the independent transcriptions
 from assoc import api, kpq
 from assoc.fcoeff import compositions
 from assoc.theory import Theory
@@ -40,7 +40,7 @@ def test_kpq_values():
 
 def test_kpq_chain_against_reference():
     """The K sector as evaluated (closed factorial weights, one pass: _chain_core) against a direct
-    transcription of reference eqs. (5.4), (5.10)-(5.11), research/checks/reference_formulas.py."""
+    transcription of reference eqs. (5.4), (5.10)-(5.11), checks/reference_formulas.py."""
     import reference_formulas as ref
     pts = 0
     for m, t, r in ((2, (3, 1), (2, 3)), (3, (3, 1), (1, 3)), (3, (3, 2), (1, 3)), (4, (4, 1), (0, 4))):
@@ -58,7 +58,7 @@ def test_kpq_chain_against_reference():
 def test_kpq_products_against_reference():
     """The P, Q sectors as evaluated (products of two j's; paired contractions with integer weight
     tables) against a direct transcription of reference eqs. (5.6)-(5.17),
-    research/checks/reference_products.py.  The full comparison is that script itself."""
+    checks/reference_products.py.  The full comparison is that script itself."""
     import random
     import reference_products as ref
     rnd = random.Random(7)

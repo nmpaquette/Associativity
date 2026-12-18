@@ -1,6 +1,6 @@
 """Tree-level (order hbar^0) and order-hbar^1 'tree' axion terms: Jacobi for all triples.
 
-    PYTHONPATH=. python3 research/checks/engine_tree.py
+    PYTHONPATH=. python3 checks/engine_tree.py
 """
 import sys, time
 from itertools import product

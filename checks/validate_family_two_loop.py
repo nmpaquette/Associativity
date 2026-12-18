@@ -2,7 +2,7 @@
 on the lowering direction.  Unlike the minimal level (2,2), this fails for anomalous matter content
 (negative control included).
 
-    PYTHONPATH=. python3 research/checks/validate_family_two_loop.py
+    PYTHONPATH=. python3 checks/validate_family_two_loop.py
 """
 import random, time
 from itertools import product

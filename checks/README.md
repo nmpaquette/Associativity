@@ -1,14 +1,14 @@
 # Check scripts
 
-These are the scripts behind the statements in [`docs/status.md`](../../docs/status.md). Run any
+These are the scripts behind the statements in [`docs/status.md`](../docs/status.md). Run any
 of them from the project root:
 
 ```sh
-PYTHONPATH=. python3 research/checks/<name>.py
+PYTHONPATH=. python3 checks/<name>.py
 ```
 
 Each script's docstring gives its arguments. They are scripts, not modules: most run on import.
-The quick regression tests are in `tests/`; logs of the long runs are in `research/engine/`.
+The quick regression tests are in `tests/`; logs of the long runs are in `checks/logs/`. Scripts that take a cache directory (`three_loop.py`, `four_loop.py`, `determine_validate.py`) store solved systems there as `.pkl` files, which are not tracked; `checks/cache/` is the conventional place.
 
 ## The formulas against the reference
 

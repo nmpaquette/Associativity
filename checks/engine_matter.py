@@ -1,6 +1,6 @@
 """Matter sector with the general engine: sl(2) with N_f (F + Fbar), N_f = 8 (axion decouples).
 
-    PYTHONPATH=. python3 research/checks/engine_matter.py [N] [L] [nf]
+    PYTHONPATH=. python3 checks/engine_matter.py [N] [L] [nf]
 """
 import sys, time
 from itertools import product

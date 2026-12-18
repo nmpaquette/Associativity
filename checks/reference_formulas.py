@@ -7,7 +7,7 @@ of the reference.  Units: the reference keeps u = 1/(16 pi^2)
 inside the coefficients, the package strips u^m; a product scalar X of the reference (multiplying
 lam-hat^2, order u^(m-1)) is -3 times the package's P or Q scalar (multiplying lambda^2, units u^m).
 
-    PYTHONPATH=. python3 research/checks/reference_formulas.py
+    PYTHONPATH=. python3 checks/reference_formulas.py
 """
 import sys
 import time

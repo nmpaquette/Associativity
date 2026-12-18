@@ -2,7 +2,7 @@
 are the closed forms; b, c are unknown on a general tensor basis and solved for, with no loop terms
 when a label is 0.  The solution is compared with b = -det(t, r)/6, c = b/2.
 
-    PYTHONPATH=. python3 research/checks/engine_one_loop.py [su2|sl3] [L]
+    PYTHONPATH=. python3 checks/engine_one_loop.py [su2|sl3] [L]
 """
 import sys, time
 from fractions import Fraction as Fr

@@ -42,8 +42,8 @@ summed over.  Its weight in each scalar depends only on the order of the labels,
 values, so the weights are computed once per loop order (integer tables, _tables) and each
 scalar is then a dot product with the values of the contractions at the given labels.
 
-Checks: research/checks/reference_formulas.py and reference_products.py transcribe the
-reference independently of this module; research/checks/sufficiency.py tests the complete
+Checks: checks/reference_formulas.py and reference_products.py transcribe the
+reference independently of this module; checks/sufficiency.py tests the complete
 J J J Jacobi identity with these values; api.STATUS['kpq'] has the summary.
 
 Internal labels: A = 0 and B = 1 are the two external currents, Z = 2 an inserted third current,

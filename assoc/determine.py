@@ -16,8 +16,7 @@ where the support condition min(|t|, |r|) >= m fails.  One loop is the closed-fo
 The recursion is evaluated with the general engine of assoc/ope.py, so nothing is specific to a
 gauge algebra or to the axion-only theory.  It is a NECESSARY condition: it returns the unique
 candidate and does not by itself prove the remaining Jacobi identities.  For those see
-docs/status.md, research/checks/sufficiency.py and Section 7 of the formula reference in
-docs/coefficients/.  The closed formulas for the same poles are in assoc/kpq.py.
+docs/status.md, checks/sufficiency.py and Appendix B.6 of the paper.  The closed formulas for the same poles are in assoc/kpq.py.
 
     D = Determiner(su2_eps())                       # or Determiner(g, make=...) with matter
     D.poles(2, (1, 1), (1, 1), a, e)                # -> {1: C element, 2: B element}

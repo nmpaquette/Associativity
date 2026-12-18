@@ -4,7 +4,7 @@ fibre-SL(2) covariance imposed (assoc/solve.py).
 Stage 1: two-loop b, c at every label total a three-loop equation can reach (cached).
 Stage 2: three-loop b, c from the J J J identities at the given totals + SL(2) covariance.
 
-    PYTHONPATH=. python3 research/checks/three_loop.py <cache dir> [su2] [totals such as 3,3 3,4 4,3]
+    PYTHONPATH=. python3 checks/three_loop.py <cache dir> [su2] [totals such as 3,3 3,4 4,3]
 """
 import os, pickle, sys, time
 from assoc.algebra import su2_eps, sl

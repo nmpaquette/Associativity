@@ -1,7 +1,7 @@
 """Validate assoc/determine.py (direct determination of the full J J poles) against the engine's
 exact solutions of the complete J J J + covariance systems.
 
-    PYTHONPATH=. python3 research/checks/determine_validate.py research/engine [su2] [matter] [sl3]
+    PYTHONPATH=. python3 checks/determine_validate.py checks/cache [su2] [matter] [sl3]
 """
 import os, pickle, sys, time
 from fractions import Fraction as Fr

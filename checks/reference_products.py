@@ -11,7 +11,7 @@ compared with api.kpq:
 Units: a reference product scalar X (order u^(m-1), multiplying lam-hat^2) is -3 times the
 package's scalar; the package's C entries are the reference's c at the relocated labels k^[s].
 
-    PYTHONPATH=. python3 research/checks/reference_products.py [MAX_M]      (default 4)
+    PYTHONPATH=. python3 checks/reference_products.py [MAX_M]      (default 4)
 """
 import sys
 import time

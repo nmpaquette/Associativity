@@ -2,7 +2,7 @@
 colour components: all rows must be solvable with the one-loop b, c on invariant tensors, J[0]
 tree-level) and, at two loops, independence of the full J J poles of the lowering direction.
 
-    PYTHONPATH=. python3 research/checks/validate_family.py sp 2      |  so 8  |  sl 4
+    PYTHONPATH=. python3 checks/validate_family.py sp 2      |  so 8  |  sl 4
 """
 import random, sys, time
 from itertools import product

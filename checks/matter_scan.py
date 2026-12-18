@@ -9,7 +9,7 @@ solved for several N_f.  Tests:
          (2h - T(R)) * [chain part]  +  lam2 * [e part]
      built from the pure numbers found in sl(3) (which has 2h = 6, lam2 = -3).
 
-    PYTHONPATH=. python3 research/checks/matter_scan.py [2|3] [N_f values...]
+    PYTHONPATH=. python3 checks/matter_scan.py [2|3] [N_f values...]
 """
 import sys, time
 from fractions import Fraction as Fr

@@ -6,7 +6,7 @@ component (p, q) of the Jacobi identity of three J's is evaluated, at every orde
 labels t + r + s = T (no unit label required).  J J J is the only family of triples in which b, c
 enter (Jt-only terms have regular OPE with Jt, E, F and matter fields act on them trivially).
 
-    PYTHONPATH=. python3 research/checks/sufficiency.py FAMILY:N[:NF] M T1,T2 [T1,T2 ...]
+    PYTHONPATH=. python3 checks/sufficiency.py FAMILY:N[:NF] M T1,T2 [T1,T2 ...]
                  [--sample K] [--seed S] [--break X] [--all-orderings]
 
 --sample K        K random colour triples per label triple (default: all)

@@ -7,7 +7,7 @@ assoc.determine (direct recursion from associativity).
          chains * nu/6   +   every other group * lambda^2/9
      for both the simple pole and the double pole.
 
-    PYTHONPATH=. python3 research/checks/four_loop_matter_scan.py [N_f values ...]
+    PYTHONPATH=. python3 checks/four_loop_matter_scan.py [N_f values ...]
 """
 import sys, time
 from fractions import Fraction as Fr

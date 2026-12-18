@@ -79,7 +79,7 @@ class Theory:
         self.lam_sq = Fraction(lam_sq)
         self.lam2 = -self.lam_sq / 3                       # lam-hat^2 in units of u = 1/(16 pi^2)
         # anomaly rule agreed with the author's D^(4)(Ad)/D^(4)(F) (so: N - 8, sp: 2N + 8, lambda^2 = 3).
-        # tested = two-loop compatibility checked (research/checks/validate_family_two_loop.py), sampled colours
+        # tested = two-loop compatibility checked (checks/validate_family_two_loop.py), sampled colours
         self.tested = (family, N) in (('sl', 2), ('sl', 3), ('sl', 4), ('so', 8), ('sp', 2))
         lam2 = self.lam2
         copies = nf // 2 if family == 'sp' else nf

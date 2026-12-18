@@ -3,7 +3,7 @@
 This page says how far each formula in the package has been tested and what remains open. The
 formulas themselves are in the [formula reference](coefficients/closed_form_coefficients_reference.pdf);
 equation numbers below are the reference's. Every check named here is a script in
-[`research/checks/`](../research/checks/README.md) or a test in `tests/`, and every comparison is
+[`checks/`](../checks/README.md) or a test in `tests/`, and every comparison is
 in exact rational arithmetic.
 
 ## The coefficients

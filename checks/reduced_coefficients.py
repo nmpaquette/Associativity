@@ -22,7 +22,7 @@ closed forms found for the reduced coefficients at two loops (units u^2; chain o
 One loop: b_K = -Omega_1/6 for all degrees.  Found by exact fitting on T, R = 2..12 (rational ones)
 and R = 2..29 (harmonic ones); conjectural beyond the ranges checked here.
 
-    PYTHONPATH=. python3 research/checks/reduced_coefficients.py [max degree, default 9]
+    PYTHONPATH=. python3 checks/reduced_coefficients.py [max degree, default 9]
 """
 import sys
 from fractions import Fraction as Fr
