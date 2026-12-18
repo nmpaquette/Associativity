@@ -123,7 +123,14 @@ python -m assoc list i 1 1,1 1,2                     # all non-zero entries, as 
 python -m assoc status                               # status of every coefficient
 ```
 
-Worked examples: `examples/quickstart.py` and `examples/named_tensors.py`.
+Worked examples, each run as `PYTHONPATH=. python examples/NAME.py` from the repository root:
+
+| Example | Shows |
+|---|---|
+| `quickstart.py` | choose a theory and read off an OPE by colour components |
+| `ope_question.py` | an OPE with open colour indices, with and without a theory's numbers |
+| `select_terms.py` | pick particular terms out of an OPE, and how they collapse to one number per operator in a chosen theory |
+| `named_tensors.py` | the all-loop J J poles as scalars on the tensors K, P, Q |
 
 ## Conventions
 
