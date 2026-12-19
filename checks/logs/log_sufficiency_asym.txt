@@ -1,0 +1,17 @@
+Theory(SU(4), nf = 8 + one antisymmetric flavour; no axion; C_A - T(R) = -12); J J J through 2 loops
+  total (3, 3): 228 triples; non-zero Jacobi coefficients by order: none  [33s]
+  total (3, 4): 336 triples; non-zero Jacobi coefficients by order: none  [115s]
+PASS
+Theory(SU(4), nf = 8 + one antisymmetric flavour; no axion; C_A - T(R) = -12); J J J through 3 loops
+  total (3, 3): 228 triples; non-zero Jacobi coefficients by order: none  [51s]
+  total (3, 4): 336 triples; non-zero Jacobi coefficients by order: none  [267s]
+PASS
+Theory(SU(4), nf = 8 + one antisymmetric flavour; no axion; C_A - T(R) = -12); J J J through 2 loops; CONTROL: K sector x 11/10
+  total (3, 4): 336 triples; non-zero Jacobi coefficients by order: {2: 12218}  [115s]
+FAIL (12218 non-zero coefficients)
+Theory(SU(4), nf = 8 + one antisymmetric flavour; no axion; C_A - T(R) = -12); J J J through 3 loops; CONTROL: K sector x 11/10
+  total (3, 4): 336 triples; non-zero Jacobi coefficients by order: {3: 18347}  [251s]
+FAIL (18347 non-zero coefficients)
+Theory(SU(4), nf = 8 + one antisymmetric flavour; no axion; C_A - T(R) = -12); J J J through 3 loops; CONTROL: P sector x 11/10
+  total (3, 4): 336 triples; non-zero Jacobi coefficients by order: none  [249s]
+PASS

@@ -6,7 +6,7 @@ component (p, q) of the Jacobi identity of three J's is evaluated, at every orde
 labels t + r + s = T (no unit label required).  J J J is the only family of triples in which b, c
 enter (Jt-only terms have regular OPE with Jt, E, F and matter fields act on them trivially).
 
-    PYTHONPATH=. python3 checks/sufficiency.py FAMILY:N[:NF] M T1,T2 [T1,T2 ...]
+    PYTHONPATH=. python3 checks/sufficiency.py FAMILY:N[:NF] M T1,T2 [T1,T2 ...]      (or sl:N:asym)
                  [--sample K] [--seed S] [--break X] [--all-orderings]
 
 --sample K        K random colour triples per label triple (default: all)
@@ -21,15 +21,14 @@ from fractions import Fraction as Fr
 from itertools import product
 
 from assoc import kpq
-from assoc.theory import Theory
+from assoc.theory import from_spec
 
 ap = argparse.ArgumentParser()
 ap.add_argument('theory'); ap.add_argument('m', type=int); ap.add_argument('totals', nargs='+')
 ap.add_argument('--sample', type=int, default=0); ap.add_argument('--seed', type=int, default=1)
 ap.add_argument('--break', dest='brk', default=None); ap.add_argument('--all-orderings', action='store_true')
 ns = ap.parse_args()
-parts = ns.theory.split(':')
-T = Theory(int(parts[1]), nf=int(parts[2]) if len(parts) > 2 else None, family=parts[0])
+T = from_spec(ns.theory)
 m = ns.m
 g = T.g
 rnd = random.Random(ns.seed)

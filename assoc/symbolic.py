@@ -339,7 +339,7 @@ def contract(terms, T, a, b):
         elif name == 'J':
             ten = dict(g.jtensor(n).get(b, ()))
         else:
-            if not T.nf:
+            if not T.has_matter:
                 continue
             rep = rep or T._det.P(1).rep
             ten = dict(rep.G(par, 'g', a, 'g', b))

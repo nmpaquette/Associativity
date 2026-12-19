@@ -6,6 +6,10 @@
                                                    algebra m t r a e  [--nf N]
     python -m assoc ope 3 0 2 J:E12:1,1 J:E21:1,1  every m-loop term of X(z) Y(0) in a chosen theory:
                                                    N nf m X Y; generators J:a:t, Jt:a:t, E:t, F:t, M:i:t, Mt:i:t
+    python -m assoc ope --theory sl:4:asym 2 J:E12:2,1 J:E21:1,2
+                                                   the same in another theory: m X Y with --theory so:8, sp:2,
+                                                   sl:N:nf, or sl:N:asym (SU(N) with 8 flavours and one
+                                                   antisymmetric flavour; matter indices by name, M:A9_1_2:1,0)
     python -m assoc terms 3 "J[3,0] J[0,4]"        every 3-loop term of J_a[3,0](z) J_b[0,4](0) with open colour
                                                    indices: coefficient x named tensor x operator.  Pairs J J,
                                                    Jt J, E J, F J.  Options: --theory sl:3 (or sl:2:3, so:10,
@@ -29,6 +33,11 @@ def _pair(s):
     return (int(x), int(y))
 
 
+def _theory(spec):
+    from .theory import from_spec
+    return from_spec(spec)
+
+
 def _show(v):
     return [str(x) for x in v] if isinstance(v, list) else str(v)
 
@@ -39,7 +48,7 @@ def main(argv=None):
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--float", action="store_true", help="also print the value times (16 pi^2)^(-m)")
     p.add_argument("--nf", type=int, default=0, help="for poles: number of matter flavours (F + Fbar)")
-    p.add_argument("--theory", help="for terms: family:N[:nf], e.g. sl:3, sl:2:8, so:10, sp:2; sl:N:asym for SU(N) with 8 flavours and one antisymmetric flavour")
+    p.add_argument("--theory", help="for terms and ope: family:N[:nf], e.g. sl:3, sl:2:8, so:10, sp:2; sl:N:asym for SU(N) with 8 flavours and one antisymmetric flavour")
     p.add_argument("--nu", help="for terms: value of nu = C_A - T(R)")
     p.add_argument("--lam2", help="for terms: value of lambda_{g,R}^2")
     p.add_argument("--matter", action="store_true", help="for terms: include the matter-bilinear terms of J J")
@@ -54,23 +63,38 @@ def main(argv=None):
         return 0
     if ns.command == "ope":
         from .theory import Theory
-        if len(ns.args) != 5:
-            p.error("need: N nf m X Y")
-        T = Theory(int(ns.args[0]), int(ns.args[1]))
+        if ns.theory:
+            if len(ns.args) != 3:
+                p.error("with --theory need: m X Y")
+            try:
+                T = _theory(ns.theory)
+            except (ValueError, IndexError) as e:
+                p.error(str(e) or "cannot read --theory")
+            m, sx, sy = ns.args
+        else:
+            if len(ns.args) != 5:
+                p.error("need: N nf m X Y   (or --theory family:N[:nf|asym] m X Y)")
+            T = Theory(int(ns.args[0]), int(ns.args[1]))
+            m, sx, sy = ns.args[2:]
+        named = T.matter == 'asym'                     # matter indices by name (Theory.matter_labels)
         def gen(spec):
             parts = spec.split(":")
             if parts[0] in ("E", "F"):
                 return (parts[0], _pair(parts[1]))
-            idx = parts[1] if (parts[0] in ("J", "Jt") and not parts[1].isdigit()) else int(parts[1])
+            idx = int(parts[1]) if parts[1].isdigit() else parts[1]
             return (parts[0], idx, _pair(parts[2]))
-        res = T.ope(gen(ns.args[3]), gen(ns.args[4]), int(ns.args[2]))
+        try:
+            res = T.ope(gen(sx), gen(sy), int(m))
+        except ValueError as e:
+            p.error(str(e))
+        labels = T.matter_labels if named else None
         def fmt(mono):
             out = []
             for typ, idx, k, n in mono:
-                name = T.generators[idx] if typ in ("J", "Jt") else idx
+                name = T.generators[idx] if typ in ("J", "Jt") else labels[idx] if named and idx is not None else idx
                 out.append("d" * n + typ + ("" if idx is None else f"_{name}") + f"[{k[0]},{k[1]}]")
             return " ".join(out)
-        print(json.dumps({"theory": repr(T), "tested": T.tested, "X": ns.args[3], "Y": ns.args[4], "loops": int(ns.args[2]),
+        print(json.dumps({"theory": repr(T), "tested": T.tested, "X": sx, "Y": sy, "loops": int(m),
                           "term": res["prefactor"] + " * value * (16 pi^2)^-m * monomial / z^pole",
                           "poles": {str(q): {fmt(k): str(v) for k, v in sorted(d.items(), key=repr)}
                                     for q, d in sorted(res["poles"].items())}}, indent=1))
@@ -90,18 +114,18 @@ def main(argv=None):
         matter = ns.matter
         header = None
         if ns.theory:
-            from .theory import Theory
             parts = ns.theory.split(":")
             if len(parts) == 3 and parts[0] == 'sl' and parts[2] == 'asym':
                 # SU(N) with R = 8 (F + F*) + wedge^2 F + wedge^2 F*: the quartic anomaly cancels for every N
-                # without the axion, and C_A - T(R) = 2N - 16 - 2(N - 2) = -12.  Not a Theory (no colour
-                # components); only the two numbers are needed here.
+                # without the axion, and C_A - T(R) = 2N - 16 - 2(N - 2) = -12.  The open-index output
+                # needs only these two numbers, the same as Theory(N, matter='asym') computes
+                # (tests/test_asym.py), so the Lie algebra is not built here.
                 if int(parts[1]) < 2:
                     p.error("sl:N:asym needs N >= 2")
                 nu, lam = Fraction(-12), Fraction(0)
                 header = f"SU({int(parts[1])}) with 8 flavours and one antisymmetric flavour; no axion; C_A - T(R) = -12"
             else:
-                T = Theory(int(parts[1]), nf=int(parts[2]) if len(parts) > 2 else None, family=parts[0])
+                T = _theory(ns.theory)
                 nu, lam, header = T.nu, T.lam_sq, repr(T)
                 matter = matter and bool(T.nf)
         try:

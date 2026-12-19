@@ -1,5 +1,6 @@
 """Matter extension of assoc/paper.py: generators ('M', i, t) and ('Mt', i, t) (fermionic),
-with R = N_f copies of (fundamental + anti-fundamental) of sl(N).
+with R a direct sum of flavours: N_f copies of (fundamental + anti-fundamental) of sl(N) (or of the
+defining representation of so(N), sp(N)) and, for sl(N), copies of wedge^2 F + wedge^2 F* (class Rep).
 
 Conventions (paper sections 2.2, 3.2)
 -------------------------------------
@@ -31,7 +32,8 @@ paper.WEIGHT.update({'M': 1, 'Mt': 1})
 
 # Sign conventions, kept as named constants so the convention is visible in one place.  They are
 # fixed by associativity: of the 32 choices only this one satisfies the one-loop identities
-# (Mt M J), (M J J), (Mt J J), (M Mt J).
+# (Mt M J), (M J J), (Mt J J), (M Mt J).  They do not depend on the representation: the same identities
+# hold with them for wedge^2 F + wedge^2 F* (tests/test_asym.py).
 # SX = -1 means  g_{ij}^d = g^k_{a i} R_{kj} K^{ad} = +rho_a^k_i R_{kj} K^{ad}
 # (lower pair of g in the order (a, i)); with the other order a_* would change sign.
 SX = -1     # overall sign of g_{ij}^d relative to  g_{ia}^k R_{kj} K^{ad}
@@ -42,35 +44,78 @@ SH = 1      # sign of the loop (n >= 1) terms of h_*
 
 
 class Rep:
-    """N_f x (F + Fbar) of sl(N), built from the fundamental matrices g.gens."""
+    """Matter representation R as a direct sum of flavours, built from the defining matrices g.gens:
 
-    def __init__(self, g, nf, real=False):
-        self.g, self.nf = g, nf
+        nf   flavours  F + F*                  (real=True: nf copies of the real defining representation)
+        asym flavours  wedge^2 F + wedge^2 F*  (sl(N) only; real=False)
+
+    Indices run flavour by flavour, the nf defining flavours first.  Inside a flavour V + V* the
+    components of V come first, then those of V* in the same order, and the invariant pairing is
+    R(e_s, e*_s') = R(e*_s', e_s) = delta_{s s'}  (symmetric).  wedge^2 F has the basis
+    e_i ^ e_j (i < j, in lexicographic order) with  t_a (e_i ^ e_j) = t_a e_i ^ e_j + e_i ^ t_a e_j;
+    for N = 2 it is the trivial representation and for N = 3 it is F* (e_i ^ e_j = eps_ijk e*_k).
+    ``blocks`` lists the flavours as (offset, kind, dim V) with kind 'F' or 'A', and ``labels`` names
+    every index (see ``label``)."""
+
+    def __init__(self, g, nf, real=False, asym=0):
+        if asym and real:
+            raise ValueError("the antisymmetric square is set up for sl(N) only (real=False)")
+        self.g, self.nf, self.asym = g, nf, asym
         N = len(g.gens[0])
         self.real = real          # real=True: nf copies of the (real) defining representation itself
-        self.block = N if real else 2 * N
-        self.dim = nf * self.block
+        self.block = N if real else 2 * N               # size of one defining flavour
+        self.pairs = [(i, j) for i in range(N) for j in range(i + 1, N)]       # basis of wedge^2 F
+        self.blocks = [(fl * self.block, 'F', N) for fl in range(nf)]
+        for c in range(asym):
+            self.blocks.append((nf * self.block + c * 2 * len(self.pairs), 'A', len(self.pairs)))
+        self.dim = nf * self.block + asym * 2 * len(self.pairs)
+        self._flavour = [fl for fl, (o, kind, d) in enumerate(self.blocks) for _ in range(d if real else 2 * d)]
+        # the action on V, one sparse matrix per generator and kind:  act[kind][a][s] = [(j, (t_a)^j_s)]
+        # and its negative transpose, the action on V*
+        act = {'F': [[[(j, T[j][s]) for j in range(N) if T[j][s] != 0] for s in range(N)] for T in g.gens]}
+        if asym:
+            pos = {p: s for s, p in enumerate(self.pairs)}
+            act['A'] = []
+            for T in g.gens:
+                cols = []
+                for i, j in self.pairs:
+                    acc = {}
+                    for k in range(N):
+                        if T[k][i] != 0 and k != j:           # (t e_i) ^ e_j
+                            q, sg = (pos[(k, j)], 1) if k < j else (pos[(j, k)], -1)
+                            acc[q] = acc.get(q, 0) + sg * T[k][i]
+                        if T[k][j] != 0 and k != i:           # e_i ^ (t e_j)
+                            q, sg = (pos[(i, k)], 1) if i < k else (pos[(k, i)], -1)
+                            acc[q] = acc.get(q, 0) + sg * T[k][j]
+                    cols.append([(q, v) for q, v in sorted(acc.items()) if v != 0])
+                act['A'].append(cols)
+        dual = {}
+        for kind, mats in act.items():
+            dual[kind] = []
+            for cols in mats:
+                tr = [[] for _ in cols]
+                for s, col in enumerate(cols):
+                    for j, v in col:
+                        tr[j].append((s, -v))
+                dual[kind].append(tr)
         # rho[a][i] = [(j, rho_a^j_i)]
         self.rho = []
         for a in range(g.dim):
-            T = g.gens[a]
             col = {}
-            for fl in range(nf):
-                o = fl * self.block
-                for s in range(N):
-                    col[o + s] = [(o + j, T[j][s]) for j in range(N) if T[j][s] != 0]
+            for o, kind, d in self.blocks:
+                for s in range(d):
+                    col[o + s] = [(o + j, v) for j, v in act[kind][a][s]]
                     if not real:
-                        col[o + N + s] = [(o + N + j, -T[s][j]) for j in range(N) if T[s][j] != 0]
+                        col[o + d + s] = [(o + d + j, v) for j, v in dual[kind][a][s]]
             self.rho.append(col)
         self.Rup = {}
-        for fl in range(nf):
-            o = fl * self.block
-            for s in range(N):
+        for o, kind, d in self.blocks:
+            for s in range(d):
                 if real:
                     self.Rup[o + s] = [(o + s, Fraction(1))]
                 else:
-                    self.Rup[o + s] = [(o + N + s, Fraction(1))]
-                    self.Rup[o + N + s] = [(o + s, Fraction(1))]
+                    self.Rup[o + s] = [(o + d + s, Fraction(1))]
+                    self.Rup[o + d + s] = [(o + s, Fraction(1))]
         self.Rdn = self.Rup
         # index T(R):  Tr_R(rho_a rho_b) = T(R) K_ab
         a, b = next((a, b) for a in range(g.dim) for b in range(g.dim) if g.Kdn[a][b] != 0)
@@ -79,7 +124,50 @@ class Rep:
         self._F, self._step, self._G = {}, {}, {}
 
     def flavour(self, i):
-        return i // self.block
+        return self._flavour[i]
+
+    def index(self, flavour, component, bar=False):
+        """Index of a component of a flavour (0-based): for a defining flavour component = 0..N-1 of F
+        (bar=False) or F* (bar=True); for an antisymmetric flavour component = (i, j), i < j, or its
+        position in ``pairs``, of wedge^2 F (bar=False) or its dual (bar=True)."""
+        o, kind, d = self.blocks[flavour]
+        if kind == 'A' and not isinstance(component, int):
+            component = self.pairs.index(tuple(component))
+        if not 0 <= component < d:
+            raise ValueError("matter component out of range")
+        return o + (d if (bar and not self.real) else 0) + component
+
+    def label(self, i):
+        """Name of the matter index i, flavours and components counted from 1:  F3_2 and Fb3_2 are
+        the components e_2 of F and e*_2 of F* in flavour 3;  A9_1_2 and Ab9_1_2 are e_1 ^ e_2 of
+        wedge^2 F and its dual basis vector in flavour 9."""
+        fl = self._flavour[i]
+        o, kind, d = self.blocks[fl]
+        s = i - o
+        bar, s = ('b', s - d) if s >= d else ('', s)
+        comp = f"{s + 1}" if kind == 'F' else "%d_%d" % tuple(x + 1 for x in self.pairs[s])
+        return f"{kind}{bar}{fl + 1}_{comp}"
+
+    @property
+    def labels(self):
+        return [self.label(i) for i in range(self.dim)]
+
+    def quartic(self, x):
+        """Tr_R X^4 for X = sum_a x[a] t_a."""
+        tot = 0
+        seen = {}
+        for o, kind, d in self.blocks:
+            if kind not in seen:
+                X = [[0] * d for _ in range(d)]
+                for a, xa in enumerate(x):
+                    if xa:
+                        for s in range(d):
+                            for j, v in self.rho[a][o + s]:
+                                X[j - o][s] += xa * v
+                X2 = [[sum(X[i][k] * X[k][j] for k in range(d)) for j in range(d)] for i in range(d)]
+                seen[kind] = sum(X2[i][k] * X2[k][i] for i in range(d) for k in range(d))
+            tot += seen[kind] * (1 if self.real else 2)
+        return tot
 
     # F[(Atype, curtype)][cur] = [(A, E, F^A_{cur E})]
     def F(self, At, ct):
@@ -162,9 +250,9 @@ class Rep:
 
 
 class PaperMatter(Paper):
-    def __init__(self, g, order, nf, real=False, **kw):
+    def __init__(self, g, order, nf, real=False, asym=0, **kw):
         super().__init__(g, order, **kw)
-        self.rep = Rep(g, nf, real=real)
+        self.rep = Rep(g, nf, real=real, asym=asym)
         self.colour = g.CA - self.rep.TR
         self.alg.parity = lambda x: 1 if x[0] in ('M', 'Mt') else 0
 

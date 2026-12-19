@@ -43,7 +43,7 @@ python -m assoc ope 3 0 2 J:E12:1,1 J:E21:1,1        # N nf loops X Y
 
 Every term of X(z) Y(0) at that order is returned in the paper's normalisation, by explicit colour
 components in the basis `T.generators`: the J J̃ᵐ, F J̃ᵐ, E J̃ᵐ, matter and pure-J̃ terms (the full
-b + λ̂²d and c + λ̂²e). Supported theories (`Theory(N, nf=None, family='sl'|'so'|'sp')`), with the
+b + λ̂²d and c + λ̂²e). Supported theories (`Theory(N, nf=None, family='sl'|'so'|'sp', matter='fund'|'asym')`), with the
 axion where needed:
 
 | family | matter | anomaly-free when | λ² | ν = C_A − T(R) |
@@ -52,13 +52,29 @@ axion where needed:
 | sl(N ≥ 4) | N_f flavours | N_f = N | 6 | 0 |
 | so(N ≥ 8) | N_f vectors | N_f = N − 8 | 3 | 6 |
 | sp(N) | N_f fundamentals | N_f = 2N + 8 | 3 | −6 |
+| sl(N), `matter='asym'` | 8 flavours and one antisymmetric flavour | every N | 0 | −12 |
 
 `T.tested` says whether the theory passed the two-loop compatibility check.
 
-One more anomaly-free family needs no axion at any N: SU(N) with R = 8 (F ⊕ F∨) ⊕ ∧²F ⊕ ∧²F∨, for
-which λ² = 0 and ν = −12. For N = 2 and N = 3 it is SU(2) with 8 flavours and SU(3) with 9, which
-are in the table above. For N ≥ 4 it is not set up in `Theory` (no colour components yet), but
-its OPEs with open colour indices are available as described next, with `--theory sl:N:asym`.
+The last row is a family that needs no axion at any N: SU(N) with R = 8 (F ⊕ F∨) ⊕ ∧²F ⊕ ∧²F∨, for
+which λ² = 0 and ν = −12, so the E and F terms are absent and b, c live on the single chain K.
+
+```python
+T = Theory(4, matter='asym')                      # command line: --theory sl:4:asym
+T.ope(('J', 'E12', (2, 1)), ('J', 'E21', (1, 2)), 2)
+T.matter_labels                                   # ['F1_1', ..., 'Fb8_4', 'A9_1_2', ..., 'Ab9_3_4']
+T.ope(('Mt', 'Ab9_1_2', (1, 1)), ('M', 'A9_1_3', (1, 0)), 1)
+```
+
+```sh
+python -m assoc ope --theory sl:4:asym 2 J:E12:2,1 J:E21:1,2        # loops X Y
+```
+
+The matter indices are named: `F3_2` and `Fb3_2` are the components e₂ of F and of F∨ in flavour 3,
+`A9_1_2` and `Ab9_1_2` are e₁∧e₂ of ∧²F and its dual basis vector (flavour 9); `T.matter_index`
+gives the position. For N = 2 and N = 3 the family is SU(2) with 8 flavours and SU(3) with 9, which
+are in the rows above, and the OPEs agree. Building sl(N) takes about ten seconds at N = 6; the
+open-index output described next needs only ν and λ² and is immediate for any N.
 
 **Open colour indices: "what is the m-loop OPE of J[t] with J[r]?"** Without choosing a gauge
 algebra, every term comes back as an evaluated coefficient times a named colour tensor times an

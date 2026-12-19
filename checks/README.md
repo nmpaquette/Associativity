@@ -21,10 +21,10 @@ The quick regression tests are in `tests/`; logs of the long runs are in `checks
 
 | Script | What it does |
 |---|---|
-| `sufficiency.py` | puts the K, P, Q values of b, c into the OPE table and evaluates the complete J J J Jacobi identity, all components and all orders; `--break K\|P\|Q` is the negative control |
+| `sufficiency.py` | puts the K, P, Q values of b, c into the OPE table and evaluates the complete J J J Jacobi identity, all components and all orders; `--break K\|P\|Q` is the negative control. Theories: `sl:3`, `sl:2:8`, `so:8`, `sp:2:12`, and `sl:4:asym` for SU(4) with 8 flavours and one antisymmetric flavour |
 | `consistency_scan.py` | identities behind the formulas at chosen loop orders and labels: chain Ward identity, operator skew-symmetry, fibre-SL(2) covariance, formula = recursion |
 | `determine_validate.py` | the direct recursion (`assoc/determine.py`) against exact solutions of the complete J J J + covariance systems |
-| `su6_sixth_order_traces.py` | self-contained four-loop check in a theory outside `Theory`: SU(6) with 8 flavours and one antisymmetric flavour, where λ = 0. Evaluates the double contractions and the normal-ordering term of paper eqs. (B.61), (B.62) with the actual sixth-order traces, using only f, and compares with the single-chain b, c on the same colours |
+| `su6_sixth_order_traces.py` | self-contained four-loop check that builds its own representations: SU(6) with 8 flavours and one antisymmetric flavour, where λ = 0 (the family `Theory(N, matter='asym')`). Evaluates the double contractions and the normal-ordering term of paper eqs. (B.61), (B.62) with the actual sixth-order traces, using only f, and compares with the single-chain b, c on the same colours |
 | `validate_family.py`, `validate_family_two_loop.py` | Sp, SO and SU(N ≥ 4): one-loop associativity on sampled colours; two-loop compatibility with controls that fail for anomalous matter content |
 
 ## The engine, order by order
