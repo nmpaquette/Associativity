@@ -1,0 +1,10 @@
+# started 2026-12-18 18:13 at commit 25eadcc
+Theory(SU(4), nf = 8 + one antisymmetric flavour; no axion; C_A - T(R) = -12); J J J through 4 loops
+  total (4, 4): 504 triples; non-zero Jacobi coefficients by order: none  [2763s]
+# stopped by hand 2026-12-18 22:03 during total (4, 5): memory use had reached 105 GB
+
+# restarted 2026-12-18 22:26 for total (4, 5) alone, with the engine's caches bounded (--cache-limit, default 1,000,000)
+Theory(SU(4), nf = 8 + one antisymmetric flavour; no axion; C_A - T(R) = -12); J J J through 4 loops
+  total (4, 5): 684 triples; non-zero Jacobi coefficients by order: none  [14871s]
+PASS
+# ended 2026-12-19 02:34, exit status 0

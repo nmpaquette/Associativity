@@ -95,6 +95,7 @@ else is a test. b and c enter no other Jacobi identity. No non-zero coefficient 
 | | 4 | (4,4) (4,5) | 20 sampled |
 | Sp(2) + 12, SU(4) + 4, SO(8) | 2, 3 | (3,3) (3,4) | 12 sampled |
 | SU(4), 8 flavours + one antisymmetric flavour (no axion) | 2, 3 | (3,3) (3,4) | 12 sampled |
+| | 4 | (4,4) (4,5) | 12 sampled (504 and 684 triples) |
 
 Negative controls: scaling one sector (K, P or Q) of the order-m formula by 11/10 produces
 thousands of non-zero coefficients, all at order m. The exception is the K control in SU(3) with
@@ -130,7 +131,10 @@ and of SU(3) with 9, term by term. In SU(4): the open-index terms contracted wit
 tensors equal `Theory.ope` term by term, the matter-bilinear a∗ terms included; the one-loop
 identities (M̃ M J), (M J J), (M̃ J J), (M M̃ J) hold for the fields of the antisymmetric flavour on
 1,920 sampled triples, with the sign conventions fixed for fundamentals, and fail when any one of
-the five signs is flipped; and the complete J J J identity holds through three loops (table above).
+the five signs is flipped; and the complete J J J identity holds through four loops (table above). At four loops and label
+total (4,5), one of the four outputs J̃ of a c term carries the label (0,1) and the other three
+(0,0), so the identity distinguishes the c with the derivative on that output from the c's with
+the derivative on one of the others. The control for this theory was run at two and three loops.
 The same theory at N = 6 is the one of the sixth-order trace check.
 
 **Other gauge algebras** (`validate_family_two_loop.py`): at two loops, t = (2,1), r = (1,2), the
