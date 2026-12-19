@@ -134,7 +134,13 @@ identities (M̃ M J), (M J J), (M̃ J J), (M M̃ J) hold for the fields of the a
 the five signs is flipped; and the complete J J J identity holds through four loops (table above). At four loops and label
 total (4,5), one of the four outputs J̃ of a c term carries the label (0,1) and the other three
 (0,0), so the identity distinguishes the c with the derivative on that output from the c's with
-the derivative on one of the others. The control for this theory was run at two and three loops.
+the derivative on one of the others. The complete control was run at two
+and three loops. At four loops (`su4_marked_c.py`) the K control was run on one triple at each
+total and gives 183 non-zero coefficients at (4,4) and 1,260 at (4,5), all at four loops. For the
+triple J_E41[0,1], J_E13[2,2], J_E32[2,2] at total (4,5), multiplying one of the four c's with the
+derivative on J̃[0,1] by 11/10 gives 69, 104, 106 and 76 non-zero coefficients, and the
+coefficients of the four operators ∂J̃_E42[0,1] (J̃_H3[0,0])^(i−1) (J̃_H2[0,0])^(4−i), i = 1, …, 4,
+respond to the i-th of them alone. So the four marked coefficients are tested separately.
 The same theory at N = 6 is the one of the sixth-order trace check.
 
 **Other gauge algebras** (`validate_family_two_loop.py`): at two loops, t = (2,1), r = (1,2), the
