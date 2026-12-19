@@ -12,7 +12,7 @@ notation, in the **[formula reference](docs/coefficients/closed_form_coefficient
 the gauge kernel f, the axion coefficients i and j, the other coefficients built from f, and every
 tensor family of the complete double and simple poles b_λ, c_λ of J J at any loop order.
 [How the code maps to it](docs/coefficients/README.md#in-the-code). These are the formulas of the
-paper, written with every sum and boundary case explicit; the code implements exactly them.
+paper, written with every sum and boundary case explicit; the code implements them exactly.
 
 **How far it has been checked** is in [docs/status.md](docs/status.md).
 
