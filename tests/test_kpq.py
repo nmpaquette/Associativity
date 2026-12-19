@@ -105,6 +105,20 @@ def test_kpq_equals_recursion():
     print(f"ok test_kpq_equals_recursion ({n} operator coefficients; T.ope identical on both routes)")
 
 
+def test_kpq_sixth_order_traces():
+    """Four loops in SU(6) with 8 flavours and one antisymmetric flavour (lam = 0): the single-chain
+    b, c against the double contractions evaluated with the actual sixth-order traces,
+    checks/su6_sixth_order_traces.py.  That script raises if any comparison fails."""
+    import contextlib, io
+    import su6_sixth_order_traces as check
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        check.main()
+    n = out.getvalue().count("PASS")
+    assert n == 7, n
+    print(f"ok test_kpq_sixth_order_traces ({n} comparisons)")
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

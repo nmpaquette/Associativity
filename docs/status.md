@@ -108,6 +108,18 @@ labels (27 of 27 cases, two to six loops), and operator skew-symmetry and fibre-
 covariance of the assembled poles (80 of 80: sl(2) and sl(3) through five loops, Sp(2) and SO(8)
 at three).
 
+**Sixth-order traces at four loops** (`su6_sixth_order_traces.py`). At four loops the traces in the
+associativity equations contain six generators, which the quartic anomaly condition does not
+control by itself. This script tests them in SU(6) with 8 flavours F + F* and one flavour
+∧²F + ∧²F*, where λ = 0 and ν = −12, so the formulas predict that only the single chain survives.
+It builds the representations itself, evaluates the double contractions and the normal-ordering
+term of paper eqs. (B.61), (B.62) with the actual traces using only f, and compares with the
+single-chain b and c of `api.kpq`: the six zero-mode equations and the contact equation, for two
+colour configurations (one six-cycle, two disjoint triangles) at three label sets each, all equal.
+With all six colours equal, the four contributions to the sixth trace are separately non-zero and
+sum to zero. The comparison fails if b, one c, or the three-loop f is rescaled by 11/10. It is
+independent of the engine and of `Theory`.
+
 **Other gauge algebras** (`validate_family_two_loop.py`): at two loops, t = (2,1), r = (1,2), the
 two lowering directions of the recursion agree for Sp(2) + 12 fundamentals, SU(4) + 4 flavours,
 SO(8) and SU(3), and disagree in every block for each control (wrong matter content, or a doubled
