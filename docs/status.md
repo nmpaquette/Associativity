@@ -120,8 +120,9 @@ colour pairs.
 - With matter, the one-loop b and c are the axion-only values times (2h∨ − T(R))/(2h∨).
 - Through four loops at the lowest label total, full-length chains scale with ν and every other
   tensor with λ², exactly linearly in N_f (`matter_scan.py`, `four_loop_matter_scan.py`).
-- d and e are non-zero: b_λ and c_λ need the product tensors P_p, Q_p (for instance K_ab K^{de}
-  at two loops), not only the chain K.
+- b_λ and c_λ need the product tensors P_p, Q_p (for instance K_ab K^{de} at two loops), not only
+  the chain K. This is a statement about the combinations b_λ = b + λ̂²d and c_λ = c + λ̂²e, which
+  are what associativity determines; it says nothing about d and e separately.
 - At ((m,0),(0,m)) with all outputs J̃[0]: b = −1/(6 (m−1)!) and the chain part of c is
   −[(m−2)(m+1)/2 + 2s]/(6 (m+1)!), checked through seven loops.
 - When all outputs but one are J̃[0], the chain scalars reduce to a function of the degrees of t
@@ -136,8 +137,6 @@ colour pairs.
   which they appear.
 - **The split of b_λ into b and d, and of c_λ into c and e.** Only the totals are determined. A
   separate meaning for b, d, c, e needs a definition first.
-- **The fibre SL(2) on the axion towers E, F** is taken to act linearly; the quantum
-  transformation law is not derived.
 - **Simpler closed forms**: of f beyond the path sum (2.10), and of the remaining finite sums in
   Section 5.
 - **Other theories**: exceptional gauge algebras and matter in other representations are not set

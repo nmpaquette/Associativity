@@ -231,8 +231,12 @@ def format_term(term, lower='ab'):
 def show(m, X, Y, nu=None, lam_sq=None, matter=False):
     """The OPE as text.  With nu and lam_sq given (numbers) the theory factors are multiplied in.
     matter=True adds the M Mt terms of J J, which exist only in theories with matter.  The m + 1
-    a-terms that differ only in which field is the J are printed as one line."""
+    a-terms that differ only in which field is the J are printed as one line.  With lam_sq = 0
+    (no axion) the terms proportional to lam-hat are left out."""
     terms = ope_terms(m, X, Y, matter=matter)
+    no_axion = lam_sq is not None and Fraction(lam_sq) == 0
+    dropped = [x for x in terms if no_axion and 'lam-hat' in x['prefactor']]
+    terms = [x for x in terms if not (no_axion and 'lam-hat' in x['prefactor'])]
     lower = 'ab' if X[0] in ('J', 'Jt') else 'b'
     lab = lambda Z, idx: f"{Z[0]}{'_' + idx if Z[0] in ('J', 'Jt') else ''}[{Z[1][0]},{Z[1][1]}]"
     lines = [f"{lab(X, 'a')}(z) {lab(Y, 'b')}(0)  at {m} loop{'s' if m != 1 else ''}",
@@ -243,7 +247,9 @@ def show(m, X, Y, nu=None, lam_sq=None, matter=False):
             lines.append("nu = C_A - T(R),  lam^2 = lambda_{g,R}^2 of paper eq. (2.10)")
         else:
             lines.append(f"evaluated with nu = {nu}, lam^2 = {lam_sq}")
-    if not terms:
+    if dropped:
+        lines.append("lam^2 = 0: the axion decouples, so the terms with E, F (overall factor lam-hat) are left out")
+    if not terms and not dropped:
         lines.append("no terms: the labels do not support this loop order")
     groups = {}
     for x in terms:
@@ -252,11 +258,6 @@ def show(m, X, Y, nu=None, lam_sq=None, matter=False):
     order = list(_HEAD)
     for key in sorted(groups, key=lambda k: (k[0] != HB % m, k[1], order.index(k[2]))):
         pref, npole, fam = key
-        if (pref, npole) != last:
-            lines.append("")
-            lines.append(f"{pref} / z{'^2' if npole == -2 else ''}")
-            last = (pref, npole)
-        lines.append(f"  [{_HEAD[fam]}]")
         rows = []
         if fam == 'a':                                   # one line per label list: any one field is the J
             seen = set()
@@ -277,6 +278,13 @@ def show(m, X, Y, nu=None, lam_sq=None, matter=False):
                 continue
             ten, ops = format_term(x, lower)
             rows.append(((f"{fac} * " if fac else '') + f"({c})", ten, ops))
+        if not rows:                                     # every coefficient vanishes in this theory
+            continue
+        if (pref, npole) != last:
+            lines.append("")
+            lines.append(f"{pref} / z{'^2' if npole == -2 else ''}")
+            last = (pref, npole)
+        lines.append(f"  [{_HEAD[fam]}]")
         w0 = max((len(r_[0]) for r_ in rows), default=0)
         w1 = max((len(r_[1]) for r_ in rows), default=0)
         lines += [f"    {c:>{w0}}  {ten:<{w1}}  :{ops}" + (")" if "summed over which" in ops else ":") for c, ten, ops in rows]
@@ -305,11 +313,14 @@ def parse_pair(text):
 def contract(terms, T, a, b):
     """Evaluate symbolic terms in the Theory T for colour indices a, b (b only, for E J and F J):
     {pole: {monomial: Fraction}} with monomial = tuple of (type, index or None, label, derivatives),
-    in the conventions of Theory.ope (fermions first, the rest sorted)."""
+    in the conventions of Theory.ope (fermions first, the rest sorted).  In a theory without the
+    axion (lam^2 = 0) the terms proportional to lam-hat are dropped, as in Theory.ope."""
     g = T.g
     out = {}
     rep = None
     for x in terms:
+        if T.lam_sq == 0 and 'lam-hat' in x['prefactor']:
+            continue
         name, par, slots = x['tensor']
         coef = x['coeff']
         if x['factor'] == 'nu':

@@ -161,6 +161,8 @@ class Theory:
                 key = tuple((l[0][0], l[0][1] if len(l[0]) == 3 else None, l[0][-1], l[1]) for l in mono)
                 out.setdefault(pole, {})[key] = v
         has_axion = lambda mono: any(f[0] in ('E', 'F') for f in mono)
+        if self.lam_sq == 0:                               # no axion: terms with E or F multiply lam-hat = 0
+            out = {pole: kept for pole, d in out.items() if (kept := {k: v for k, v in d.items() if not has_axion(k)})}
         if axion_first:
             pref = 'lam-hat hbar^(%d+1/2)' % m
         elif pair == ('J', 'J') and any(has_axion(k) for d in out.values() for k in d):

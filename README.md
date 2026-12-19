@@ -79,7 +79,8 @@ lam-hat hbar^(7/2) / z^2
 
 Here ν = C_A − T(R) and lam² = λ²_{g,R} are the only theory-dependent numbers; add `--theory sl:3`
 (or `so:10`, `sp:2`, `sl:2:8`) or `--nu 6 --lam2 9` to have them multiplied in, `--matter` for the
-matter-bilinear terms, `--json` for machine-readable output. Pairs: J J, J̃ J, E J, F J. In Python:
+matter-bilinear terms, `--json` for machine-readable output. In a theory without the axion (λ² = 0,
+for example `sl:2:8`) the terms with E or F, whose overall factor is λ̂, are left out. Pairs: J J, J̃ J, E J, F J. In Python:
 `assoc.symbolic.ope_terms(3, ('J', (3, 0)), ('J', (0, 4)))` and `assoc.symbolic.show(...)`.
 Contracting these terms with a theory's tensors reproduces `T.ope` term by term (tested).
 

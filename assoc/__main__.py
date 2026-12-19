@@ -98,6 +98,8 @@ def main(argv=None):
         try:
             if ns.json:
                 terms = symbolic.ope_terms(m, X, Y, matter=matter)
+                if lam is not None and lam == 0:           # no axion: leave out the terms proportional to lam-hat
+                    terms = [x for x in terms if 'lam-hat' not in x['prefactor']]
                 rows = []
                 for x in terms:
                     ten, ops = symbolic.format_term(x, 'ab' if X[0] in ('J', 'Jt') else 'b')
