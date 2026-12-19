@@ -152,7 +152,9 @@ colour pairs.
 - **Simpler closed forms**: of f beyond the path sum (2.10), and of the remaining finite sums in
   Section 5.
 - **Other theories**: exceptional gauge algebras and matter in other representations are not set
-  up in `Theory`. The scalar formulas do not depend on the algebra; what is missing is the group
+  up in `Theory`. This includes SU(N ≥ 4) with 8 flavours and one antisymmetric flavour, the
+  axion-free family of `su6_sixth_order_traces.py`; for it only the open-index output is available
+  (`python -m assoc terms ... --theory sl:N:asym`). The scalar formulas do not depend on the algebra; what is missing is the group
   theory and the anomaly bookkeeping.
 - **Speed**: pure Python. The product scalars of `api.kpq` are practical through six loops (about
   9 s of table building per process, then one to two seconds per label set).

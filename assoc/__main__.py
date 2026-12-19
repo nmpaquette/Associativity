@@ -9,7 +9,7 @@
     python -m assoc terms 3 "J[3,0] J[0,4]"        every 3-loop term of J_a[3,0](z) J_b[0,4](0) with open colour
                                                    indices: coefficient x named tensor x operator.  Pairs J J,
                                                    Jt J, E J, F J.  Options: --theory sl:3 (or sl:2:3, so:10,
-                                                   sp:2) or --nu X --lam2 Y to put the theory numbers in;
+                                                   sp:2, sl:6:asym) or --nu X --lam2 Y to put the theory numbers in;
                                                    --matter to include the M Mt terms; --json
     python -m assoc kpq 2 1,1 1,1 0,0 0,0          all-order named-tensor scalars of the J J poles: m t r k_1..k_m
                                                    (K x nu, P and Q x lambda^2; see assoc/kpq.py)
@@ -39,7 +39,7 @@ def main(argv=None):
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--float", action="store_true", help="also print the value times (16 pi^2)^(-m)")
     p.add_argument("--nf", type=int, default=0, help="for poles: number of matter flavours (F + Fbar)")
-    p.add_argument("--theory", help="for terms: family:N[:nf], e.g. sl:3, sl:2:8, so:10, sp:2")
+    p.add_argument("--theory", help="for terms: family:N[:nf], e.g. sl:3, sl:2:8, so:10, sp:2; sl:N:asym for SU(N) with 8 flavours and one antisymmetric flavour")
     p.add_argument("--nu", help="for terms: value of nu = C_A - T(R)")
     p.add_argument("--lam2", help="for terms: value of lambda_{g,R}^2")
     p.add_argument("--matter", action="store_true", help="for terms: include the matter-bilinear terms of J J")
@@ -92,9 +92,18 @@ def main(argv=None):
         if ns.theory:
             from .theory import Theory
             parts = ns.theory.split(":")
-            T = Theory(int(parts[1]), nf=int(parts[2]) if len(parts) > 2 else None, family=parts[0])
-            nu, lam, header = T.nu, T.lam_sq, repr(T)
-            matter = matter and bool(T.nf)
+            if len(parts) == 3 and parts[0] == 'sl' and parts[2] == 'asym':
+                # SU(N) with R = 8 (F + F*) + wedge^2 F + wedge^2 F*: the quartic anomaly cancels for every N
+                # without the axion, and C_A - T(R) = 2N - 16 - 2(N - 2) = -12.  Not a Theory (no colour
+                # components); only the two numbers are needed here.
+                if int(parts[1]) < 2:
+                    p.error("sl:N:asym needs N >= 2")
+                nu, lam = Fraction(-12), Fraction(0)
+                header = f"SU({int(parts[1])}) with 8 flavours and one antisymmetric flavour; no axion; C_A - T(R) = -12"
+            else:
+                T = Theory(int(parts[1]), nf=int(parts[2]) if len(parts) > 2 else None, family=parts[0])
+                nu, lam, header = T.nu, T.lam_sq, repr(T)
+                matter = matter and bool(T.nf)
         try:
             if ns.json:
                 terms = symbolic.ope_terms(m, X, Y, matter=matter)

@@ -60,6 +60,18 @@ def test_symbolic_text():
     text = show(2, ('J', (2, 1)), ('J', (2, 2)), nu=-12, lam_sq=0)          # no axion
     assert "the axion decouples" in text and "E[" not in text and "F[" not in text and "P_1" not in text
     assert "[b on the chain K]" in text and "[b on P_p]" not in text
+    # command-line shortcut for SU(N) with 8 flavours and one antisymmetric flavour (no axion, nu = -12):
+    # the same output as SU(2) with 8 flavours, which is the N = 2 member of the family
+    import contextlib, io
+    from assoc.__main__ import main
+    def cli(*args):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            main(list(args))
+        return out.getvalue().split("\n", 1)
+    head, body = cli("terms", "2", "J[2,1] J[2,2]", "--theory", "sl:6:asym")
+    assert "SU(6)" in head and "no axion" in head and "E[" not in body and "F[" not in body
+    assert body == cli("terms", "2", "J[2,1] J[2,2]", "--theory", "sl:2:8")[1]
     print("ok test_symbolic_text")
 
 

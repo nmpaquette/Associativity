@@ -55,6 +55,11 @@ axion where needed:
 
 `T.tested` says whether the theory passed the two-loop compatibility check.
 
+One more anomaly-free family needs no axion at any N: SU(N) with R = 8 (F ⊕ F∨) ⊕ ∧²F ⊕ ∧²F∨, for
+which λ² = 0 and ν = −12. For N = 2 and N = 3 it is SU(2) with 8 flavours and SU(3) with 9, which
+are in the table above. For N ≥ 4 it is not set up in `Theory` (no colour components yet), but
+its OPEs with open colour indices are available as described next, with `--theory sl:N:asym`.
+
 **Open colour indices: "what is the m-loop OPE of J[t] with J[r]?"** Without choosing a gauge
 algebra, every term comes back as an evaluated coefficient times a named colour tensor times an
 operator:
@@ -78,7 +83,7 @@ lam-hat hbar^(7/2) / z^2
 ```
 
 Here ν = C_A − T(R) and lam² = λ²_{g,R} are the only theory-dependent numbers; add `--theory sl:3`
-(or `so:10`, `sp:2`, `sl:2:8`) or `--nu 6 --lam2 9` to have them multiplied in, `--matter` for the
+(or `so:10`, `sp:2`, `sl:2:8`, `sl:6:asym`) or `--nu 6 --lam2 9` to have them multiplied in, `--matter` for the
 matter-bilinear terms, `--json` for machine-readable output. In a theory without the axion (λ² = 0,
 for example `sl:2:8`) the terms with E or F, whose overall factor is λ̂, are left out. Pairs: J J, J̃ J, E J, F J. In Python:
 `assoc.symbolic.ope_terms(3, ('J', (3, 0)), ('J', (0, 4)))` and `assoc.symbolic.show(...)`.
