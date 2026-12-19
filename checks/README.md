@@ -21,7 +21,7 @@ The quick regression tests are in `tests/`; logs of the long runs are in `checks
 
 | Script | What it does |
 |---|---|
-| `sufficiency.py` | puts the K, P, Q values of b, c into the OPE table and evaluates the complete J J J Jacobi identity, all components and all orders; `--break K\|P\|Q` is the negative control; `--cache-limit` bounds the memory (a few GB by default). Theories: `sl:3`, `sl:2:8`, `so:8`, `sp:2:12`, and `sl:4:asym` for SU(4) with 8 flavours and one antisymmetric flavour |
+| `sufficiency.py` | puts the K, P, Q values of b, c into the OPE table and evaluates the complete J J J Jacobi identity, every pole component through the specified loop order for each triple tested; `--break K\|P\|Q` is the negative control; `--cache-limit` bounds the memory (a few GB by default). Theories: `sl:3`, `sl:2:8`, `so:8`, `sp:2:12`, and `sl:4:asym` for SU(4) with 8 flavours and one antisymmetric flavour |
 | `consistency_scan.py` | identities behind the formulas at chosen loop orders and labels: chain Ward identity, operator skew-symmetry, fibre-SL(2) covariance, formula = recursion |
 | `determine_validate.py` | the direct recursion (`assoc/determine.py`) against exact solutions of the complete J J J + covariance systems |
 | `su4_marked_c.py` | four-loop negative controls for `sl:4:asym` on one triple at each of the totals (4,4) and (4,5), and a test that each of the four marked c's is seen separately: for J_E41[0,1], J_E13[2,2], J_E32[2,2], rescaling one marked c changes the coefficient of exactly one of four chosen operators |

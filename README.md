@@ -259,13 +259,14 @@ Jacobi identities as linear equations and `assoc.linsolve.solve_sparse` solves t
 - **How far the all-order b and c are tested.** The formulas are derived in Appendix B.6 of the
   paper. Independently of that derivation, the code obtains the same values numerically from a
   subset of the Jacobi identities (`api.poles`) and checks the complete J J J Jacobi identity
-  (every component, every order) with the engine: sl(2) with N_f = 0 through five loops, sl(2)
-  with N_f = 3, 8 and sl(3) with N_f = 0, 3 through four loops, Sp(2) + 12, SU(4) + 4 and SO(8)
-  through three loops, at the label totals listed in [docs/status.md](docs/status.md). Beyond
+  (every pole component through the stated loop order, for each triple tested) with the engine:
+  sl(2) with N_f = 0 through five loops; sl(2) with N_f = 3, 8, sl(3) with N_f = 0, 3, and SU(4)
+  with 8 flavours and one antisymmetric flavour through four loops; Sp(2) + 12, SU(4) + 4 and
+  SO(8) through three loops, at the label totals listed in [docs/status.md](docs/status.md). Beyond
   those levels the code has not tested it.
 - Only the collected b_λ = b + λ̂²d and c_λ = c + λ̂²e are determined; no separate values are
   assigned to the diagrammatic b, d or c, e.
-- The sl(3) runs sample colour components rather than using all of them.
+- Beyond sl(2), these runs sample colour components rather than using all of them.
 - Pure Python: f and the scalar coefficients are fast; large associativity solves take minutes.
 - `api.kpq`: the chain (K) scalars are cheap at any practical loop order. The product (P, Q) scalars
   build a table of diagram weights once per loop order and process (0.4 s at five loops, about 9 s

@@ -19,9 +19,11 @@ in exact rational arithmetic.
 | j | E J | (4.4)–(4.5) | compatible with the fibre SL(2) and E J J associative through two loops; uses f at physical labels only |
 | b_λ, c_λ | J J → J̃ᵐ | Section 5 | see the next section |
 
-"Engine" means the general associativity engine (`assoc/ope.py`): it takes the OPEs of the
-generators and evaluates Jacobi identities of the full algebra term by term, with no formula
-specific to this algebra built in.
+Given the OPEs of the generators, the engine (`assoc/ope.py`) evaluates the associativity
+equations, referred to in the code as Jacobi identities. The (p,q) component of `jacobi` is
+obtained by inserting z₁^(q−1) z₂^(p−1) in the contour integrals of §3.1 of the paper, so that
+(p,q) = (l+1,1) gives precisely eq. (3.1). In taking the OPE with a normal ordered product we use
+Wick's theorem, including the double contractions as in the formula following eq. (3.2).
 
 ## The complete J J poles b_λ and c_λ
 
