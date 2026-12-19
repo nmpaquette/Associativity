@@ -255,6 +255,12 @@ Jacobi identities as linear equations and `assoc.linsolve.solve_sparse` solves t
 If you use this code, please cite V. E. Fernández and N. M. Paquette, *Associativity is enough: an
 all-orders 2d chiral algebra for 4d form factors*, arXiv:2412.17168 (see `CITATION.cff`).
 
+## Acknowledgements
+
+The code was written with coding assistance from Claude (Anthropic), using Claude Code. ChatGPT
+6.2–6.3 (OpenAI), through the ChatGPT for Academic Researchers program, assisted by finding useful
+equivalent presentations of the formulas and helping to subject them to numerous checks.
+
 ## Licence
 
 MIT; see `LICENSE`.
